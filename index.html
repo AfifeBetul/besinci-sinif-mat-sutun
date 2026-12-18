@@ -99,7 +99,6 @@ svg .rv{transform:none}
   <div class="kick a-rise">5. SINIF MATEMATİK · İSTATİSTİKSEL ARAŞTIRMA SÜRECİ</div>
   <h1 class="a-rise" style="--d:.15s">Sütun<br>Grafiği</h1>
   <div class="sub a-rise" style="--d:.3s">Verileri sütunlarla anlatalım!</div>
-  <div class="who a-fade" style="--d:1s">İlerlemek için → tuşuna ya da sağ alttaki oka bas</div>
   <div class="deco" aria-hidden="true">
     <i style="--k:0;height:240px;background:#FFC531"></i>
     <i style="--k:1;height:360px;background:#FF8A3D"></i>
@@ -530,24 +529,6 @@ svg .rv{transform:none}
   <div class="nt">Özet (yaklaşık 1 dakika). Her → grafiğin bir parçasını parlatır ve listede işaretler: başlık, dikey eksen, yatay eksen, sütunlar. Sınıfla birlikte “Başlık var mı? Var!” diye kontrol edin.</div>
 </section>
 
-<!-- 11 DOĞRU MU YANLIŞ MI -->
-<style>
-#s11 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:30px;margin-top:36px;height:640px}
-.qc{background:#fff;border-radius:28px;padding:34px 36px;justify-content:space-between;box-shadow:0 8px 0 #1E244014;display:flex;flex-direction:column;gap:14px}
-.qc p{margin:0;font-size:36px;font-weight:800;line-height:1.3}
-.qc .r{display:flex;gap:14px;align-items:center}
-.qc .btn{font-size:30px;padding:14px 34px}
-.qc .fb{font-weight:800;font-size:26px;flex:1;opacity:0;transition:opacity .3s}
-.qc.done .fb{opacity:1}
-.qc.yes{background:#E3F8EF}.qc.no{animation:shake .4s}
-@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
-</style>
-<section class="slide" id="s11" data-p="5">
-  <h2 class="a-rise">Doğru mu, yanlış mı?</h2>
-  <div class="grid" id="quiz"></div>
-  <div class="nt">Her kart için bir gönüllü seçin. Öğrenci cevabı söylesin, sonra butona basın. Yanlışsa sınıfla birlikte nedenini konuşun.</div>
-</section>
-
 <!-- 12 ÖZET -->
 <style>
 #s12 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:44px;min-height:440px}
@@ -621,7 +602,7 @@ const $=s=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stage=$('#stage'), slides=$$('.slide');
 const PC=['','#3D7BF0','#FF8A3D','#16A074','#8A5CF6','#EE4F86'];
-const PT=['','~4 dk','~3 dk','~4 dk','~6 dk','~5 dk'];
+const PT=['','~4 dk','~3 dk','~4 dk','~6 dk','~3 dk'];
 const SH=[{n:'Çok Küçük',v:37},{n:'Küçük',v:51},{n:'Orta',v:83},{n:'Büyük',v:55},{n:'Çok Büyük',v:41}];
 const BK=[{n:'Masal',v:70},{n:'Roman',v:50},{n:'Yemek',v:25},{n:'Çizgi Roman',v:35}];
 const EMO={elma:'🍎',muz:'🍌','çilek':'🍓',karpuz:'🍉',portakal:'🍊','üzüm':'🍇',kiraz:'🍒','şeftali':'🍑',armut:'🍐',ananas:'🍍',kivi:'🥝',mandalina:'🍊',kavun:'🍈',limon:'🍋',mango:'🥭','yaban mersini':'🫐','hindistan cevizi':'🥥',avokado:'🥑','yeşil elma':'🍏',erik:'🫐'};
@@ -694,7 +675,6 @@ const enter={
   s7(){ $('#c7').innerHTML=chart({data:BK,w:900,h:700,max:75,step:5,color:'#F5C518',title:'Kitapçıda Satılan Kitap Türleri ve Sayıları',yl:'Satılan Kitap Sayısı',xl:'Kitap\nTürleri'}) },
   s9(){ renderVotes() },
   s10(){ flip10=false; draw10() },
-  s11(){ renderQuiz() },
 };
 
 /* ---------- adımlar ---------- */
@@ -754,12 +734,6 @@ function draw10(){
 let QA=[];
 function ansM(k){const sv=svgOf('#c10'); if(sv&&QA[k])hl(sv,QA[k][2])}
 
-/* ---------- quiz ---------- */
-const QZ=[['Sütun grafiğinde bütün sütunların genişliği eşit olmalıdır.',1,'Evet! Kalın sütun “daha çok” gibi görünür, bu yüzden hepsi aynı genişlikte.'],
- ['Dikey eksendeki sayılar 0, 10, 15, 40 diye istediğimiz gibi gidebilir.',0,'Hayır! Sayılar eşit aralıklarla artmalı: 0, 10, 20, 30…'],
- ['En uzun sütun, en çok olan grubu gösterir.',1,'Evet! Boy = sayı. En uzun sütun en büyük sayı.'],
- ['Dikey eksendeki sayılar 0’dan başlar.',1,'Evet! Sayma her zaman sıfırdan başlar.']];
-function renderQuiz(){$('#quiz').innerHTML=QZ.map((q,i)=>`<div class="qc a-rise" style="--d:${.15+i*.1}s" data-q="${i}"><p>${q[0]}</p><div class="r"><button class="btn g" data-ans="1">Doğru</button><button class="btn p" data-ans="0">Yanlış</button><span class="fb"></span></div></div>`).join('')}
 
 
 /* ---------- giriş slaytları ---------- */
@@ -899,7 +873,6 @@ document.addEventListener('click',e=>{
   const inc=e.target.closest('[data-inc]'); if(inc){const i=+inc.dataset.inc;setV(i,fruits[i].v+1);return}
   const dec=e.target.closest('[data-dec]'); if(dec){const i=+dec.dataset.dec;setV(i,fruits[i].v-1);return}
   const del=e.target.closest('[data-del]'); if(del){fruits.splice(+del.dataset.del,1);save();renderVotes();return}
-  const a=e.target.closest('[data-ans]'); if(a){const c=a.closest('.qc'),q=QZ[+c.dataset.q],ok=+a.dataset.ans===q[1];c.classList.remove('no','yes');void c.offsetWidth;c.classList.add('done',ok?'yes':'no');c.querySelector('.fb').textContent=(ok?'Aferin! ':'Tekrar düşün! ')+(ok?q[2]:'');if(!ok)setTimeout(()=>{c.querySelector('.fb').textContent='Tekrar düşün! '+q[2]},1200);return}
 });
 document.addEventListener('input',e=>{const s=e.target.dataset.set; if(s!==undefined){fruits[+s].v=Math.max(0,Math.min(99,+e.target.value||0));save();$('#tot9').textContent='Toplam: '+total()+' oy'}});
 document.addEventListener('submit',e=>{
