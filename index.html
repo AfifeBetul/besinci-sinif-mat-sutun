@@ -412,7 +412,6 @@ svg .rv{transform:none}
     <div class="qs" id="qs10"></div>
     <div class="tools a-rise" style="--d:.4s">
       <button class="btn ghost" id="back10">← Oylamaya dön</button>
-      <button class="btn u" id="flip10">Çevir ↻</button>
     </div>
   </div>
   <div class="nt">Grafik çizildi! Önce sınıfa sorun: “Hangi sütun en uzun? Bu ne demek?” Sonra sağdaki soruları sırayla sorun, cevap verildikten sonra butona (ya da →) basın. Başlık, yatay eksen ve dikey ekseni grafiğin üzerinde tekrar gösterin.</div>
@@ -638,12 +637,10 @@ const enter={
   },
   s6(){ $('#c6').innerHTML=chart({data:SH,w:960,h:720,max:90,step:10,yl:'Öğrenci Sayısı',xl:'Tişört\nBedeni',marks:true}) },
   s7(){ $('#c7').innerHTML=chart({data:BK,w:900,h:700,max:75,step:5,color:'#F5C518',title:'Kitapçıda Satılan Kitap Türleri ve Sayıları',yl:'Satılan Kitap Sayısı',xl:'Kitap\nTürleri'}) },
-  s8(){ flip8=false; draw8() },
   s9(){ renderVotes() },
   s10(){ flip10=false; draw10() },
   s11(){ renderQuiz() },
 };
-function draw8(){ $('#c8').innerHTML=chart({data:BK,w:1040,h:680,max:75,step:5,color:'#F5C518',hz:flip8,title:'Kitapçıda Satılan Kitap Türleri ve Sayıları',yl:'Satılan Kitap Sayısı',xl:'Kitap\nTürleri'}) }
 
 /* ---------- adımlar ---------- */
 const FT={title:'<b>Başlık</b>Grafik neyi anlatıyor? İlk önce başlığı okuruz.',y:'<b>Dikey eksen</b>Aşağıdan yukarı çıkar. Üzerinde <u>sayılar</u> var: KAÇ TANE?',x:'<b>Yatay eksen</b>Soldan sağa gider. Üzerinde <u>gruplar</u> var: NE?',bars:'<b>Sütunlar</b>Her grubun sayısını boyuyla gösteren dikdörtgenler.',all:'<b>Hepsi bir arada</b>Başlık + iki eksen + sütunlar = sütun grafiği!'};
@@ -671,7 +668,6 @@ const acts={
   q4(){readLine(svgOf('#c7'),3)},
   q5(){readLine(svgOf('#c7'),0)},
   q6(){$$('#c7 .rl').forEach(e=>e.remove());hl(svgOf('#c7'),[0,1,2,3])},
-  flip(){flip8=!flip8;draw8()}, flip2(){flip8=!flip8;draw8()},
   m1(){ansM(0)},m2(){ansM(1)},m3(){ansM(2)},m4(){ansM(3)},
 };
 
@@ -689,7 +685,7 @@ function draw10(){
   const t=total(), qs=$('#qs10');
   if(!t){$('#c10').innerHTML='<div class="empty">Henüz oy yok.<br>Önce oylamaya dön ve oyları gir.</div>';qs.innerHTML='';return}
   const m=Math.max(...fruits.map(f=>+f.v)), st=niceStep(m), max=Math.max(Math.ceil(m/st)*st,st*4);
-  $('#c10').innerHTML=chart({data:fruits,w:940,h:780,max,step:st,emoji:true,hz:flip10,title:'Sınıfımızın En Sevdiği Meyveler',yl:'Öğrenci Sayısı',xl:'Meyveler'});
+  $('#c10').innerHTML=chart({data:fruits,w:940,h:780,max,step:st,emoji:true,title:'Sınıfımızın En Sevdiği Meyveler',yl:'Öğrenci Sayısı',xl:'Meyveler'});
   const lo=Math.min(...fruits.map(f=>+f.v)), names=v=>fruits.filter(f=>+f.v===v).map(f=>f.n), j=a=>a.length>1?a.slice(0,-1).join(', ')+' ve '+a.at(-1):a[0];
   const mx=names(m), mn=names(lo);
   QA=[
@@ -742,7 +738,7 @@ function toolC(k){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b)return;const i=+b.dataset.pa;pa[i]=Math.max(0,Math.min(99,pa[i]+(+b.dataset.d)));const c=$('#pa'+i);c.textContent=pa[i];c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')});
 
 /* ---------- büyücü ---------- */
-const AN=[{k:'ejderha',n:'Ejderha',c:'#E0393F',w:175},{k:'kedi',n:'Kedi',c:'#FF8A3D',w:128},{k:'kopek',n:'Köpek',c:'#D99A3E',w:128},{k:'kapibara',n:'Kapibara',c:'#8A5A35',w:148}];
+const AN=[{k:'ejderha',n:'Ejderha',c:'#E8590C',w:150},{k:'kedi',n:'Kedi',c:'#F5B041',w:128},{k:'kopek',n:'Köpek',c:'#3D7BF0',w:128},{k:'kapibara',n:'Kapibara',c:'#8A5A35',w:148}];
 let zoo=[], muted=false, AC=null, MG=null;
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const TIP={x:466,y:470}, AREA={x0:640,x1:1470,y0:350,y1:800}, MIND=158;
@@ -865,7 +861,6 @@ document.addEventListener('submit',e=>{
 $('#show9').onclick=()=>go(idx('#s10'));
 $('#reset9').onclick=()=>{fruits=DEF();save();renderVotes();$('#msg9').textContent='Oylar sıfırlandı.'};
 $('#back10').onclick=()=>go(idx('#s9'));
-$('#flip10').onclick=()=>{flip10=!flip10;draw10();const st=steps();st.slice(0,ptr).forEach(n=>$$(`.rv[data-s~="${n}"]`,slides[cur]).forEach(e=>e.classList.add('shown')))};
 
 /* ---------- başlat ---------- */
 function start(d){
