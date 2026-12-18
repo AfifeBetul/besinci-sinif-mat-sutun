@@ -475,6 +475,65 @@ svg .rv{transform:none}
   <div class="nt">Büyücünün yarattığı hayvanlar grafiğe döküldü. Soruları sırayla sorun; öğrenci cevap verdikten sonra butona (ya da →) basın. Toplama ve fark sorularında işlemi tahtada birlikte yapın.</div>
 </section>
 
+<!-- S1 ÖZET: SÜREÇ -->
+<style>
+#sS1 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:46px;margin-top:60px;position:relative}
+#sS1 .fcard{position:relative;background:#fff;border-radius:28px;padding:30px 26px 34px;box-shadow:0 8px 0 #1E244014;border-top:14px solid var(--k);min-height:470px}
+#sS1 .num{position:absolute;top:-34px;left:22px;width:62px;height:62px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font:700 34px Fredoka,sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+#sS1 .ic{height:150px;display:flex;align-items:center;justify-content:center;margin:14px 0 6px}
+#sS1 h3{font-size:44px;color:var(--ink);margin-bottom:12px}
+#sS1 p{margin:0;font-size:28px;color:var(--soft)}
+#sS1 .arr{position:absolute;right:-42px;top:200px;width:38px;height:38px;color:var(--soft);z-index:2}
+#sS1 .fcard.shown .ic svg .gb{transform-box:fill-box;transform-origin:50% 100%;animation:gy .8s cubic-bezier(.3,1.35,.5,1) both;animation-delay:calc(var(--i)*.12s + .2s)}
+</style>
+<section class="slide" id="sS1" data-p="5" data-steps="o1 o2 o3 o4">
+  <h2 class="a-rise">Neler öğrendik?</h2>
+  <p class="lead a-rise" style="--d:.1s">Bir sorunun cevabını bulmak için dört adım:</p>
+  <div class="flow">
+    <div class="fcard rv" data-s="o1" style="--k:var(--org)"><div class="num">1</div>
+      <div class="ic"><svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true"><rect x="28" y="18" width="84" height="110" rx="12" fill="#FFE3CC" stroke="#1E2440" stroke-width="5"/><rect x="50" y="8" width="40" height="22" rx="6" fill="#FF8A3D" stroke="#1E2440" stroke-width="5"/><path d="M44 58h52M44 80h52M44 102h34" stroke="#1E2440" stroke-width="6" stroke-linecap="round"/></svg></div>
+      <h3>Veri topla</h3><p>Bir soru sor, cevapları topla: kahvaltı, meyveler, hayvanlar…</p>
+      <svg class="arr" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20h24M20 8l12 12-12 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="fcard rv" data-s="o2" style="--k:var(--yel)"><div class="num" style="color:var(--ink)">2</div>
+      <div class="ic"><svg width="160" height="130" viewBox="0 0 160 130" aria-hidden="true"><rect x="6" y="6" width="148" height="118" rx="12" fill="#FFF4CC" stroke="#1E2440" stroke-width="5"/><path d="M6 44h148M6 84h148M88 6v118" stroke="#1E2440" stroke-width="4"/><path d="M100 18v18M110 18v18M120 18v18M130 18v18M96 32l38-12M100 58v18M110 58v18M100 98v18" stroke="#1E2440" stroke-width="4" stroke-linecap="round"/></svg></div>
+      <h3>Düzenle</h3><p>Çetele tablosu ya da sıklık tablosuyla say ve yaz.</p>
+      <svg class="arr" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20h24M20 8l12 12-12 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="fcard rv" data-s="o3" style="--k:var(--blue)"><div class="num">3</div>
+      <div class="ic"><svg width="160" height="140" viewBox="0 0 160 140" aria-hidden="true"><path d="M14 8v118h138" fill="none" stroke="#1E2440" stroke-width="6" stroke-linecap="round"/><rect class="gb" style="--i:0" x="30" y="70" width="24" height="54" rx="4" fill="#FF8A3D"/><rect class="gb" style="--i:1" x="64" y="30" width="24" height="94" rx="4" fill="#3D7BF0"/><rect class="gb" style="--i:2" x="98" y="54" width="24" height="70" rx="4" fill="#16A074"/></svg></div>
+      <h3>Görselleştir</h3><p>Sütun grafiği çiz. Cevap tek bakışta görünsün!</p>
+      <svg class="arr" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20h24M20 8l12 12-12 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="fcard rv" data-s="o4" style="--k:var(--pur)"><div class="num">4</div>
+      <div class="ic"><svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true"><circle cx="58" cy="58" r="40" fill="#EDE5FF" stroke="#1E2440" stroke-width="6"/><path d="M88 88l36 36" stroke="#1E2440" stroke-width="12" stroke-linecap="round"/><path d="M46 50q0-14 13-14t13 12q0 8-10 12v8M62 80v2" fill="none" stroke="#8A5CF6" stroke-width="6" stroke-linecap="round"/></svg></div>
+      <h3>Yorumla</h3><p>En çok? En az? Toplam kaç? Farkı ne?</p></div>
+  </div>
+  <div class="nt">Özet (yaklaşık 1 dakika). Her → bir adımı açar. Sınıfa sorun: “Meyve oylamasında hangi adımları yaptık?” 1. Parmak kaldırarak veri topladık, 2. saydık, 3. sütun grafiğini çizdik, 4. soruları cevapladık.</div>
+</section>
+
+<!-- S2 ÖZET: KONTROL LİSTESİ -->
+<style>
+#sS2{display:grid;grid-template-columns:840px 1fr;gap:40px;align-items:center;padding:48px 72px}
+#sS2 .list{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+#sS2 .ci{display:flex;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:12px 20px;box-shadow:0 8px 0 #1E244014;font-size:25px}
+#sS2 .ci b{font-family:Fredoka;font-weight:600;font-size:29px;display:block;color:var(--ink)}
+#sS2 .ck{flex:none;width:50px;height:50px;border-radius:50%;background:var(--grn);display:grid;place-items:center}
+#sS2 .ci.shown .ck{animation:pop .5s .15s cubic-bezier(.3,1.6,.5,1) both}
+#sS2 .done{margin-top:16px;background:var(--yel);border-radius:20px;padding:14px 20px;font-weight:800;font-size:27px}
+</style>
+<section class="slide alt" id="sS2" data-p="5" data-steps="k1 k2 k3 k4 k5">
+  <div id="cS2" class="a-pop"></div>
+  <div>
+    <h2 class="a-rise" style="font-size:46px">İyi bir sütun grafiğinde…</h2>
+    <div class="list">
+      <div class="ci rv" data-s="k1"><span class="ck"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 16l7 7L25 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Başlık</b>Grafik neyi anlatıyor?</span></div>
+      <div class="ci rv" data-s="k2"><span class="ck"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 16l7 7L25 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Dikey eksen: KAÇ?</b>Sayılar 0’dan başlar, eşit artar.</span></div>
+      <div class="ci rv" data-s="k3"><span class="ck"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 16l7 7L25 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Yatay eksen: NE?</b>Karşılaştırdığımız gruplar yazılır.</span></div>
+      <div class="ci rv" data-s="k4"><span class="ck"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 16l7 7L25 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Sütunlar: BOY = SAYI</b>Genişlikler ve aralar eşit.</span></div>
+    </div>
+    <div class="done rv" data-s="k5">Artık sütun grafiği okuyup çizebiliriz!</div>
+  </div>
+  <div class="nt">Özet (yaklaşık 1 dakika). Her → grafiğin bir parçasını parlatır ve listede işaretler: başlık, dikey eksen, yatay eksen, sütunlar. Sınıfla birlikte “Başlık var mı? Var!” diye kontrol edin.</div>
+</section>
+
 <!-- 11 DOĞRU MU YANLIŞ MI -->
 <style>
 #s11 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:30px;margin-top:36px;height:640px}
@@ -566,7 +625,7 @@ const $=s=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stage=$('#stage'), slides=$$('.slide');
 const PC=['','#3D7BF0','#FF8A3D','#16A074','#8A5CF6','#EE4F86'];
-const PT=['','~4 dk','~3 dk','~4 dk','~4 dk','~5 dk'];
+const PT=['','~4 dk','~3 dk','~4 dk','~4 dk','~7 dk'];
 const SH=[{n:'Çok Küçük',v:37},{n:'Küçük',v:51},{n:'Orta',v:83},{n:'Büyük',v:55},{n:'Çok Büyük',v:41}];
 const BK=[{n:'Masal',v:70},{n:'Roman',v:50},{n:'Yemek',v:25},{n:'Çizgi Roman',v:35}];
 const EMO={elma:'🍎',muz:'🍌','çilek':'🍓',karpuz:'🍉',portakal:'🍊','üzüm':'🍇',kiraz:'🍒','şeftali':'🍑',armut:'🍐',ananas:'🍍',kivi:'🥝',mandalina:'🍊',kavun:'🍈',limon:'🍋',mango:'🥭','yaban mersini':'🫐','hindistan cevizi':'🥥',avokado:'🥑','yeşil elma':'🍏',erik:'🫐'};
@@ -799,6 +858,13 @@ enter.sZ=()=>{
 };
 ['n1','n2','n3','n4','n5'].forEach((n,k)=>acts[n]=()=>{const sv=svgOf('#cZ');if(sv&&QZA[k])hl(sv,QZA[k][2])});
 $('#backZ').onclick=()=>go(idx('#sW'));
+
+/* ---------- özet ---------- */
+enter.sS2=()=>{$('#cS2').innerHTML=chart({data:PET,w:840,h:760,max:7,step:1,marks:true,title:'Sınıfımızın Evcil Hayvanları',yl:'Öğrenci Sayısı',xl:'Evcil\nHayvan'})};
+const f2=k=>{const sv=svgOf('#cS2');if(sv)sv.dataset.f=k};
+acts.k1=()=>f2('title');acts.k2=()=>f2('y');acts.k3=()=>f2('x');
+acts.k4=()=>{f2('bars');const sv=svgOf('#cS2');sv&&sv.classList.add('sw','sg')};
+acts.k5=()=>f2('all');
 /* ---------- gezinme ---------- */
 function steps(){return (slides[cur].dataset.steps||'').split(' ').filter(Boolean)}
 function go(i,done){
