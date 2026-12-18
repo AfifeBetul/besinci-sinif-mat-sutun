@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sütun grafiği</title>
+<meta name="claude:search" content="5. sınıf matematik dersi için animasyonlu, etkileşimli bir sınıf sunumu: sütun grafiğinin başlığı, yatay ekseni, dikey ekseni ve sütunları adım adım anlatılır. Sınıfta meyve oylaması yapılır, bir büyücü rastgele hayvanlar yaratır, oylar girilir ve butona basınca sütun grafiği çizilir. Ok tuşlarıyla ilerleyen ders slaytı, veri görselleştirme etkinliği.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#FFF8EC;--bg2:#EAF2FF;--ink:#1E2440;--soft:#4B5372;--blue:#3D7BF0;--org:#FF8A3D;--grn:#16A074;--pink:#EE4F86;--yel:#FFC531;--pur:#8A5CF6;--red:#E0393F;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#171C33}
+body{font:30px/1.4 Nunito,system-ui,sans-serif;color:var(--ink)}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.05;font-weight:600}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:absolute;left:50%;top:calc(50% - 28px);width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--s,1));border-radius:6px;overflow:hidden;background:var(--bg)}
+.slide{position:absolute;inset:0;padding:64px 88px;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.slide.on{opacity:1;visibility:visible}
+.slide.alt{background:var(--bg2)}
+.slide h2{font-size:64px;color:var(--ink)}
+.lead{font-size:30px;color:var(--soft);margin:14px 0 0}
+.nt{display:none}
+.on .a-rise{animation:rise .7s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d,0s)}
+.on .a-pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,0s)}
+.on .a-fade{animation:fade .6s both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes fade{from{opacity:0}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.rv.shown{opacity:1;transform:none}
+svg .rv{transform:none}
+.btn{border:0;border-radius:999px;padding:14px 30px;font-weight:800;font-size:28px;background:var(--ink);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+.btn.b{background:var(--blue)}.btn.o{background:var(--org)}.btn.g{background:var(--grn)}.btn.p{background:var(--pink)}.btn.u{background:var(--pur)}.btn.y{background:var(--yel);color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 6px 0 rgba(30,36,64,.15)}
+.btn.sel{outline:5px solid var(--ink);outline-offset:3px}
+.pill{display:inline-block;border-radius:999px;padding:6px 20px;font-weight:800;font-size:26px}
+/* chart */
+.ch{display:block;overflow:visible;font-family:Nunito,sans-serif}
+.ch .gl{stroke:#1E244022;stroke-width:2;stroke-dasharray:6 6}
+.ch .ax{stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.ch .ah{fill:var(--ink)}
+.ch .tk{font-size:24px;font-weight:700;fill:var(--soft)}
+.ch .cat{font-size:25px;font-weight:800;fill:var(--ink)}
+.ch .emo{font-size:46px;font-family:Fredoka,sans-serif;font-weight:700;fill:var(--ink)}
+.ch .at{font-size:26px;font-weight:800;fill:var(--ink);font-family:Fredoka,sans-serif}
+.ch .ct{font-size:32px;font-weight:600;fill:var(--ink);font-family:Fredoka,sans-serif}
+.ch .val{font-size:28px;font-weight:800;fill:var(--ink)}
+.ch .bar rect{transform-box:fill-box;transform-origin:50% 100%;animation:gy .9s cubic-bezier(.3,1.35,.5,1) both;animation-delay:calc(var(--i)*.18s + .15s)}
+.ch.hz .bar rect{transform-origin:0 50%;animation-name:gx}
+.ch .val{animation:fade .4s both;animation-delay:calc(var(--i)*.18s + .85s)}
+@keyframes gy{from{transform:scaleY(0)}}
+@keyframes gx{from{transform:scaleX(0)}}
+.ch .bar{transition:opacity .35s}
+.ch .bar.dim{opacity:.2}
+.ch .bar.hot rect{stroke:var(--ink);stroke-width:5}
+.ch .bar.hot{animation:bump .7s}
+@keyframes bump{40%{transform:translateY(-14px)}}
+.ch.hz .bar.hot{animation-name:bumpx}
+@keyframes bumpx{40%{transform:translateX(14px)}}
+.clickable .bar{cursor:pointer}
+.ch .rl line{stroke:var(--ink);stroke-width:3;stroke-dasharray:10 8;animation:fade .4s both}
+.ch .rl rect{fill:var(--yel);stroke:var(--ink);stroke-width:3}
+.ch .rl text{font-size:28px;font-weight:800;fill:var(--ink);text-anchor:middle}
+.ch .rl g{animation:pop .5s .2s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:center}
+.ch .wm,.ch .gm{opacity:0;transition:opacity .5s}
+.ch.sw .wm,.ch.sg .gm{opacity:1}
+.ch .wm line{stroke:#fff;stroke-width:4}.ch .wm path{fill:#fff}
+.ch .gm line{stroke:var(--org);stroke-width:4}.ch .gm path{fill:var(--org)}
+.ch[data-f]>g{opacity:.12;transition:opacity .45s}
+.ch[data-f=all]>g,.ch[data-f=x] .p-x,.ch[data-f=y] .p-y,.ch[data-f=bars] .p-bars,.ch[data-f=title] .p-title{opacity:1}
+.ch[data-f=x] .p-x,.ch[data-f=y] .p-y,.ch[data-f=bars] .p-bars,.ch[data-f=title] .p-title{animation:glow 1.4s ease-in-out 2}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #FFC531) drop-shadow(0 0 4px #FFC531)}}
+</style>
+
+<div id="stage">
+
+<!-- 1 KAPAK -->
+<style>
+#s1{background:var(--blue);color:#fff;display:flex;flex-direction:column;justify-content:center}
+#s1 .kick{font-size:30px;font-weight:800;color:#DCE7FF}
+#s1 h1{font-size:168px;color:#fff;margin:18px 0 10px}
+#s1 .sub{font-size:44px;font-family:Fredoka;font-weight:500;color:#FFE7A6}
+#s1 .deco{position:absolute;right:90px;bottom:0;display:flex;align-items:flex-end;gap:22px;height:620px}
+#s1 .deco i{display:block;width:78px;border-radius:14px 14px 0 0;transform-origin:bottom;animation:gy 1s cubic-bezier(.3,1.35,.5,1) both,bob 3.2s ease-in-out infinite alternate;animation-delay:calc(var(--k)*.12s),calc(var(--k)*.4s + 1.2s)}
+@keyframes bob{to{transform:scaleY(.82)}}
+#s1 .base{position:absolute;right:70px;bottom:0;width:640px;height:8px;background:#fff;border-radius:4px}
+#s1 .who{position:absolute;left:88px;bottom:60px;font-size:26px;color:#DCE7FF}
+</style>
+<section class="slide" id="s1" data-p="1">
+  <div class="kick a-rise">5. SINIF MATEMATİK · İSTATİSTİKSEL ARAŞTIRMA SÜRECİ</div>
+  <h1 class="a-rise" style="--d:.15s">Sütun<br>Grafiği</h1>
+  <div class="sub a-rise" style="--d:.3s">Verileri sütunlarla anlatalım!</div>
+  <div class="who a-fade" style="--d:1s">İlerlemek için → tuşuna ya da sağ alttaki oka bas</div>
+  <div class="deco" aria-hidden="true">
+    <i style="--k:0;height:240px;background:#FFC531"></i>
+    <i style="--k:1;height:360px;background:#FF8A3D"></i>
+    <i style="--k:2;height:560px;background:#fff"></i>
+    <i style="--k:3;height:400px;background:#EE4F86"></i>
+    <i style="--k:4;height:290px;background:#7FE0B8"></i>
+    <i style="--k:5;height:450px;background:#B9A0FF"></i>
+  </div>
+  <div class="base"></div>
+  <div class="nt">Merhaba! Bugün verileri bir resim gibi göstermenin yolunu öğreneceğiz: sütun grafiği. Sınıfa sorun: “Daha önce grafik gören var mı? Nerede gördünüz?” (haber, oyun, market…). Sonra → ile ilerleyin.</div>
+</section>
+
+<!-- A VERİ NEDİR -->
+<style>
+#sA{display:grid;grid-template-columns:1fr 560px;gap:50px}
+#sA .def{background:#fff;border-radius:26px;padding:26px 32px;box-shadow:0 8px 0 #1E244014;font-size:32px;margin-top:22px;border-left:14px solid var(--blue)}
+#sA .def b{color:var(--blue)}
+#sA .ex{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}
+#sA .ex>div{background:#fff;border-radius:22px;padding:24px 26px;box-shadow:0 8px 0 #1E244014}
+#sA .ex h3{font-size:34px;margin-bottom:12px}
+#sA .ex ul{margin:0;padding-left:30px;font-size:29px;line-height:1.6}
+#sA .poll{background:var(--blue);color:#fff;border-radius:30px;padding:34px;display:flex;flex-direction:column;gap:22px;align-self:start;margin-top:10px}
+#sA .poll h3{font-size:40px;color:#fff}
+#sA .poll .sm{font-size:24px;color:#DCE7FF}
+#sA .opt{display:flex;align-items:center;gap:18px;background:#fff;color:var(--ink);border-radius:22px;padding:14px 18px}
+#sA .opt .nm{font-family:Fredoka;font-weight:600;font-size:36px;flex:1}
+#sA .opt .c{font-family:Fredoka;font-weight:700;font-size:56px;min-width:70px;text-align:center}
+#sA .opt .c.bump{animation:pop .35s}
+#sA .opt .pm{width:60px;height:60px;border-radius:50%;border:0;color:#fff;font-size:36px;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+#sA .opt .pm.m{width:44px;height:44px;font-size:28px;background:#C9CEDF}
+#sA .got{background:var(--yel);color:var(--ink);border-radius:20px;padding:16px 20px;font-weight:800;font-size:28px}
+</style>
+<section class="slide" id="sA" data-p="1" data-steps="vk vs vw">
+  <div>
+    <h2 class="a-rise">Veri nedir?</h2>
+    <div class="def a-rise" style="--d:.1s"><b>Veri:</b> Bir soruya cevap bulmak için topladığımız bilgilerdir. Sayılar, cevaplar, ölçümler… hepsi veri olabilir.</div>
+    <div class="ex">
+      <div class="rv" data-s="vs"><h3 style="color:var(--org)">Sayı ile söylenenler</h3><ul><li>Sınıfımızda 28 kişi var.</li><li>Bugün hava 12 derece.</li><li>Boyum 140 cm.</li></ul></div>
+      <div class="rv" data-s="vw"><h3 style="color:var(--grn)">Kelime ile söylenenler</h3><ul><li>En sevdiğim renk mavi.</li><li>Okula otobüsle geliyorum.</li><li>Kedim var.</li></ul></div>
+    </div>
+  </div>
+  <div class="poll a-pop" style="--d:.2s">
+    <h3>Bugün kahvaltı yaptın mı?</h3>
+    <div class="sm">Parmak kaldırın, sayalım!</div>
+    <div class="opt"><span class="nm">Evet</span><button class="pm m" data-pa="0" data-d="-1" aria-label="Evet bir azalt">−</button><span class="c" id="pa0">0</span><button class="pm" style="background:var(--grn)" data-pa="0" data-d="1" aria-label="Evet bir artır">+</button></div>
+    <div class="opt"><span class="nm">Hayır</span><button class="pm m" data-pa="1" data-d="-1" aria-label="Hayır bir azalt">−</button><span class="c" id="pa1">0</span><button class="pm" style="background:var(--pink)" data-pa="1" data-d="1" aria-label="Hayır bir artır">+</button></div>
+    <div class="got rv" data-s="vk">Az önce topladığımız bu cevaplar birer <u>veri</u>!</div>
+  </div>
+  <div class="nt">Önce soruyu sorun: “Bugün kahvaltı yapan parmak kaldırsın!” Sayıp + ile girin, sonra “yapmayanlar”. → “Az önce topladığımız bu cevaplar birer veri!” → Sayı ile söylenen veri örnekleri. → Kelime ile söylenen veri örnekleri. Çocuklardan birer örnek daha isteyin.</div>
+</section>
+
+<!-- B NEDEN İHTİYAÇ VAR -->
+<style>
+#sB .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+#sB .tools{display:flex;gap:14px;flex:none}
+#sB .tools .btn{font-size:24px;padding:12px 22px;white-space:nowrap}
+#areaB{position:relative;margin-top:18px;height:580px;background:#fff;border-radius:28px;box-shadow:0 8px 0 #1E244014;overflow:hidden}
+#areaB .chip{position:absolute;width:150px;height:46px;border-radius:23px;display:grid;place-items:center;font-weight:800;font-size:24px;color:#fff;transition:left .9s cubic-bezier(.6,0,.2,1),top .9s cubic-bezier(.6,0,.2,1),opacity .5s;transition-delay:calc(var(--k)*28ms)}
+.on #areaB .chip{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--k)*30ms + .3s)}
+#areaB .gl2{position:absolute;bottom:14px;width:150px;text-align:center;font-weight:800;font-size:26px}
+#areaB .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#cdB{position:absolute;right:24px;top:18px;width:120px;height:120px;border-radius:50%;background:var(--org);color:#fff;font:700 64px Fredoka,sans-serif;display:none;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.15);z-index:5}
+#cdB.go{display:grid}
+#sB .say{margin-top:14px;font-size:28px;font-weight:800}
+</style>
+<section class="slide alt" id="sB" data-p="1" data-steps="cd grp bar">
+  <div class="hd">
+    <div>
+      <h2 class="a-rise">Neden ihtiyaç var?</h2>
+      <p class="lead a-rise" style="--d:.1s">30 öğrenciye en sevdiği rengi sorduk. <b>En çok hangi renk seçilmiş?</b></p>
+    </div>
+    <div class="tools a-rise" style="--d:.2s">
+      <button class="btn o" data-run="cd">10 saniyede bul!</button>
+      <button class="btn b" data-run="grp">Düzenle</button>
+      <button class="btn g" data-run="bar">Grafiğe çevir</button>
+    </div>
+  </div>
+  <div id="areaB"><div id="cdB">10</div></div>
+  <div class="say" id="sayB">Karışık veriden cevabı bulmak zor, değil mi?</div>
+  <div class="nt">30 renk karışık duruyor. “10 saniyede bul!”a basın, çocuklar en çok seçilen rengi bulmaya çalışsın. Süre bitince sorun: “Emin misiniz? Neden zordu?” → “Düzenle”: renkler gruplanır ve sütunlar gibi dizilir. → “Grafiğe çevir”: sütun grafiği. Mesaj: Veriyi düzenleyip görselleştirince cevap tek bakışta görünür. Günlük hayattan örnek isteyin: hava durumu, maç istatistikleri, telefonun şarj çubuğu…</div>
+</section>
+
+<!-- C ARAÇLAR -->
+<style>
+#sC{display:grid;grid-template-columns:520px 1fr;gap:40px}
+#sC .tabs{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+#sC .tabs .btn{text-align:left}
+#sC .exp{background:#fff;border-radius:22px;padding:20px 24px;box-shadow:0 8px 0 #1E244014;font-size:27px;margin-top:20px;min-height:150px}
+#sC .exp b{font-family:Fredoka;font-weight:600;font-size:32px;display:block;margin-bottom:4px}
+#dispC{background:#fff;border-radius:28px;box-shadow:0 8px 0 #1E244014;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative}
+#dispC .cap{font-family:Fredoka;font-weight:600;font-size:34px}
+#dispC .hint{font-size:28px;color:var(--soft);text-align:center;padding:40px}
+#dispC table{border-collapse:collapse;font-size:34px;min-width:560px}
+#dispC th{background:var(--yel);padding:14px 26px;text-align:left;font-family:Fredoka;font-weight:600}
+#dispC td{padding:12px 26px;border-top:2px solid #1E244012}
+#dispC tr{animation:rise .5s both;animation-delay:calc(var(--k)*.15s)}
+#dispC .tl{stroke:var(--ink);stroke-width:6;stroke-linecap:round;animation:fade .2s both;animation-delay:calc(var(--n)*90ms)}
+#dispC .dotc{animation:drop .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--n)*70ms)}
+@keyframes drop{from{opacity:0;transform:translateY(-60px)}}
+</style>
+<section class="slide" id="sC" data-p="2" data-steps="t1 t2 t4">
+  <div>
+    <h2 class="a-rise" style="font-size:54px">Veri görselleştirme araçları</h2>
+    <div class="tabs">
+      <button class="btn y a-rise" style="--d:.1s" data-run="t1">1. Çetele tablosu</button>
+      <button class="btn o a-rise" style="--d:.15s" data-run="t2">2. Sıklık tablosu</button>
+      <button class="btn b a-rise" style="--d:.2s" data-run="t4">3. Sütun grafiği</button>
+    </div>
+    <div class="exp a-rise" style="--d:.3s" id="xC"><b>Aynı veri, farklı araçlar</b>16 öğrenciye evcil hayvan sorduk. Bir araca tıkla!</div>
+  </div>
+  <div id="dispC" class="a-pop" style="--d:.2s"></div>
+  <div class="nt">Aynı veriyi (16 öğrencinin evcil hayvanı) üç farklı araçla gösteriyoruz. Her → bir aracı açar. Çetele tablosu ve sıklık tablosu verileri düzenler, sütun grafiği görselleştirir. Sorun: “Hangisinde en çok olanı en hızlı gördünüz?” Bugünkü konumuz: sütun grafiği!</div>
+</section>
+
+<!-- 4 YATAY EKSEN -->
+<style>
+#s4 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+#s4 .big{font-family:Fredoka;font-weight:600;font-size:40px;color:var(--grn)}
+#s4 .card{background:#fff;border-radius:22px;padding:18px 26px;box-shadow:0 8px 0 #1E244014;width:560px;font-size:28px}
+#s4 .card b{color:var(--grn)}
+#s4 svg{display:block;margin-top:20px;overflow:visible}
+#s4 .line{stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400}
+#s4.on .line{animation:draw 1.2s .3s ease-out forwards}
+#s4 .head{opacity:0}
+#s4.on .head{animation:fade .3s 1.4s both;opacity:1}
+@keyframes draw{to{stroke-dashoffset:0}}
+#s4 .shirt{transform-box:fill-box;transform-origin:50% 100%}
+#s4.on .shirt{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--k)*.22s + 1.3s)}
+#s4 .lb{font-size:28px;font-weight:800;fill:var(--ink);text-anchor:middle}
+#s4.on .lb{animation:fade .4s both;animation-delay:calc(var(--k)*.22s + 1.6s)}
+#s4 .gm line{stroke:var(--org);stroke-width:4}#s4 .gm path{fill:var(--org)}
+#s4 .gt{font-size:26px;font-weight:800;fill:var(--org);text-anchor:middle}
+</style>
+<section class="slide" id="s4" data-p="2" data-steps="esit">
+  <div class="top">
+    <div>
+      <h2 class="a-rise">Yatay Eksen</h2>
+      <div class="big a-rise" style="--d:.1s">Soldan sağa giden çizgi</div>
+    </div>
+    <div class="card a-rise" style="--d:.2s">Yatay eksen <b>“NE?”</b> sorusunu cevaplar. Üzerine karşılaştırdığımız <b>grupları</b> yazarız: bedenler, meyveler, kitap türleri…</div>
+  </div>
+  <svg width="1424" height="520" viewBox="0 0 1424 520" aria-label="Yatay eksen üzerinde büyüklükleri artan beş tişört ve altlarında beden adları">
+    <line class="line" x1="10" y1="380" x2="1390" y2="380"/>
+    <path class="head" d="M1410 380 l-28 -18 v36z" fill="#1E2440"/>
+    <g id="shirts"></g>
+    <g class="rv" data-s="esit" id="gaps4"></g>
+  </svg>
+  <div class="nt">Şimdi sütun grafiğinin parçalarına geçiyoruz. Yatay eksen soldan sağa uzanır. Üzerinde gruplar yazar, yani “NE?” sorusunun cevabı. Burada beden adları var. → ile aralıkların eşit olduğunu gösterin: “Gruplar arasındaki boşluklar hep aynı.”</div>
+</section>
+
+<!-- 5 DİKEY EKSEN -->
+<style>
+#s5{display:grid;grid-template-columns:360px 1fr;gap:50px}
+#s5 .ax{overflow:visible}
+#s5 .vline{stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-dasharray:760;stroke-dashoffset:760}
+#s5.on .vline{animation:draw 1.1s .2s ease-out forwards}
+#s5 .head{opacity:0}#s5.on .head{animation:fade .3s 1.2s both;opacity:1}
+#s5 .t{font-size:30px;font-weight:800;fill:var(--ink)}
+#s5 .t,#s5 .tm{opacity:0}
+#s5.on .t,#s5.on .tm{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--k)*.32s + 1.2s);opacity:1}
+#s5 .tm{stroke:var(--ink);stroke-width:4}
+#s5 .big{font-family:Fredoka;font-weight:600;font-size:40px;color:var(--pink);margin-top:6px}
+#s5 .card{background:#fff;border-radius:22px;padding:18px 26px;box-shadow:0 8px 0 #1E244014;font-size:28px;margin-top:22px}
+#s5 .card b{color:var(--pink)}
+#s5 .cmp{display:flex;gap:30px;margin-top:26px}
+#s5 .box{flex:1;background:#fff;border-radius:22px;padding:16px 22px;box-shadow:0 8px 0 #1E244014;display:flex;gap:18px;align-items:center}
+#s5 .box h3{font-size:34px}
+#s5 .box svg{flex:none}
+#s5 .ok{background:#D5F5E8;color:#0B6B4C}.bad{background:#FFE0E1;color:#A3161B}
+</style>
+<section class="slide" id="s5" data-p="3" data-steps="hangi cevap">
+  <svg class="ax" width="360" height="772" viewBox="0 0 360 772" aria-label="Aşağıdan yukarı çizilen dikey eksen, 0'dan 90'a onar onar artan sayılar">
+    <line class="vline" x1="250" y1="752" x2="250" y2="40"/>
+    <path class="head" d="M250 18 l-18 28 h36z" fill="#1E2440"/>
+    <g id="ticks5"></g>
+  </svg>
+  <div>
+    <h2 class="a-rise">Dikey Eksen</h2>
+    <div class="big a-rise" style="--d:.1s">Aşağıdan yukarı çıkan çizgi</div>
+    <div class="card a-rise" style="--d:.2s">Dikey eksen <b>“KAÇ TANE?”</b> sorusunu cevaplar. Sayılar <b>0’dan başlar</b> ve <b>eşit aralıklarla</b> artar: 10, 20, 30… Tıpkı bir merdivenin basamakları gibi!</div>
+    <div class="cmp">
+      <div class="box rv" data-s="hangi">
+        <svg width="150" height="300" viewBox="0 0 150 300" aria-label="Eşit aralıklı eksen: 0, 10, 20, 30, 40, 50">
+          <line x1="100" y1="280" x2="100" y2="14" stroke="#1E2440" stroke-width="5"/>
+          <g font-size="26" font-weight="800" fill="#1E2440" text-anchor="end" id="okAx"></g>
+        </svg>
+        <div><h3>A ekseni</h3><span class="pill ok rv" data-s="cevap">Doğru: hep 10 artıyor</span></div>
+      </div>
+      <div class="box rv" data-s="hangi">
+        <svg width="150" height="300" viewBox="0 0 150 300" aria-label="Düzensiz eksen: 0, 5, 20, 25, 50, 60">
+          <line x1="100" y1="280" x2="100" y2="14" stroke="#1E2440" stroke-width="5"/>
+          <g font-size="26" font-weight="800" fill="#1E2440" text-anchor="end" id="badAx"></g>
+        </svg>
+        <div><h3>B ekseni</h3><span class="pill bad rv" data-s="cevap">Yanlış: sayılar düzensiz atlıyor</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="nt">Dikey eksen aşağıdan yukarı çıkar. Sayılar belirirken sınıfla birlikte “0, 10, 20…” diye sayın. → “Hangisi doğru? A mı B mi?” diye sorun, parmak kaldırtın. → Cevabı gösterin: Basamakları eşit olmayan merdivenden düşeriz, aralıkları eşit olmayan grafik de bizi yanıltır.</div>
+</section>
+
+<!-- 6 SÜTUN -->
+<style>
+#s6{display:grid;grid-template-columns:960px 1fr;gap:40px;align-items:center}
+#s6 .pts{display:flex;flex-direction:column;gap:16px;margin-top:20px}
+#s6 .pt{background:#fff;border-radius:20px;padding:16px 22px;font-size:27px;box-shadow:0 8px 0 #1E244014;border-left:12px solid var(--blue)}
+#s6 .pt b{font-family:Fredoka;font-weight:600}
+#s6 .tip{font-size:24px;color:var(--soft);margin-top:14px}
+</style>
+<section class="slide alt" id="s6" data-p="3" data-steps="boy gen ara">
+  <div id="c6" class="clickable a-pop"></div>
+  <div>
+    <h2 class="a-rise">Sütun</h2>
+    <div class="pts">
+      <div class="pt rv" data-s="boy"><b>Boyu, sayıyı söyler.</b> Tepesinden dikey eksene bak: Orta beden 83 öğrenci.</div>
+      <div class="pt rv" data-s="gen" style="border-color:#9BB9F5"><b>Bütün sütunlar eşit genişlikte.</b> Kalın-ince sütun olmaz.</div>
+      <div class="pt rv" data-s="ara" style="border-color:var(--org)"><b>Aralar eşit.</b> Sütunlar arasındaki boşluklar aynı.</div>
+    </div>
+    <div class="tip a-fade" style="--d:1.4s">İpucu: Bir sütuna tıkla, sayısını gör.</div>
+  </div>
+  <div class="nt">Sütunun boyu o gruptaki sayıyı gösterir. → Orta bedenin tepesinden eksene kesikli çizgi iner: 83. → Eşit genişlik. → Eşit aralık. Bir öğrenciyi tahtaya çağırın, başka bir sütuna tıklatıp sayısını okutun.</div>
+</section>
+
+<!-- 7 KİTAPÇI -->
+<style>
+#s7{display:grid;grid-template-columns:900px 1fr;gap:36px}
+#s7 .qs{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+#s7 .qb{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:#fff;border:0;border-radius:18px;padding:12px 18px;text-align:left;font-size:25px;font-weight:700;box-shadow:0 6px 0 #1E244014;color:var(--ink)}
+#s7 .qb .l{flex:none;width:42px;height:42px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-family:Fredoka;font-weight:600}
+#s7 .qb .a{margin-left:auto;flex:none;background:var(--ink);color:#fff;border-radius:999px;padding:4px 16px;font-weight:800}
+#s7 .src{font-size:22px;color:var(--soft)}
+</style>
+<section class="slide" id="s7" data-p="3" data-steps="q1 q2 q3 q4 q5 q6">
+  <div>
+    <h2 class="a-rise" style="font-size:56px">Grafik okuma zamanı!</h2>
+    <div class="src a-rise" style="--d:.05s">Ders kitabı, Örnek 2 · Bir kitapçının bir haftada sattığı kitaplar</div>
+    <div id="c7" class="clickable a-pop" style="--d:.1s;margin-top:6px"></div>
+  </div>
+  <div class="qs">
+    <button class="qb a-rise" style="--d:.2s" data-run="q1"><span class="l">a</span>Senin tercihin hangisi olurdu?<span class="a rv" data-s="q1">Parmak kaldır!</span></button>
+    <button class="qb a-rise" style="--d:.25s" data-run="q2"><span class="l">b</span>En çok satılan tür?<span class="a rv" data-s="q2">Masal</span></button>
+    <button class="qb a-rise" style="--d:.3s" data-run="q3"><span class="l">c</span>En az satılan tür?<span class="a rv" data-s="q3">Yemek</span></button>
+    <button class="qb a-rise" style="--d:.35s" data-run="q4"><span class="l">ç</span>Kaç çizgi roman satılmış?<span class="a rv" data-s="q4">35</span></button>
+    <button class="qb a-rise" style="--d:.4s" data-run="q5"><span class="l">d</span>Kaç masal kitabı satılmış?<span class="a rv" data-s="q5">70</span></button>
+    <button class="qb a-rise" style="--d:.45s" data-run="q6"><span class="l">e</span>Bir haftada toplam kaç kitap?<span class="a rv" data-s="q6">70+50+25+35 = 180</span></button>
+  </div>
+  <div class="nt">Ders kitabı sayfa 71, Örnek 2. Her soruyu önce sınıfa sorun, bir öğrenci cevap versin, sonra butona basın: cevap çıkar ve ilgili sütun parlar. Son soruda dört sayıyı birlikte toplayın.</div>
+</section>
+
+<!-- 9 OYLAMA -->
+<style>
+#s9 .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+#s9 .tot{font-family:Fredoka;font-size:36px;font-weight:600;color:var(--blue)}
+#grid9{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:40px}
+#grid9 .fc{padding:30px 14px 34px}
+#grid9 .fc .e{font-size:110px;height:130px;line-height:1.15}
+#grid9 .fc .n{font-size:42px;margin:6px 0 10px}
+#grid9 .fc input{font-size:72px;width:120px}
+#grid9 .fc .pm{width:76px;height:76px;font-size:46px}
+.fc{position:relative;background:#fff;border-radius:24px;padding:14px 14px 16px;box-shadow:0 8px 0 #1E244014;text-align:center;border-top:12px solid var(--c)}
+.fc .e{font-size:64px;line-height:1.1;height:72px}
+.fc .e .ltr{display:inline-grid;place-items:center;width:72px;height:66px;border-radius:50%;background:var(--c);color:#fff;font:700 30px Fredoka,sans-serif}
+.fc .n{font-family:Fredoka;font-weight:600;font-size:32px}
+.fc .row{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+.fc .pm{width:64px;height:64px;border-radius:50%;border:0;background:var(--c);color:#fff;font-size:40px;font-weight:800;line-height:1;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.fc .pm:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.fc .pm:focus-visible,.fc input:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+.fc input{width:96px;font:800 52px Fredoka,sans-serif;text-align:center;border:0;background:transparent;color:var(--ink);-moz-appearance:textfield}
+.fc input::-webkit-inner-spin-button{-webkit-appearance:none}
+.fc .x{position:absolute;right:10px;top:6px;border:0;background:none;font-size:28px;color:#9AA0B8;width:44px;height:44px}
+.fc.bump{animation:bumpc .35s}
+@keyframes bumpc{40%{transform:scale(1.06)}}
+.fc.add{display:flex;flex-direction:column;justify-content:center;gap:12px;border-top-color:#C9CEDF;background:#FFFFFF90}
+.fc.add input{width:100%;font:700 28px Nunito,sans-serif;border:3px dashed #C9CEDF;border-radius:14px;padding:10px;text-align:center}
+.fc.add .btn{font-size:24px;padding:10px 20px}
+#s9 .foot{display:flex;justify-content:flex-end;align-items:center;gap:20px;margin-top:26px}
+#s9 .msg{margin-right:auto;font-size:24px;color:var(--soft)}
+</style>
+<section class="slide" id="s9" data-p="4">
+  <div class="hd">
+    <div>
+      <h2 class="a-rise">En sevdiğin meyve hangisi?</h2>
+      <p class="lead a-rise" style="--d:.1s">Parmak kaldır! Her meyve için kaç kişi olduğunu sayıp gir.</p>
+    </div>
+    <div class="tot a-rise" style="--d:.2s" id="tot9">Toplam: 0 oy</div>
+  </div>
+  <div id="grid9" class="a-rise" style="--d:.25s"></div>
+  <div class="foot a-rise" style="--d:.35s">
+    <span class="msg" id="msg9">Veri toplama: Sınıftan cevapları topluyoruz.</span>
+    <button class="btn ghost" id="reset9">Sıfırla</button>
+    <button class="btn g" id="show9">Sütun grafiğini göster →</button>
+  </div>
+  <div class="nt">Sınıfa sorun: “En sevdiğiniz meyve hangisi?” Her meyveyi tek tek okuyun, parmak kaldıranları sayın ve + ile girin (sayıya tıklayıp yazmak da olur). Herkes bir kez oy versin. Bitince “Sütun grafiğini göster”e basın.</div>
+</section>
+
+<!-- 10 SINIF GRAFİĞİ -->
+<style>
+#s10{display:grid;grid-template-columns:940px 1fr;gap:34px;padding:48px 72px}
+#s10 .qs{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+#s10 .qb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:#fff;border:0;border-radius:18px;padding:16px 22px;text-align:left;font-size:26px;font-weight:800;box-shadow:0 6px 0 #1E244014;color:var(--ink)}
+#s10 .qb .a{font-family:Fredoka;font-weight:600;font-size:32px;color:var(--blue);min-height:40px}
+#s10 .tools{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+#s10 .tools .btn{font-size:22px;padding:10px 20px}
+#c10{height:800px;display:flex;align-items:center;justify-content:center}
+#s10 .empty{font-size:32px;text-align:center;color:var(--soft)}
+</style>
+<section class="slide alt" id="s10" data-p="4" data-steps="m1 m2 m3 m4">
+  <div id="c10"></div>
+  <div>
+    <h2 class="a-rise" style="font-size:46px">Bizim sınıfın grafiği!</h2>
+    <div class="qs" id="qs10"></div>
+    <div class="tools a-rise" style="--d:.4s">
+      <button class="btn ghost" id="back10">← Oylamaya dön</button>
+      <button class="btn u" id="flip10">Çevir ↻</button>
+    </div>
+  </div>
+  <div class="nt">Grafik çizildi! Önce sınıfa sorun: “Hangi sütun en uzun? Bu ne demek?” Sonra sağdaki soruları sırayla sorun, cevap verildikten sonra butona (ya da →) basın. Başlık, yatay eksen ve dikey ekseni grafiğin üzerinde tekrar gösterin.</div>
+</section>
+
+<!-- W BÜYÜCÜ -->
+<style>
+#sW{background:linear-gradient(160deg,#241650 0%,#3B2475 55%,#5B3A8F 100%);color:#fff;overflow:hidden}
+#sW h2{color:#fff}
+#sW .lead{color:#D9CCFF}
+#sW .sky i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.6;animation:tw 2.6s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.12;transform:scale(.5)}}
+#sW .ground{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(#ffffff00,#ffffff14)}
+#wiz{position:absolute;left:40px;top:258px;width:470px;transform-origin:50% 100%}
+.on #wiz{animation:rise .8s .1s cubic-bezier(.2,.9,.3,1.2) both}
+#sW .ctl{position:absolute;right:88px;top:64px;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+#sW .ctl .row{display:flex;gap:12px}
+#castB{font-size:40px;padding:20px 44px;background:var(--yel);color:var(--ink);box-shadow:0 8px 0 #B8860B}
+#sW .ctl .btn.sm{font-size:22px;padding:10px 20px;background:#ffffff22;color:#fff;box-shadow:none}
+#cntW{font-family:Fredoka;font-weight:600;font-size:32px;color:#FFE7A6}
+#sW .an{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 10px rgba(0,0,0,.35));pointer-events:none}
+#sW .an.idle{animation:float 3s ease-in-out infinite alternate;animation-delay:var(--fd)}
+@keyframes float{to{translate:0 -10px}}
+.st{position:absolute;left:0;top:0;width:var(--sz);height:var(--sz);background:var(--c);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);pointer-events:none;filter:drop-shadow(0 0 6px var(--c))}
+.orb{position:absolute;left:0;top:0;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#FFE27A 40%,#FFC53100 70%);pointer-events:none}
+.ring{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;border:6px solid #FFE27A;pointer-events:none}
+</style>
+<section class="slide" id="sW" data-p="5">
+  <div class="sky" id="skyW" aria-hidden="true"></div>
+  <div class="ground"></div>
+  <h2 class="a-rise">Büyücünün hayvanları</h2>
+  <p class="lead a-rise" style="--d:.1s;max-width:640px">Büyücümüz her büyüde rastgele bir hayvan yaratıyor. Bakalım hangisinden kaç tane olacak?</p>
+  <img id="wiz" src="img/buyucu.webp" alt="Elinde yıldızlı asa tutan, mavi şapkalı ve uzun beyaz sakallı büyücü">
+  <div class="ctl a-rise" style="--d:.2s">
+    <button class="btn" id="castB">Büyü yap! ✦</button>
+    <div id="cntW">Yaratılan hayvan: 0</div>
+    <div class="row"><button class="btn sm" id="sndB">Ses: Açık</button><button class="btn sm" id="clrB">Temizle</button></div>
+  </div>
+  <div id="zooW"></div>
+  <div class="nt">Büyücüyü tanıtın: “Bu büyücü hayvan yaratıyor ama hangisini yaratacağını kendisi de bilmiyor!” Öğrencilerden birkaçını sırayla çağırın, “Büyü yap!” butonuna bastırsınlar (10–15 hayvan yeterli). Bitince sorun: “Sizce hangi hayvandan en çok var? Saymadan söyleyebilir misiniz?” Sonra → ile grafiğe geçin.</div>
+</section>
+
+<!-- Z HAYVAN GRAFİĞİ -->
+<style>
+#sZ{display:grid;grid-template-columns:940px 1fr;gap:34px;padding:48px 72px}
+#sZ .qs{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+#sZ .qb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:#fff;border:0;border-radius:18px;padding:12px 22px;text-align:left;font-size:25px;font-weight:800;box-shadow:0 6px 0 #1E244014;color:var(--ink)}
+#sZ .qb .a{font-family:Fredoka;font-weight:600;font-size:30px;color:var(--pur);min-height:38px}
+#sZ .tools{display:flex;gap:14px;margin-top:20px}
+#sZ .tools .btn{font-size:22px;padding:10px 20px}
+#cZ{height:800px;display:flex;align-items:center;justify-content:center}
+#sZ .empty{font-size:32px;text-align:center;color:var(--soft)}
+</style>
+<section class="slide alt" id="sZ" data-p="5" data-steps="n1 n2 n3 n4 n5">
+  <div id="cZ"></div>
+  <div>
+    <h2 class="a-rise" style="font-size:46px">Hayvanlarımızın grafiği</h2>
+    <div class="qs" id="qsZ"></div>
+    <div class="tools a-rise" style="--d:.4s"><button class="btn ghost" id="backZ">← Büyücüye dön</button></div>
+  </div>
+  <div class="nt">Büyücünün yarattığı hayvanlar grafiğe döküldü. Soruları sırayla sorun; öğrenci cevap verdikten sonra butona (ya da →) basın. Toplama ve fark sorularında işlemi tahtada birlikte yapın.</div>
+</section>
+
+<!-- 11 DOĞRU MU YANLIŞ MI -->
+<style>
+#s11 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:30px;margin-top:36px;height:640px}
+.qc{background:#fff;border-radius:28px;padding:34px 36px;justify-content:space-between;box-shadow:0 8px 0 #1E244014;display:flex;flex-direction:column;gap:14px}
+.qc p{margin:0;font-size:36px;font-weight:800;line-height:1.3}
+.qc .r{display:flex;gap:14px;align-items:center}
+.qc .btn{font-size:30px;padding:14px 34px}
+.qc .fb{font-weight:800;font-size:26px;flex:1;opacity:0;transition:opacity .3s}
+.qc.done .fb{opacity:1}
+.qc.yes{background:#E3F8EF}.qc.no{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+</style>
+<section class="slide" id="s11" data-p="5">
+  <h2 class="a-rise">Doğru mu, yanlış mı?</h2>
+  <div class="grid" id="quiz"></div>
+  <div class="nt">Her kart için bir gönüllü seçin. Öğrenci cevabı söylesin, sonra butona basın. Yanlışsa sınıfla birlikte nedenini konuşun.</div>
+</section>
+
+<!-- 12 ÖZET -->
+<style>
+#s12 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:44px;min-height:440px}
+#s12 .c{background:#fff;border-radius:28px;padding:40px 36px;box-shadow:0 8px 0 #1E244014;border-top:14px solid var(--k)}
+#s12 .c h3{font-size:48px;color:var(--ink)}
+#s12 .c .q{font-family:Fredoka;font-size:62px;font-weight:700;color:var(--k);margin:22px 0;white-space:nowrap}
+#s12 .c p{margin:0;font-size:32px}
+#s12 .note{margin-top:40px;font-size:34px;background:var(--yel);border-radius:20px;padding:18px 26px;font-weight:700}
+</style>
+<section class="slide alt" id="s12" data-p="5">
+  <h2 class="a-rise">Unutma!</h2>
+  <div class="row">
+    <div class="c a-rise" style="--d:.15s;--k:var(--grn)"><h3>Yatay eksen</h3><div class="q">NE?</div><p>Karşılaştırdığımız gruplar yazılır. Aralar eşit olur.</p></div>
+    <div class="c a-rise" style="--d:.3s;--k:var(--pink)"><h3>Dikey eksen</h3><div class="q">KAÇ?</div><p>Sayılar 0’dan başlar, eşit aralıklarla artar.</p></div>
+    <div class="c a-rise" style="--d:.45s;--k:var(--blue)"><h3>Sütun</h3><div class="q">BOY = SAYI</div><p>Genişlikler eşit. En uzun sütun en çok olanı gösterir.</p></div>
+  </div>
+  <div class="note a-rise" style="--d:.65s">Grafiğe her zaman bir başlık yaz, eksenlere de ad ver!</div>
+  <div class="nt">Üç şeyi hatırlatın: Yatay eksen NE, dikey eksen KAÇ, sütunun boyu sayıyı söyler. Başlık ve eksen adları unutulmasın.</div>
+</section>
+
+<!-- 13 SON -->
+<style>
+#s13{background:var(--org);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#s13 h1{font-size:150px;color:#fff}
+#s13 p{font-size:40px;font-family:Fredoka;margin:16px 0 0;color:#FFF1D6}
+#s13 .dance{display:flex;gap:20px;align-items:flex-end;height:220px;margin-top:50px}
+#s13 .dance i{width:60px;border-radius:12px 12px 0 0;background:#fff;transform-origin:bottom;animation:gy .8s cubic-bezier(.3,1.35,.5,1) both,bob 1.4s ease-in-out infinite alternate;animation-delay:calc(var(--k)*.1s),calc(var(--k)*.2s + .8s)}
+</style>
+<section class="slide" id="s13" data-p="5">
+  <h1 class="a-pop">Teşekkürler!</h1>
+  <p class="a-rise" style="--d:.3s">Sorularınız var mı?</p>
+  <div class="dance" aria-hidden="true">
+    <i style="--k:0;height:90px"></i><i style="--k:1;height:150px;background:#FFE7A6"></i><i style="--k:2;height:220px"></i><i style="--k:3;height:170px;background:#FFE7A6"></i><i style="--k:4;height:120px"></i>
+  </div>
+  <div class="nt">Teşekkür edin ve soruları alın.</div>
+</section>
+
+</div>
+
+<!-- ALT ÇUBUK + NOTLAR -->
+<style>
+#bar{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:14px;padding:0 14px;font:600 16px Nunito,sans-serif;color:#C9CEDF}
+#bar .chip{border-radius:999px;padding:6px 14px;color:#fff;font-weight:800}
+#sl{flex:1;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;--p:0%}
+#sl::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#FFC531 var(--p),#2C3354 var(--p))}
+#sl::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#FFC531 var(--p),#2C3354 var(--p))}
+#sl::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-8px;border-radius:50%;background:#FFC531;border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+#sl::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#FFC531;border:4px solid #fff}
+#sl:focus-visible{outline:3px solid #FFC531;outline-offset:2px;border-radius:6px}
+#bar button{height:44px;min-width:44px;border:0;border-radius:10px;background:#2C3354;color:#fff;font:700 16px Nunito,sans-serif;padding:0 14px}
+#bar button:hover{background:#3A4370}
+#bar button:focus-visible{outline:3px solid #FFC531}
+#notes{position:fixed;left:50%;bottom:66px;transform:translateX(-50%);width:min(900px,94vw);background:#FFFDF6;color:#1E2440;border-radius:16px;padding:16px 20px;font:17px/1.5 Nunito,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.4);display:none}
+#notes.show{display:block}
+#notes b{display:block;font-family:Fredoka;font-weight:600;font-size:18px;margin-bottom:4px}
+</style>
+<nav id="bar">
+  <span class="chip" id="chip">Sunucu 1</span>
+  <span id="num">1 / 13</span>
+  <input type="range" id="sl" min="1" max="10" step="1" value="1" aria-label="Slayt seç">
+  <button id="nb" title="Konuşmacı notları (N)">Notlar</button>
+  <button id="pv" aria-label="Önceki slayt">◀</button>
+  <button id="nx" aria-label="Sonraki adım">▶</button>
+  <button id="fs" title="Tam ekran (F)">Tam ekran</button>
+</nav>
+<div id="notes"><b id="nh"></b><span id="nt"></span></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stage=$('#stage'), slides=$$('.slide');
+const PC=['','#3D7BF0','#FF8A3D','#16A074','#8A5CF6','#EE4F86'];
+const PT=['','~4 dk','~3 dk','~4 dk','~4 dk','~5 dk'];
+const SH=[{n:'Çok Küçük',v:37},{n:'Küçük',v:51},{n:'Orta',v:83},{n:'Büyük',v:55},{n:'Çok Büyük',v:41}];
+const BK=[{n:'Masal',v:70},{n:'Roman',v:50},{n:'Yemek',v:25},{n:'Çizgi Roman',v:35}];
+const EMO={elma:'🍎',muz:'🍌','çilek':'🍓',karpuz:'🍉',portakal:'🍊','üzüm':'🍇',kiraz:'🍒','şeftali':'🍑',armut:'🍐',ananas:'🍍',kivi:'🥝',mandalina:'🍊',kavun:'🍈',limon:'🍋',mango:'🥭','yaban mersini':'🫐','hindistan cevizi':'🥥',avokado:'🥑','yeşil elma':'🍏',erik:'🫐'};
+const FC=['#E5484D','#E8B400','#EE4F86','#16A074','#FF8A3D','#8A5CF6','#3D7BF0','#0FA3B1'];
+const DEF=()=>[['Muz','#E8B400'],['Çilek','#EE4F86'],['Kivi','#16A074'],['Portakal','#FF8A3D']].map(([n,c])=>({n,e:EMO[n.toLocaleLowerCase('tr')],c,v:0}));
+const ini=n=>{const w=n.trim().split(/\s+/);return (w.length>1?w[0][0]+(/^\d+$/.test(w[1])?w[1]:w[1][0]):w[0].slice(0,2)).toLocaleUpperCase('tr')};
+
+let cur=0, ptr=0, fruits=DEF(), flip8=false, flip10=false;
+
+/* ---------- grafik çizici ---------- */
+function dbl(x1,x2,y,cls){return `<g class="${cls}"><line x1="${x1+8}" x2="${x2-8}" y1="${y}" y2="${y}"/><path d="M${x1} ${y}l12 -8v16zM${x2} ${y}l-12 -8v16z"/></g>`}
+function chart(o){
+  const w=o.w,h=o.h,H=!!o.hz,n=o.data.length,max=o.max,st=o.step;
+  const T=o.title?142:74, L=H?(o.emoji?230:200):100, R=H?150:(o.xl?170:40), B=H?90:(o.emoji?130:80);
+  const pw=w-L-R, ph=h-T-B, col=i=>o.data[i].c||o.color||'#3D7BF0';
+  let g='',bars='',xs='',ys='',mk='';
+  if(!H){
+    for(let v=0;v<=max;v+=st){const y=T+ph-v/max*ph; if(v)g+=`<line class="gl" x1="${L}" x2="${L+pw}" y1="${y}" y2="${y}"/>`; ys+=`<text class="tk" x="${L-16}" y="${y+8}" text-anchor="end">${v}</text>`}
+    const slot=pw/n, bw=Math.min(slot*.55,120); let prev=null;
+    o.data.forEach((d,i)=>{const bh=d.v/max*ph,bx=L+slot*i+(slot-bw)/2,by=T+ph-bh,cx=bx+bw/2;
+      bars+=`<g class="bar" data-i="${i}" data-x="${cx}" data-y="${by}" data-v="${d.v}" style="--i:${i}"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="8" fill="${col(i)}"/><text class="val" x="${cx}" y="${by-14}" text-anchor="middle">${d.v}</text></g>`;
+      xs+=d.img?`<image href="${d.img}" x="${cx-36}" y="${T+ph+10}" width="72" height="72" preserveAspectRatio="xMidYMid meet"/><text class="cat" x="${cx}" y="${T+ph+112}" text-anchor="middle">${esc(d.n)}</text>`:o.emoji?`<text class="emo" x="${cx}" y="${T+ph+58}" text-anchor="middle">${d.e||esc(ini(d.n))}</text><text class="cat" x="${cx}" y="${T+ph+100}" text-anchor="middle">${esc(d.n)}</text>`:`<text class="cat" x="${cx}" y="${T+ph+42}" text-anchor="middle">${esc(d.n)}</text>`;
+      if(o.marks){mk+=dbl(bx+6,bx+bw-6,T+ph-26,'wm'); if(prev!==null)mk+=dbl(prev,bx,T+ph-26,'gm')}
+      prev=bx+bw;
+    });
+    ys=`<line class="ax" x1="${L}" y1="${T+ph}" x2="${L}" y2="${T-34}"/><path class="ah" d="M${L} ${T-52}l-14 22h28z"/>`+ys+(o.yl?`<text class="at" x="${L-70}" y="${T-66}">${o.yl}</text>`:'');
+    xs=`<line class="ax" x1="${L}" y1="${T+ph}" x2="${L+pw+30}" y2="${T+ph}"/><path class="ah" d="M${L+pw+48} ${T+ph}l-22 -14v28z"/>`+xs+(o.xl?o.xl.split('\n').map((t,k)=>`<text class="at" x="${L+pw+60}" y="${T+ph-8+k*32}">${t}</text>`).join(''):'');
+  }else{
+    for(let v=0;v<=max;v+=st){const x=L+v/max*pw; if(v)g+=`<line class="gl" x1="${x}" x2="${x}" y1="${T}" y2="${T+ph}"/>`; ys+=`<text class="tk" x="${x}" y="${T+ph+38}" text-anchor="middle">${v}</text>`}
+    const slot=ph/n, bh=Math.min(slot*.55,90);
+    o.data.forEach((d,i)=>{const bl=d.v/max*pw,by=T+slot*i+(slot-bh)/2,cy=by+bh/2;
+      bars+=`<g class="bar" data-i="${i}" data-x="${L+bl}" data-y="${cy}" data-v="${d.v}" style="--i:${i}"><rect x="${L}" y="${by}" width="${bl}" height="${bh}" rx="8" fill="${col(i)}"/><text class="val" x="${L+bl+14}" y="${cy+10}">${d.v}</text></g>`;
+      xs+=`<text class="cat" x="${L-18}" y="${cy+9}" text-anchor="end">${o.emoji&&d.e?d.e+' ':''}${esc(d.n)}</text>`;
+    });
+    ys=`<line class="ax" x1="${L}" y1="${T+ph}" x2="${L+pw+30}" y2="${T+ph}"/><path class="ah" d="M${L+pw+48} ${T+ph}l-22 -14v28z"/>`+ys+(o.yl?o.yl.split(' ').map((t,k)=>`<text class="at" x="${L+pw+60}" y="${T+ph-8+k*32}">${t}</text>`).join(''):'');
+    xs=`<line class="ax" x1="${L}" y1="${T+ph}" x2="${L}" y2="${T-34}"/><path class="ah" d="M${L} ${T-52}l-14 22h28z"/>`+xs+(o.xl?`<text class="at" x="${L-150}" y="${T-66}">${o.xl.replace('\n',' ')}</text>`:'');
+  }
+  const ttl=o.title?`<g class="p-title"><text class="ct" x="${w/2}" y="34" text-anchor="middle">${o.title}</text></g>`:'';
+  return `<svg class="ch${H?' hz':''}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" data-l="${L}" data-b="${T+ph}" role="img" aria-label="${esc(o.title||'Sütun grafiği')}: ${o.data.map(d=>esc(d.n)+' '+d.v).join(', ')}">${ttl}<g class="p-grid">${g}</g><g class="p-bars">${bars}</g><g class="p-y">${ys}</g><g class="p-x">${xs}</g>${mk}</svg>`;
+}
+function hl(sv,ix){$$('.bar',sv).forEach(b=>{const on=ix&&ix.includes(+b.dataset.i);b.classList.toggle('dim',!!ix&&!on);b.classList.remove('hot');if(on){void b.getBBox();b.classList.add('hot')}})}
+function readLine(sv,i){
+  $$('.rl',sv).forEach(e=>e.remove());
+  const b=sv.querySelector(`.bar[data-i="${i}"]`); if(!b)return;
+  const x=+b.dataset.x,y=+b.dataset.y,v=b.dataset.v,L=+sv.dataset.l,B=+sv.dataset.b;
+  const s=sv.classList.contains('hz')
+    ?`<g class="rl"><line x1="${x}" y1="${y}" x2="${x}" y2="${B}"/><g><rect x="${x-42}" y="${B+12}" width="84" height="46" rx="23"/><text x="${x}" y="${B+45}">${v}</text></g></g>`
+    :`<g class="rl"><line x1="${L}" y1="${y}" x2="${x}" y2="${y}"/><g><rect x="${L-92}" y="${y-23}" width="84" height="46" rx="23"/><text x="${L-50}" y="${y+10}">${v}</text></g></g>`;
+  sv.insertAdjacentHTML('beforeend',s); hl(sv,[i]);
+}
+const svgOf=id=>$(id+' svg');
+const idx=id=>slides.indexOf($(id));
+
+/* ---------- slayt kurulumları ---------- */
+const enter={
+  s2(){ $('#v2').innerHTML='<span class="q">?</span>' },
+  s3(){ $('#c3').innerHTML=chart({data:SH,w:1000,h:740,max:90,step:10,title:'Tişört Bedenlerine Göre Öğrenci Sayıları',yl:'Öğrenci Sayısı',xl:'Tişört\nBedeni'}); $('#x3').innerHTML='<b>Bir grafik dört parçadan oluşur.</b>Bir parçaya tıkla ya da → tuşuna bas.'; $$('#s3 .btn').forEach(b=>b.classList.remove('sel')) },
+  s4(){
+    const xs=[160,420,690,960,1240], sc=[.62,.78,.94,1.1,1.26], nm=['Çok Küçük','Küçük','Orta','Büyük','Çok Büyük'], cl=['#FFC531','#FF8A3D','#3D7BF0','#EE4F86','#16A074'];
+    const sp='M30 10 L42 6 Q50 15 58 6 L70 10 L92 27 L81 43 L72 37 L72 94 L28 94 L28 37 L19 43 L8 27 Z';
+    $('#shirts').innerHTML=xs.map((x,k)=>`<g style="--k:${k}"><g class="shirt" style="--k:${k}"><path d="${sp}" fill="${cl[k]}" stroke="#1E2440" stroke-width="3" stroke-linejoin="round" transform="translate(${x-50*sc[k]*1.6} ${370-94*sc[k]*1.6}) scale(${sc[k]*1.6})"/></g><text class="lb" x="${x}" y="430" style="--k:${k}">${nm[k]}</text></g>`).join('');
+    $('#gaps4').innerHTML=xs.slice(1).map((x,k)=>dbl(xs[k]+24,x-24,476,'gm')+`<text class="gt" x="${(xs[k]+x)/2}" y="512">eşit</text>`).join('');
+  },
+  s5(){
+    $('#ticks5').innerHTML=[0,10,20,30,40,50,60,70,80,90].map((v,k)=>{const y=732-k*74;return `<g style="--k:${k}"><line class="tm" style="--k:${k}" x1="238" x2="262" y1="${y}" y2="${y}"/><text class="t" style="--k:${k}" x="216" y="${y+11}" text-anchor="end">${v}</text></g>`}).join('');
+    const ax=(a)=>a.map((v,k)=>{const y=270-k*48;return `<line x1="90" x2="110" y1="${y}" y2="${y}" stroke="#1E2440" stroke-width="4"/><text x="78" y="${y+9}">${v}</text>`}).join('');
+    $('#okAx').innerHTML=ax([0,10,20,30,40,50]); $('#badAx').innerHTML=ax([0,5,20,25,50,60]);
+  },
+  s6(){ $('#c6').innerHTML=chart({data:SH,w:960,h:720,max:90,step:10,yl:'Öğrenci Sayısı',xl:'Tişört\nBedeni',marks:true}) },
+  s7(){ $('#c7').innerHTML=chart({data:BK,w:900,h:700,max:75,step:5,color:'#F5C518',title:'Kitapçıda Satılan Kitap Türleri ve Sayıları',yl:'Satılan Kitap Sayısı',xl:'Kitap\nTürleri'}) },
+  s8(){ flip8=false; draw8() },
+  s9(){ renderVotes() },
+  s10(){ flip10=false; draw10() },
+  s11(){ renderQuiz() },
+};
+function draw8(){ $('#c8').innerHTML=chart({data:BK,w:1040,h:680,max:75,step:5,color:'#F5C518',hz:flip8,title:'Kitapçıda Satılan Kitap Türleri ve Sayıları',yl:'Satılan Kitap Sayısı',xl:'Kitap\nTürleri'}) }
+
+/* ---------- adımlar ---------- */
+const FT={title:'<b>Başlık</b>Grafik neyi anlatıyor? İlk önce başlığı okuruz.',y:'<b>Dikey eksen</b>Aşağıdan yukarı çıkar. Üzerinde <u>sayılar</u> var: KAÇ TANE?',x:'<b>Yatay eksen</b>Soldan sağa gider. Üzerinde <u>gruplar</u> var: NE?',bars:'<b>Sütunlar</b>Her grubun sayısını boyuyla gösteren dikdörtgenler.',all:'<b>Hepsi bir arada</b>Başlık + iki eksen + sütunlar = sütun grafiği!'};
+function focus3(k){const sv=svgOf('#c3'); sv.dataset.f=k; $('#x3').innerHTML=FT[k]; $$('#s3 .btn').forEach(b=>b.classList.toggle('sel',b.dataset.run==='f-'+k))}
+const acts={
+  dots(){
+    const w=1060,h=600,L=60,R=40,T=60,B=80,n=SH.length,slot=(w-L-R)/n,base=h-B; let s='',k=0;
+    SH.forEach((d,i)=>{const cx=L+slot*i+slot/2; for(let j=0;j<d.v;j++){const r=Math.floor(j/5),c=j%5; s+=`<circle class="dot" style="--n:${k++}" cx="${cx-32+c*16}" cy="${base-10-r*16}" r="6.5" fill="#FF8A3D"/>`} s+=`<text x="${cx}" y="${base+40}" text-anchor="middle" font-size="25" font-weight="800" fill="#1E2440">${d.n}</text>`});
+    $('#v2').innerHTML=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-label="Nokta grafiği: her öğrenci bir nokta, toplam 267 nokta"><line x1="${L-20}" x2="${w-R+10}" y1="${base}" y2="${base}" stroke="#1E2440" stroke-width="4"/>${s}</svg><div class="cnt" id="cnt2">0 nokta</div><div class="say rv" style="transition-delay:2.2s">Tam 267 nokta! Hangisi daha çok, saymadan anlamak zor.</div>`;
+    let c=0; const t=setInterval(()=>{c=Math.min(267,c+5); const e=$('#cnt2'); if(!e){clearInterval(t);return} e.textContent=c+' nokta'; if(c>=267)clearInterval(t)},26);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>$('#v2 .say')?.classList.add('shown')));
+  },
+  bars2(){
+    $('#v2').innerHTML=chart({data:SH,w:1060,h:600,max:90,step:10,yl:'Öğrenci Sayısı',xl:'Tişört\nBedeni'})+`<div class="say rv" style="transition-delay:1.6s;bottom:auto;top:16px;left:auto;right:26px;width:430px;text-align:right">Tek bakışta: en çok <span style="color:#3D7BF0">Orta</span> beden!</div>`;
+    setTimeout(()=>{const sv=svgOf('#v2'); sv&&hl(sv,[2])},1800);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>$('#v2 .say')?.classList.add('shown')));
+  },
+  'f-title':()=>focus3('title'),'f-y':()=>focus3('y'),'f-x':()=>focus3('x'),'f-bars':()=>focus3('bars'),'f-all':()=>focus3('all'),
+  boy(){readLine(svgOf('#c6'),2)},
+  gen(){const sv=svgOf('#c6'); $$('.rl',sv).forEach(e=>e.remove()); hl(sv,null); sv.classList.add('sw')},
+  ara(){svgOf('#c6').classList.add('sg')},
+  q1(){hl(svgOf('#c7'),null);$$('#c7 .rl').forEach(e=>e.remove())},
+  q2(){$$('#c7 .rl').forEach(e=>e.remove());hl(svgOf('#c7'),[0])},
+  q3(){$$('#c7 .rl').forEach(e=>e.remove());hl(svgOf('#c7'),[2])},
+  q4(){readLine(svgOf('#c7'),3)},
+  q5(){readLine(svgOf('#c7'),0)},
+  q6(){$$('#c7 .rl').forEach(e=>e.remove());hl(svgOf('#c7'),[0,1,2,3])},
+  flip(){flip8=!flip8;draw8()}, flip2(){flip8=!flip8;draw8()},
+  m1(){ansM(0)},m2(){ansM(1)},m3(){ansM(2)},m4(){ansM(3)},
+};
+
+/* ---------- oylama ---------- */
+function save(){try{localStorage.setItem('sg-meyve4',JSON.stringify(fruits))}catch(e){}}
+function total(){return fruits.reduce((a,f)=>a+(+f.v||0),0)}
+function renderVotes(){
+  $('#grid9').innerHTML=fruits.map((f,i)=>`<div class="fc" style="--c:${f.c}" data-i="${i}"><button class="x" data-del="${i}" aria-label="${esc(f.n)} meyvesini kaldır">×</button><div class="e">${f.e||`<span class="ltr">${esc(ini(f.n))}</span>`}</div><div class="n">${esc(f.n)}</div><div class="row"><button class="pm" data-dec="${i}" aria-label="${esc(f.n)} bir azalt">−</button><input id="v-${i}" type="number" min="0" max="99" inputmode="numeric" value="${f.v}" data-set="${i}" aria-label="${esc(f.n)} oy sayısı"><button class="pm" data-inc="${i}" aria-label="${esc(f.n)} bir artır">+</button></div></div>`).join('')
+;
+  $('#tot9').textContent='Toplam: '+total()+' oy';
+}
+function setV(i,v){fruits[i].v=Math.max(0,Math.min(99,v|0));save();const inp=$('#v-'+i);if(inp&&+inp.value!==fruits[i].v)inp.value=fruits[i].v;$('#tot9').textContent='Toplam: '+total()+' oy';const c=inp?.closest('.fc');if(c){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}}
+function niceStep(m){return m<=10?1:m<=20?2:m<=50?5:10}
+function draw10(){
+  const t=total(), qs=$('#qs10');
+  if(!t){$('#c10').innerHTML='<div class="empty">Henüz oy yok.<br>Önce oylamaya dön ve oyları gir.</div>';qs.innerHTML='';return}
+  const m=Math.max(...fruits.map(f=>+f.v)), st=niceStep(m), max=Math.max(Math.ceil(m/st)*st,st*4);
+  $('#c10').innerHTML=chart({data:fruits,w:940,h:780,max,step:st,emoji:true,hz:flip10,title:'Sınıfımızın En Sevdiği Meyveler',yl:'Öğrenci Sayısı',xl:'Meyveler'});
+  const lo=Math.min(...fruits.map(f=>+f.v)), names=v=>fruits.filter(f=>+f.v===v).map(f=>f.n), j=a=>a.length>1?a.slice(0,-1).join(', ')+' ve '+a.at(-1):a[0];
+  const mx=names(m), mn=names(lo);
+  QA=[
+    ['En çok sevilen meyve?', j(mx)+' ('+m+' oy)', fruits.map((f,i)=>+f.v===m?i:-1).filter(i=>i>=0)],
+    ['En az sevilen meyve?', j(mn)+' ('+lo+' oy)', fruits.map((f,i)=>+f.v===lo?i:-1).filter(i=>i>=0)],
+    ['Toplam kaç kişi oy verdi?', fruits.map(f=>f.v).join(' + ')+' = '+t, fruits.map((f,i)=>i)],
+    ['En çok ile en az arasındaki fark?', m+' − '+lo+' = '+(m-lo), fruits.map((f,i)=>+f.v===m||+f.v===lo?i:-1).filter(i=>i>=0)],
+  ];
+  qs.innerHTML=QA.map((q,k)=>`<button class="qb a-rise" style="--d:${.2+k*.06}s" data-run="m${k+1}">${q[0]}<span class="a rv" data-s="m${k+1}">${esc(q[1])}</span></button>`).join('');
+}
+let QA=[];
+function ansM(k){const sv=svgOf('#c10'); if(sv&&QA[k])hl(sv,QA[k][2])}
+
+/* ---------- quiz ---------- */
+const QZ=[['Sütun grafiğinde bütün sütunların genişliği eşit olmalıdır.',1,'Evet! Kalın sütun “daha çok” gibi görünür, bu yüzden hepsi aynı genişlikte.'],
+ ['Dikey eksendeki sayılar 0, 10, 15, 40 diye istediğimiz gibi gidebilir.',0,'Hayır! Sayılar eşit aralıklarla artmalı: 0, 10, 20, 30…'],
+ ['En uzun sütun, en çok olan grubu gösterir.',1,'Evet! Boy = sayı. En uzun sütun en büyük sayı.'],
+ ['Dikey eksendeki sayılar 0’dan başlar.',1,'Evet! Sayma her zaman sıfırdan başlar.']];
+function renderQuiz(){$('#quiz').innerHTML=QZ.map((q,i)=>`<div class="qc a-rise" style="--d:${.15+i*.1}s" data-q="${i}"><p>${q[0]}</p><div class="r"><button class="btn g" data-ans="1">Doğru</button><button class="btn p" data-ans="0">Yanlış</button><span class="fb"></span></div></div>`).join('')}
+
+
+/* ---------- giriş slaytları ---------- */
+let pa=[0,0], tmB=null;
+const COL=[['Mavi','#3D7BF0',9],['Kırmızı','#E0393F',7],['Yeşil','#16A074',6],['Sarı','#FFC531',5],['Mor','#8A5CF6',3]];
+const PET=[{n:'Kedi',v:6,c:'#FF8A3D'},{n:'Köpek',v:5,c:'#3D7BF0'},{n:'Kuş',v:2,c:'#16A074'},{n:'Balık',v:3,c:'#EE4F86'}];
+function chipsB(){
+  const list=[]; COL.forEach(([n,c,v],g)=>{for(let j=0;j<v;j++)list.push({n,c,g,j})});
+  let seed=7; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  for(let i=list.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+  return list.map((d,k)=>{const r=Math.floor(k/6),c=k%6,x=40+c*228+rnd()*60,y=24+r*104+rnd()*40;
+    return `<div class="chip" style="--k:${k};left:${x}px;top:${y}px;background:${d.c};${d.g===3?'color:#1E2440':''}" data-g="${d.g}" data-j="${d.j}">${d.n}</div>`}).join('')
+   +COL.map(([n],g)=>`<div class="gl2 rv" data-s="grp" style="left:${137+g*260}px">${n}</div>`).join('');
+}
+enter.sA=()=>{pa=[0,0];$('#pa0').textContent=0;$('#pa1').textContent=0};
+enter.sB=()=>{clearInterval(tmB);$('#areaB').innerHTML='<div id="cdB">10</div>'+chipsB();$('#sayB').textContent='Karışık veriden cevabı bulmak zor, değil mi?'};
+enter.sC=()=>{$('#dispC').innerHTML='<div class="hint">Soldan bir araç seç.</div>';$('#xC').innerHTML='<b>Aynı veri, farklı araçlar</b>16 öğrenciye evcil hayvan sorduk. Bir araca tıkla!';$$('#sC .tabs .btn').forEach(b=>b.classList.remove('sel'))};
+acts.cd=()=>{clearInterval(tmB);let t=10;const e=$('#cdB');e.classList.add('go');e.textContent=t;tmB=setInterval(()=>{t--;if(t<=0){clearInterval(tmB);e.textContent='0';$('#sayB').textContent='Süre bitti! Bulabildiniz mi? Emin misiniz?'}else e.textContent=t},1000)};
+acts.grp=()=>{clearInterval(tmB);$('#cdB')?.classList.remove('go');$$('#areaB .chip').forEach(c=>{c.style.left=(137+(+c.dataset.g)*260)+'px';c.style.top=(470-(+c.dataset.j)*50)+'px'});$('#sayB').textContent='Düzenleyince renkler gruplandı. Hangi sıra daha uzun?'};
+acts.bar=()=>{acts.grp();$$('#areaB .chip,#areaB .gl2').forEach(c=>{c.style.transitionDelay='0s';c.style.opacity=0});$('#areaB .ov')?.remove();$('#areaB').insertAdjacentHTML('beforeend','<div class="ov">'+chart({data:COL.map(([n,c,v])=>({n,c,v})),w:1300,h:560,max:10,step:1,yl:'Öğrenci Sayısı',xl:'Renkler'})+'</div>');setTimeout(()=>{const sv=$('#areaB svg');sv&&hl(sv,[0])},1700);$('#sayB').textContent='Grafiğe çevirince cevap tek bakışta görünüyor: Mavi (9 kişi)!'};
+const TC={t1:['Çetele tablosu','Sayarken her veri için bir çizgi çekeriz. Beşinci çizgi dördünü keser: bir demet = 5.'],t2:['Sıklık tablosu','Her gruptan kaç tane olduğunu sayıyla yazarız.'],t3:['Nokta grafiği','Her veri bir nokta. Noktalar üst üste dizilir.'],t4:['Sütun grafiği','Sayıları sütunların boyuyla gösteririz. Bugünkü konumuz!']};
+function toolC(k){
+  $('#xC').innerHTML=`<b>${TC[k][0]}</b>${TC[k][1]}`; $$('#sC .tabs .btn').forEach(b=>b.classList.toggle('sel',b.dataset.run===k));
+  const d=$('#dispC'); let h=`<div class="cap">${TC[k][0]}: Evcil hayvanlarımız</div>`;
+  if(k==='t1'){let n=0;h+='<svg width="760" height="460" viewBox="0 0 760 460" aria-label="Çetele tablosu: Kedi 6, Köpek 5, Kuş 2, Balık 3">'+PET.map((p,i)=>{const y=40+i*110;let s=`<rect x="0" y="${y-30}" width="760" height="100" rx="14" fill="${i%2?'#FFFFFF':'#FFF8EC'}"/><text x="30" y="${y+32}" font-size="38" font-weight="800" fill="#1E2440" font-family="Nunito">${p.n}</text>`;for(let j=0;j<p.v;j++){const grp=Math.floor(j/5),q=j%5,x0=280+grp*170;s+=q<4?`<line class="tl" style="--n:${n++}" x1="${x0+q*30}" y1="${y-10}" x2="${x0+q*30}" y2="${y+50}"/>`:`<line class="tl" style="--n:${n++}" x1="${x0-14}" y1="${y+42}" x2="${x0+104}" y2="${y-2}"/>`}return s}).join('')+'</svg>'}
+  if(k==='t2')h+='<table><tr><th>Evcil hayvan</th><th>Öğrenci sayısı</th></tr>'+PET.map((p,i)=>`<tr style="--k:${i}"><td>${p.n}</td><td style="text-align:right;font-weight:800">${p.v}</td></tr>`).join('')+'</table>';
+  if(k==='t4')h+=chart({data:PET,w:860,h:520,max:7,step:1,yl:'Öğrenci Sayısı',xl:'Evcil\nHayvan'});
+  d.innerHTML=h;
+}
+['t1','t2','t4'].forEach(k=>acts[k]=()=>toolC(k));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b)return;const i=+b.dataset.pa;pa[i]=Math.max(0,Math.min(99,pa[i]+(+b.dataset.d)));const c=$('#pa'+i);c.textContent=pa[i];c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')});
+
+/* ---------- büyücü ---------- */
+const AN=[{k:'ejderha',n:'Ejderha',c:'#E0393F',w:175},{k:'kedi',n:'Kedi',c:'#FF8A3D',w:128},{k:'kopek',n:'Köpek',c:'#D99A3E',w:128},{k:'kapibara',n:'Kapibara',c:'#8A5A35',w:148}];
+let zoo=[], muted=false, AC=null, MG=null;
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const TIP={x:466,y:470}, AREA={x0:640,x1:1470,y0:350,y1:800}, MIND=158;
+(()=>{let h='',seed=3;const r=()=>(seed=(seed*9301+49297)%233280)/233280;for(let i=0;i<70;i++)h+=`<i style="left:${r()*1600}px;top:${r()*900}px;animation-delay:${-r()*3}s;transform:scale(${.5+r()})"></i>`;$('#skyW').innerHTML=h})();
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();MG=AC.createGain();MG.gain.value=.55;MG.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,t0,dur,type,vol){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(MG);o.start(t0);o.stop(t0+dur+.05)}
+function sndCast(){if(muted)return;try{const a=ac();if(!a)return;const t=a.currentTime,N=[1047,1175,1319,1568,1760,2093,2349,2637,3136,3520];
+  for(let i=0;i<10;i++)tone(N[i]*(1+(Math.random()-.5)*.01),t+i*.055,.5,i%2?'sine':'triangle',.09);
+  const len=a.sampleRate*.8,b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+  const src=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain();src.buffer=b;bp.type='bandpass';bp.Q.value=3;bp.frequency.setValueAtTime(500,t);bp.frequency.exponentialRampToValueAtTime(4000,t+.75);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.12,t+.2);g.gain.exponentialRampToValueAtTime(.0001,t+.8);src.connect(bp);bp.connect(g);g.connect(MG);src.start(t);src.stop(t+.85)}catch(e){}}
+function sndPop(){if(muted)return;try{const a=ac();if(!a)return;const t=a.currentTime;[1568,1976,2349,3136].forEach((f,i)=>{tone(f,t+i*.03,1.1,'triangle',.07);tone(f*1.005,t+i*.03,1.1,'sine',.05)});const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(260,t);o.frequency.exponentialRampToValueAtTime(700,t+.12);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g);g.connect(MG);o.start(t);o.stop(t+.25)}catch(e){}}
+const SC=['#FFE27A','#FFFFFF','#FF9AD5','#8FE3FF','#FFC531'];
+function star(x,y,dx,dy,sz,dur,delay){const e=document.createElement('div');e.className='st';e.style.setProperty('--sz',sz+'px');e.style.setProperty('--c',SC[Math.random()*SC.length|0]);$('#zooW').appendChild(e);
+  const r=Math.random()*360;e.animate([{transform:`translate(${x-sz/2}px,${y-sz/2}px) scale(0) rotate(${r}deg)`,opacity:1},{transform:`translate(${x+dx-sz/2}px,${y+dy-sz/2}px) scale(1) rotate(${r+160}deg)`,opacity:1,offset:.55},{transform:`translate(${x+dx*1.25-sz/2}px,${y+dy*1.25+40-sz/2}px) scale(.2) rotate(${r+300}deg)`,opacity:0}],{duration:dur,delay,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'}).onfinish=()=>e.remove()}
+function burst(x,y,n,pow){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,d=pow*(.4+Math.random()*.8);star(x,y,Math.cos(a)*d,Math.sin(a)*d,14+Math.random()*22,700+Math.random()*500,Math.random()*120)}}
+function spot(){let best=null,bd=-1;for(let k=0;k<400;k++){const x=AREA.x0+Math.random()*(AREA.x1-AREA.x0),y=AREA.y0+Math.random()*(AREA.y1-AREA.y0);let md=1e9;for(const z of zoo)md=Math.min(md,Math.hypot(z.x-x,(z.y-y)*1.15));if(md>=MIND)return{x,y};if(md>bd){bd=md;best={x,y}}}return best}
+function animalEl(z,anim){const a=AN[z.t],e=document.createElement('img');e.src='img/'+a.k+'.webp';e.alt=a.n;e.className='an';e.style.left=z.x+'px';e.style.top=z.y+'px';e.style.width=a.w+'px';e.style.setProperty('--fd',(-Math.random()*3)+'s');$('#zooW').appendChild(e);
+  if(anim&&!RM.matches){e.animate([{transform:'translate(-50%,-50%) scale(0) rotate(-20deg)',opacity:0},{transform:'translate(-50%,-50%) scale(1.25) rotate(8deg)',opacity:1,offset:.6},{transform:'translate(-50%,-50%) scale(1) rotate(0)',opacity:1}],{duration:650,easing:'cubic-bezier(.3,1.4,.5,1)'}).onfinish=()=>e.classList.add('idle')}else e.classList.add('idle')}
+function cntW(){$('#cntW').textContent='Yaratılan hayvan: '+zoo.length}
+function saveZoo(){try{localStorage.setItem('sg-zoo',JSON.stringify(zoo))}catch(e){}}
+function cast(){
+  const z={t:Math.random()*AN.length|0,...spot()}; zoo.push(z); saveZoo(); cntW();
+  sndCast();
+  if(RM.matches){animalEl(z,false);sndPop();return}
+  $('#wiz').animate([{transform:'rotate(0)'},{transform:'rotate(-5deg) translateY(-6px)'},{transform:'rotate(4deg)'},{transform:'rotate(0)'}],{duration:650,easing:'ease-out'});
+  burst(TIP.x,TIP.y,16,110);
+  const orb=document.createElement('div');orb.className='orb';$('#zooW').appendChild(orb);
+  const P0={x:TIP.x,y:TIP.y},P2={x:z.x,y:z.y},P1={x:(P0.x+P2.x)/2,y:Math.min(P0.y,P2.y)-240},D=780,t0=performance.now();
+  const at=u=>({x:(1-u)*(1-u)*P0.x+2*(1-u)*u*P1.x+u*u*P2.x,y:(1-u)*(1-u)*P0.y+2*(1-u)*u*P1.y+u*u*P2.y});
+  const kf=[];for(let i=0;i<=24;i++){const p=at(i/24);kf.push({transform:`translate(${p.x-27}px,${p.y-27}px) scale(${1+.4*Math.sin(i/24*Math.PI)})`})}
+  orb.animate(kf,{duration:D,easing:'ease-in-out',fill:'both'}).onfinish=()=>{orb.remove();
+    burst(z.x,z.y,26,150);const r=document.createElement('div');r.className='ring';$('#zooW').appendChild(r);
+    r.animate([{transform:`translate(${z.x-20}px,${z.y-20}px) scale(.3)`,opacity:1},{transform:`translate(${z.x-20}px,${z.y-20}px) scale(5)`,opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>r.remove();
+    animalEl(z,true);sndPop()};
+  const tr=setInterval(()=>{const el=(performance.now()-t0)/D;if(el>=1){clearInterval(tr);return}const e2=el<.5?2*el*el:1-Math.pow(-2*el+2,2)/2,p=at(e2);for(let k=0;k<2;k++)star(p.x,p.y,(Math.random()-.5)*60,(Math.random()-.2)*60,10+Math.random()*16,600+Math.random()*300,0)},32);
+}
+enter.sW=()=>{$('#zooW').innerHTML='';zoo.forEach(z=>animalEl(z,false));cntW()};
+$('#castB').onclick=cast;
+$('#sndB').onclick=()=>{muted=!muted;$('#sndB').textContent='Ses: '+(muted?'Kapalı':'Açık')};
+$('#clrB').onclick=()=>{$$('#zooW .an').forEach(e=>{const x=parseFloat(e.style.left),y=parseFloat(e.style.top);if(!RM.matches)burst(x,y,6,70);e.remove()});zoo=[];saveZoo();cntW()};
+/* hayvan grafiği */
+let QZA=[];
+enter.sZ=()=>{
+  const c=AN.map((a,i)=>zoo.filter(z=>z.t===i).length), t=zoo.length, qs=$('#qsZ');
+  if(!t){$('#cZ').innerHTML='<div class="empty">Henüz hiç hayvan yok.<br>Önce büyücüye büyü yaptırın!</div>';qs.innerHTML='';return}
+  const m=Math.max(...c),st=niceStep(m),max=Math.max(Math.ceil(m/st)*st,st*4);
+  $('#cZ').innerHTML=chart({data:AN.map((a,i)=>({n:a.n,v:c[i],c:a.c,img:'img/'+a.k+'.webp'})),w:940,h:780,max,step:st,emoji:true,title:'Büyücünün Yarattığı Hayvanlar',yl:'Hayvan Sayısı',xl:'Hayvanlar'});
+  const lo=Math.min(...c),mins=AN.filter((a,i)=>c[i]===lo).map(a=>a.n),j=a=>a.length>1?a.slice(0,-1).join(', ')+' ve '+a.at(-1):a[0];
+  const dk=c[3]-c[0];
+  QZA=[
+    ['Kaç tane ejderha var?',c[0]+' ejderha',[0]],
+    ['Hangi hayvandan en az var?',j(mins)+' ('+lo+')',AN.map((a,i)=>c[i]===lo?i:-1).filter(i=>i>=0)],
+    ['Kedi ve köpek toplam kaç tane?',c[1]+' + '+c[2]+' = '+(c[1]+c[2]),[1,2]],
+    ['Kapibara ejderhadan kaç fazla?',dk>0?c[3]+' − '+c[0]+' = '+dk+' fazla':dk<0?'Fazla değil, '+(-dk)+' eksik':'Fazla değil, eşitler!',[0,3]],
+    ['Büyücü toplam kaç hayvan yarattı?',c.join(' + ')+' = '+t,[0,1,2,3]],
+  ];
+  qs.innerHTML=QZA.map((q,k)=>`<button class="qb a-rise" style="--d:${.2+k*.06}s" data-run="n${k+1}">${q[0]}<span class="a rv" data-s="n${k+1}">${esc(q[1])}</span></button>`).join('');
+};
+['n1','n2','n3','n4','n5'].forEach((n,k)=>acts[n]=()=>{const sv=svgOf('#cZ');if(sv&&QZA[k])hl(sv,QZA[k][2])});
+$('#backZ').onclick=()=>go(idx('#sW'));
+/* ---------- gezinme ---------- */
+function steps(){return (slides[cur].dataset.steps||'').split(' ').filter(Boolean)}
+function go(i,done){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  slides[cur].classList.remove('on'); cur=i; ptr=0; clearInterval(tmB);
+  const s=slides[cur]; $$('.rv',s).forEach(e=>e.classList.remove('shown'));
+  enter[s.id]?.(s); void s.offsetWidth; s.classList.add('on');
+  if(done)steps().forEach(n=>{if(n!=='cd')run(n)}); ptr=done?steps().length:0; ui();
+}
+function run(name){
+  const st=steps(),k=st.indexOf(name); if(k>=0)ptr=Math.max(ptr,k+1);
+  acts[name]?.();
+  $$(`.rv[data-s~="${name}"]`,slides[cur]).forEach(e=>e.classList.add('shown'));
+  ui();
+}
+function next(){const st=steps(); if(ptr<st.length)run(st[ptr]); else go(cur+1)}
+function prev(){if(cur>0)go(cur-1,true)}
+function ui(){
+  const s=slides[cur],p=+s.dataset.p;
+  $('#chip').textContent='Sunucu '+p+' · '+PT[p]; $('#chip').style.background=PC[p];
+  $('#num').textContent=(cur+1)+' / '+slides.length; const sl=$('#sl');sl.max=slides.length;sl.value=cur+1;sl.style.setProperty('--p',(slides.length>1?cur/(slides.length-1)*100:100)+'%');
+  $('#nh').textContent='Sunucu '+p+' · Slayt '+(cur+1); $('#nt').textContent=s.querySelector('.nt')?.textContent||'';
+  const left=steps().length-ptr; $('#nx').textContent=left>0?'▶ ('+left+' adım)':'▶';
+}
+function fit(){const s=Math.min(innerWidth/1600,(innerHeight-56)/900);stage.style.setProperty('--s',s)}
+addEventListener('resize',fit); fit();
+
+addEventListener('keydown',e=>{
+  const t=e.target, typing=t.matches('input,textarea,select')&&t.id!=='sl';
+  if(typing&&e.key!=='Escape')return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!t.matches('button'))){e.preventDefault();next()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}
+  else if(e.key==='n'||e.key==='N')$('#notes').classList.toggle('show');
+  else if(e.key==='f'||e.key==='F')fsToggle();
+  else if(e.key==='Home')go(0); else if(e.key==='End')go(slides.length-1);
+});
+function fsToggle(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+$('#sl').addEventListener('input',e=>{const v=+e.target.value-1;if(v!==cur)go(v)});
+$('#sl').addEventListener('change',e=>e.target.blur());
+$('#sl').addEventListener('pointerup',e=>setTimeout(()=>e.target.blur(),0));
+$$('#bar button').forEach(b=>b.addEventListener('pointerup',()=>setTimeout(()=>b.blur(),0)));
+$('#nx').onclick=next; $('#pv').onclick=prev; $('#fs').onclick=fsToggle; $('#nb').onclick=()=>$('#notes').classList.toggle('show');
+
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-run]'); if(r){run(r.dataset.run);return}
+  const b=e.target.closest('.clickable .bar'); if(b){readLine(b.closest('svg'),+b.dataset.i);return}
+  const inc=e.target.closest('[data-inc]'); if(inc){const i=+inc.dataset.inc;setV(i,fruits[i].v+1);return}
+  const dec=e.target.closest('[data-dec]'); if(dec){const i=+dec.dataset.dec;setV(i,fruits[i].v-1);return}
+  const del=e.target.closest('[data-del]'); if(del){fruits.splice(+del.dataset.del,1);save();renderVotes();return}
+  const a=e.target.closest('[data-ans]'); if(a){const c=a.closest('.qc'),q=QZ[+c.dataset.q],ok=+a.dataset.ans===q[1];c.classList.remove('no','yes');void c.offsetWidth;c.classList.add('done',ok?'yes':'no');c.querySelector('.fb').textContent=(ok?'Aferin! ':'Tekrar düşün! ')+(ok?q[2]:'');if(!ok)setTimeout(()=>{c.querySelector('.fb').textContent='Tekrar düşün! '+q[2]},1200);return}
+});
+document.addEventListener('input',e=>{const s=e.target.dataset.set; if(s!==undefined){fruits[+s].v=Math.max(0,Math.min(99,+e.target.value||0));save();$('#tot9').textContent='Toplam: '+total()+' oy'}});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='add9')return; e.preventDefault();
+  const n=$('#newFruit').value.trim(); if(!n)return;
+  if(fruits.some(f=>f.n.toLocaleLowerCase('tr')===n.toLocaleLowerCase('tr'))){$('#msg9').textContent=n+' zaten listede.';return}
+  const nm=n.charAt(0).toLocaleUpperCase('tr')+n.slice(1);
+  fruits.push({n:nm,e:EMO[n.toLocaleLowerCase('tr')]||'',c:FC[fruits.length%FC.length],v:0}); save(); renderVotes(); $('#msg9').textContent=nm+' eklendi.';
+});
+$('#show9').onclick=()=>go(idx('#s10'));
+$('#reset9').onclick=()=>{fruits=DEF();save();renderVotes();$('#msg9').textContent='Oylar sıfırlandı.'};
+$('#back10').onclick=()=>go(idx('#s9'));
+$('#flip10').onclick=()=>{flip10=!flip10;draw10();const st=steps();st.slice(0,ptr).forEach(n=>$$(`.rv[data-s~="${n}"]`,slides[cur]).forEach(e=>e.classList.add('shown')))};
+
+/* ---------- başlat ---------- */
+function start(d){
+  try{const f=JSON.parse(localStorage.getItem('sg-meyve4')||'null');if(Array.isArray(f)&&f.length)fruits=f}catch(e){}
+  if(d&&Array.isArray(d.fruits4))fruits=d.fruits4;
+  try{const z=JSON.parse(localStorage.getItem('sg-zoo')||'null');if(Array.isArray(z))zoo=z}catch(e){}
+  if(d&&Array.isArray(d.zoo))zoo=d.zoo;
+  const c=d&&Number.isInteger(d.cur)?d.cur:0;
+  slides[0].classList.add('on'); cur=0; go(c);
+}
+window.claude?.hot?.snapshot?.(()=>({cur,fruits4:fruits,zoo}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
