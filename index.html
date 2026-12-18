@@ -348,6 +348,60 @@ svg .rv{transform:none}
   <div class="nt">Ders kitabı sayfa 71, Örnek 2. Her soruyu önce sınıfa sorun, bir öğrenci cevap versin, sonra butona basın: cevap çıkar ve ilgili sütun parlar. Son soruda dört sayıyı birlikte toplayın.</div>
 </section>
 
+<!-- W BÜYÜCÜ -->
+<style>
+#sW{background:linear-gradient(160deg,#241650 0%,#3B2475 55%,#5B3A8F 100%);color:#fff;overflow:hidden}
+#sW h2{color:#fff}
+#sW .lead{color:#D9CCFF}
+#sW .sky i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.6;animation:tw 2.6s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.12;transform:scale(.5)}}
+#sW .ground{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(#ffffff00,#ffffff14)}
+#wiz{position:absolute;left:40px;top:258px;width:470px;transform-origin:50% 100%}
+.on #wiz{animation:rise .8s .1s cubic-bezier(.2,.9,.3,1.2) both}
+#sW .ctl{position:absolute;right:88px;top:64px;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+#sW .ctl .row{display:flex;gap:12px}
+#castB{font-size:40px;padding:20px 44px;background:var(--yel);color:var(--ink);box-shadow:0 8px 0 #B8860B}
+#sW .ctl .btn.sm{font-size:22px;padding:10px 20px;background:#ffffff22;color:#fff;box-shadow:none}
+#cntW{font-family:Fredoka;font-weight:600;font-size:32px;color:#FFE7A6}
+#sW .an{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 10px rgba(0,0,0,.35));pointer-events:none}
+#sW .an.idle{animation:float 3s ease-in-out infinite alternate;animation-delay:var(--fd)}
+@keyframes float{to{translate:0 -10px}}
+.st{position:absolute;left:0;top:0;width:var(--sz);height:var(--sz);background:var(--c);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);pointer-events:none;filter:drop-shadow(0 0 6px var(--c))}
+.orb{position:absolute;left:0;top:0;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#FFE27A 40%,#FFC53100 70%);pointer-events:none}
+.ring{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;border:6px solid #FFE27A;pointer-events:none}
+</style>
+<section class="slide" id="sW" data-p="4">
+  <div class="sky" id="skyW" aria-hidden="true"></div>
+  <div class="ground"></div>
+  <h2 class="a-rise">Büyücünün hayvanları</h2>
+  <p class="lead a-rise" style="--d:.1s;max-width:640px">Büyücümüz her büyüde rastgele bir hayvan yaratıyor. Bakalım hangisinden kaç tane olacak?</p>
+  <img id="wiz" src="img/buyucu.webp" alt="Elinde yıldızlı asa tutan, mavi şapkalı ve uzun beyaz sakallı büyücü">
+  <div class="ctl a-rise" style="--d:.2s">
+    <button class="btn" id="castB">Büyü yap! ✦</button>
+    <div id="cntW">Yaratılan hayvan: 0</div>
+    <div class="row"><button class="btn sm" id="sndB">Ses: Açık</button><button class="btn sm" id="clrB">Temizle</button></div>
+  </div>
+  <div id="zooW"></div>
+  <div class="nt">Büyücüyü tanıtın: “Bu büyücü hayvan yaratıyor ama hangisini yaratacağını kendisi de bilmiyor!” Öğrencilerden birkaçını sırayla çağırın, “Büyü yap!” butonuna bastırsınlar (10–15 hayvan yeterli). Bitince sorun: “Sizce hangi hayvandan en çok var? Saymadan söyleyebilir misiniz?” Sonra → ile grafiğe geçin.</div>
+</section>
+
+<!-- Z HAYVAN GRAFİĞİ -->
+<style>
+#sZ{display:flex;flex-direction:column;align-items:center;padding:40px 72px}
+#sZ .qs{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+#sZ .qb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:#fff;border:0;border-radius:18px;padding:12px 22px;text-align:left;font-size:25px;font-weight:800;box-shadow:0 6px 0 #1E244014;color:var(--ink)}
+#sZ .qb .a{font-family:Fredoka;font-weight:600;font-size:30px;color:var(--pur);min-height:38px}
+#sZ .tools{display:flex;gap:14px;margin-top:20px}
+#sZ .tools .btn{font-size:22px;padding:10px 20px}
+#cZ{height:740px;display:flex;align-items:center;justify-content:center}
+#sZ .empty{font-size:32px;text-align:center;color:var(--soft)}
+</style>
+<section class="slide alt" id="sZ" data-p="4">
+  <div id="cZ"></div>
+  <div class="tools a-rise" style="--d:.4s;position:absolute;right:72px;top:40px"><button class="btn ghost" id="backZ">← Büyücüye dön</button></div>
+  <div class="nt">Büyücünün yarattığı hayvanlar grafiğe döküldü. Sınıfa sorun: “Hangi sütun en uzun? Bu ne demek? Saydığımız sayılarla aynı mı?” Sonra meyve oylamasına geçin.</div>
+</section>
+
 <!-- 9 OYLAMA -->
 <style>
 #s9 .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
@@ -415,64 +469,6 @@ svg .rv{transform:none}
     </div>
   </div>
   <div class="nt">Grafik çizildi! Önce sınıfa sorun: “Hangi sütun en uzun? Bu ne demek?” Sonra sağdaki soruları sırayla sorun, cevap verildikten sonra butona (ya da →) basın. Başlık, yatay eksen ve dikey ekseni grafiğin üzerinde tekrar gösterin.</div>
-</section>
-
-<!-- W BÜYÜCÜ -->
-<style>
-#sW{background:linear-gradient(160deg,#241650 0%,#3B2475 55%,#5B3A8F 100%);color:#fff;overflow:hidden}
-#sW h2{color:#fff}
-#sW .lead{color:#D9CCFF}
-#sW .sky i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.6;animation:tw 2.6s ease-in-out infinite alternate}
-@keyframes tw{to{opacity:.12;transform:scale(.5)}}
-#sW .ground{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(#ffffff00,#ffffff14)}
-#wiz{position:absolute;left:40px;top:258px;width:470px;transform-origin:50% 100%}
-.on #wiz{animation:rise .8s .1s cubic-bezier(.2,.9,.3,1.2) both}
-#sW .ctl{position:absolute;right:88px;top:64px;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
-#sW .ctl .row{display:flex;gap:12px}
-#castB{font-size:40px;padding:20px 44px;background:var(--yel);color:var(--ink);box-shadow:0 8px 0 #B8860B}
-#sW .ctl .btn.sm{font-size:22px;padding:10px 20px;background:#ffffff22;color:#fff;box-shadow:none}
-#cntW{font-family:Fredoka;font-weight:600;font-size:32px;color:#FFE7A6}
-#sW .an{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 10px rgba(0,0,0,.35));pointer-events:none}
-#sW .an.idle{animation:float 3s ease-in-out infinite alternate;animation-delay:var(--fd)}
-@keyframes float{to{translate:0 -10px}}
-.st{position:absolute;left:0;top:0;width:var(--sz);height:var(--sz);background:var(--c);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);pointer-events:none;filter:drop-shadow(0 0 6px var(--c))}
-.orb{position:absolute;left:0;top:0;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#FFE27A 40%,#FFC53100 70%);pointer-events:none}
-.ring{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;border:6px solid #FFE27A;pointer-events:none}
-</style>
-<section class="slide" id="sW" data-p="5">
-  <div class="sky" id="skyW" aria-hidden="true"></div>
-  <div class="ground"></div>
-  <h2 class="a-rise">Büyücünün hayvanları</h2>
-  <p class="lead a-rise" style="--d:.1s;max-width:640px">Büyücümüz her büyüde rastgele bir hayvan yaratıyor. Bakalım hangisinden kaç tane olacak?</p>
-  <img id="wiz" src="img/buyucu.webp" alt="Elinde yıldızlı asa tutan, mavi şapkalı ve uzun beyaz sakallı büyücü">
-  <div class="ctl a-rise" style="--d:.2s">
-    <button class="btn" id="castB">Büyü yap! ✦</button>
-    <div id="cntW">Yaratılan hayvan: 0</div>
-    <div class="row"><button class="btn sm" id="sndB">Ses: Açık</button><button class="btn sm" id="clrB">Temizle</button></div>
-  </div>
-  <div id="zooW"></div>
-  <div class="nt">Büyücüyü tanıtın: “Bu büyücü hayvan yaratıyor ama hangisini yaratacağını kendisi de bilmiyor!” Öğrencilerden birkaçını sırayla çağırın, “Büyü yap!” butonuna bastırsınlar (10–15 hayvan yeterli). Bitince sorun: “Sizce hangi hayvandan en çok var? Saymadan söyleyebilir misiniz?” Sonra → ile grafiğe geçin.</div>
-</section>
-
-<!-- Z HAYVAN GRAFİĞİ -->
-<style>
-#sZ{display:grid;grid-template-columns:940px 1fr;gap:34px;padding:48px 72px}
-#sZ .qs{display:flex;flex-direction:column;gap:12px;margin-top:20px}
-#sZ .qb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:#fff;border:0;border-radius:18px;padding:12px 22px;text-align:left;font-size:25px;font-weight:800;box-shadow:0 6px 0 #1E244014;color:var(--ink)}
-#sZ .qb .a{font-family:Fredoka;font-weight:600;font-size:30px;color:var(--pur);min-height:38px}
-#sZ .tools{display:flex;gap:14px;margin-top:20px}
-#sZ .tools .btn{font-size:22px;padding:10px 20px}
-#cZ{height:800px;display:flex;align-items:center;justify-content:center}
-#sZ .empty{font-size:32px;text-align:center;color:var(--soft)}
-</style>
-<section class="slide alt" id="sZ" data-p="5" data-steps="n1 n2 n3 n4 n5">
-  <div id="cZ"></div>
-  <div>
-    <h2 class="a-rise" style="font-size:46px">Hayvanlarımızın grafiği</h2>
-    <div class="qs" id="qsZ"></div>
-    <div class="tools a-rise" style="--d:.4s"><button class="btn ghost" id="backZ">← Büyücüye dön</button></div>
-  </div>
-  <div class="nt">Büyücünün yarattığı hayvanlar grafiğe döküldü. Soruları sırayla sorun; öğrenci cevap verdikten sonra butona (ya da →) basın. Toplama ve fark sorularında işlemi tahtada birlikte yapın.</div>
 </section>
 
 <!-- S1 ÖZET: SÜREÇ -->
@@ -625,7 +621,7 @@ const $=s=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stage=$('#stage'), slides=$$('.slide');
 const PC=['','#3D7BF0','#FF8A3D','#16A074','#8A5CF6','#EE4F86'];
-const PT=['','~4 dk','~3 dk','~4 dk','~4 dk','~7 dk'];
+const PT=['','~4 dk','~3 dk','~4 dk','~6 dk','~5 dk'];
 const SH=[{n:'Çok Küçük',v:37},{n:'Küçük',v:51},{n:'Orta',v:83},{n:'Büyük',v:55},{n:'Çok Büyük',v:41}];
 const BK=[{n:'Masal',v:70},{n:'Roman',v:50},{n:'Yemek',v:25},{n:'Çizgi Roman',v:35}];
 const EMO={elma:'🍎',muz:'🍌','çilek':'🍓',karpuz:'🍉',portakal:'🍊','üzüm':'🍇',kiraz:'🍒','şeftali':'🍑',armut:'🍐',ananas:'🍍',kivi:'🥝',mandalina:'🍊',kavun:'🍈',limon:'🍋',mango:'🥭','yaban mersini':'🫐','hindistan cevizi':'🥥',avokado:'🥑','yeşil elma':'🍏',erik:'🫐'};
@@ -841,22 +837,11 @@ $('#clrB').onclick=()=>{$$('#zooW .an').forEach(e=>{const x=parseFloat(e.style.l
 /* hayvan grafiği */
 let QZA=[];
 enter.sZ=()=>{
-  const c=AN.map((a,i)=>zoo.filter(z=>z.t===i).length), t=zoo.length, qs=$('#qsZ');
-  if(!t){$('#cZ').innerHTML='<div class="empty">Henüz hiç hayvan yok.<br>Önce büyücüye büyü yaptırın!</div>';qs.innerHTML='';return}
+  const c=AN.map((a,i)=>zoo.filter(z=>z.t===i).length), t=zoo.length;
+  if(!t){$('#cZ').innerHTML='<div class="empty">Henüz hiç hayvan yok.<br>Önce büyücüye büyü yaptırın!</div>';return}
   const m=Math.max(...c),st=niceStep(m),max=Math.max(Math.ceil(m/st)*st,st*4);
-  $('#cZ').innerHTML=chart({data:AN.map((a,i)=>({n:a.n,v:c[i],c:a.c,img:'img/'+a.k+'.webp'})),w:940,h:780,max,step:st,emoji:true,title:'Büyücünün Yarattığı Hayvanlar',yl:'Hayvan Sayısı',xl:'Hayvanlar'});
-  const lo=Math.min(...c),mins=AN.filter((a,i)=>c[i]===lo).map(a=>a.n),j=a=>a.length>1?a.slice(0,-1).join(', ')+' ve '+a.at(-1):a[0];
-  const dk=c[3]-c[0];
-  QZA=[
-    ['Kaç tane ejderha var?',c[0]+' ejderha',[0]],
-    ['Hangi hayvandan en az var?',j(mins)+' ('+lo+')',AN.map((a,i)=>c[i]===lo?i:-1).filter(i=>i>=0)],
-    ['Kedi ve köpek toplam kaç tane?',c[1]+' + '+c[2]+' = '+(c[1]+c[2]),[1,2]],
-    ['Kapibara ejderhadan kaç fazla?',dk>0?c[3]+' − '+c[0]+' = '+dk+' fazla':dk<0?'Fazla değil, '+(-dk)+' eksik':'Fazla değil, eşitler!',[0,3]],
-    ['Büyücü toplam kaç hayvan yarattı?',c.join(' + ')+' = '+t,[0,1,2,3]],
-  ];
-  qs.innerHTML=QZA.map((q,k)=>`<button class="qb a-rise" style="--d:${.2+k*.06}s" data-run="n${k+1}">${q[0]}<span class="a rv" data-s="n${k+1}">${esc(q[1])}</span></button>`).join('');
+  $('#cZ').innerHTML=chart({data:AN.map((a,i)=>({n:a.n,v:c[i],c:a.c,img:'img/'+a.k+'.webp'})),w:1200,h:740,max,step:st,emoji:true,title:'Büyücünün Yarattığı Hayvanlar',yl:'Hayvan Sayısı',xl:'Hayvanlar'});
 };
-['n1','n2','n3','n4','n5'].forEach((n,k)=>acts[n]=()=>{const sv=svgOf('#cZ');if(sv&&QZA[k])hl(sv,QZA[k][2])});
 $('#backZ').onclick=()=>go(idx('#sW'));
 
 /* ---------- özet ---------- */
