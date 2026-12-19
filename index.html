@@ -995,8 +995,8 @@ function next(){const st=steps(); if(ptr<st.length)run(st[ptr]); else go(cur+1)}
 function prev(){if(cur>0)go(cur-1,true)}
 function ui(){
   const s=slides[cur],p=+s.dataset.p;
-  const PN=[[4,'Aybüke Hoca'],[8,'Rahime Hoca'],[10,'Orhun Hoca'],[12,'Neslihan Hoca'],[999,'Afife Betül Hoca']], k=PN.findIndex(([e])=>cur+1<=e), who=PN[k][1];
-  $('#chip').textContent=who; $('#chip').style.background=PC[k+1];
+  const PN=[[4,'Aybüke Hoca'],[8,'Rahime Hoca'],[10,'Orhun Hoca'],[12,'Neslihan Hoca'],[16,'Afife Betül Hoca'],[999,'Sütun Grafiği Ekibi']], k=PN.findIndex(([e])=>cur+1<=e), who=PN[k][1];
+  $('#chip').textContent=who; $('#chip').style.background=k<5?PC[k+1]:'linear-gradient(90deg,'+PC.slice(1).join(',')+')';
   $('#num').textContent=(cur+1)+' / '+slides.length; const sl=$('#sl');sl.max=slides.length;sl.value=cur+1;sl.style.setProperty('--p',(slides.length>1?cur/(slides.length-1)*100:100)+'%');
   $('#nh').textContent=who+' · Slayt '+(cur+1); $('#nt').textContent=s.querySelector('.nt')?.textContent||'';
   const left=steps().length-ptr; $('#nx').textContent=left>0?'▶ ('+left+' adım)':'▶';
