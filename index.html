@@ -630,17 +630,20 @@ svg .rv{transform:none}
 
 <!-- 13 SON -->
 <style>
-#s13{background:var(--org);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-#s13 h1{font-size:124px;color:#fff}
-#s13 p{font-size:40px;font-family:Fredoka;margin:16px 0 0;color:#FFF1D6}
+#s13{background:radial-gradient(ellipse at 50% 30%,#3A2580 0%,#1A1450 55%,#0A0A2A 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#fw13{position:absolute;inset:0;width:1600px;height:900px;pointer-events:none;z-index:0}
+#s13>*:not(#fw13){position:relative;z-index:1}
+#s13 h1{font-size:124px;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.12)}
+#s13 p{font-size:40px;font-family:Fredoka;margin:16px 0 0;color:#E4DCFF}
 #s13 .dance{display:flex;gap:20px;align-items:flex-end;height:150px;margin-top:40px}
 #s13 .crew{margin-top:44px}
-#s13 .crew h3{font-size:34px;color:#FFE7A6;letter-spacing:1px;margin-bottom:18px}
+#s13 .crew h3{font-size:34px;color:#FFD23F;letter-spacing:1px;margin-bottom:18px}
 #s13 .crew ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:16px 18px;max-width:1300px}
 #s13 .crew li{background:#fff;color:#1E2440;border-radius:999px;padding:12px 30px;font:600 32px Fredoka,sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.15)}
 #s13 .dance i{width:60px;border-radius:12px 12px 0 0;background:#fff;transform-origin:bottom;animation:gy .8s cubic-bezier(.3,1.35,.5,1) both,bob 1.4s ease-in-out infinite alternate;animation-delay:calc(var(--k)*.1s),calc(var(--k)*.2s + .8s)}
 </style>
 <section class="slide" id="s13" data-p="5">
+  <canvas id="fw13" width="1600" height="900" aria-hidden="true"></canvas>
   <h1 class="a-pop">Teşekkürler!</h1>
   <p class="a-rise" style="--d:.3s">Sorularınız var mı?</p>
   <div class="crew">
@@ -925,6 +928,47 @@ acts.k1=()=>f2('title');acts.k2=()=>f2('y');acts.k3=()=>f2('x');
 acts.k4=()=>{f2('bars');const sv=svgOf('#cS2');sv&&sv.classList.add('sw','sg')};
 acts.k5=()=>f2('all');
 enter.sQ=()=>{window.MIL&&MIL.enter({chart,esc})};
+
+/* ---------- son slayt: havai fişek, yıldız, konfeti ---------- */
+let fwRaf=0;
+enter.s13=()=>{
+  cancelAnimationFrame(fwRaf);
+  const cv=$('#fw13'),x=cv.getContext('2d'),W=1600,H=900,sl=$('#s13');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){x.clearRect(0,0,W,H);return}
+  const COL=['#FFFFFF','#FFE27A','#FF5FA2','#5BC0FF','#9B7BFF','#5BE3A0','#FFD23F','#FF7A45'];
+  const R=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
+  const rockets=[],parts=[],conf=[],stars=[],flashes=[];
+  for(let i=0;i<140;i++)conf.push({x:R(0,W),y:R(-H,H),w:R(10,18),h:R(14,26),vy:R(70,150),sw:R(.5,2),ph:R(0,6.3),rot:R(0,6.3),vr:R(-4,4),c:pick(COL)});
+  for(let i=0;i<70;i++)stars.push({x:R(0,W),y:R(-H,H),r:R(4,10),vy:R(30,80),ph:R(0,6.3),c:pick(['#FFFFFF','#FFE27A','#FFF4C2'])});
+  let last=performance.now(),next=last+200;
+  const launch=()=>{const tx=R(160,W-160);rockets.push({x:tx+R(-80,80),y:H+10,tx,ty:R(120,480),c:pick(COL),t:0,dur:R(.75,1.1),sx:0,sy:0})};
+  const boom=r=>{const n=R(150,210)|0,big=R(420,640),c2=pick(COL);x.globalAlpha=1;flashes.push({x:r.tx,y:r.ty,age:0,c:r.c});
+    for(let i=0;i<n;i++){const a=i/n*Math.PI*2+R(-.05,.05),sp=big*R(.55,1);parts.push({x:r.tx,y:r.ty,px:r.tx,py:r.ty,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:R(1.6,2.4),age:0,c:Math.random()<.7?r.c:c2,s:R(3.5,6)})}
+    for(let i=0;i<24;i++){const a=R(0,6.3),sp=R(40,140);parts.push({x:r.tx,y:r.ty,px:r.tx,py:r.ty,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:R(.6,1),age:0,c:'#FFFFFF',s:2,spark:1})}};
+  function star5(cx,cy,r){x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();x.fill()}
+  function frame(t){
+    if(!sl.classList.contains('on')){x.clearRect(0,0,W,H);return}
+    const dt=Math.min(.05,(t-last)/1000);last=t;
+    x.clearRect(0,0,W,H);
+    if(t>=next){launch();if(Math.random()<.5)launch();next=t+R(420,900)}
+    for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.t+=dt/r.dur;const e=1-Math.pow(1-Math.min(1,r.t),2),px=r.x+(r.tx-r.x)*e,py=(H+10)+(r.ty-(H+10))*e;
+      x.strokeStyle=r.c;x.globalAlpha=.9;x.lineWidth=4;x.beginPath();x.moveTo(px,py);x.lineTo(px-(r.tx-r.x)*.02,py+34);x.stroke();
+      x.fillStyle='#FFFFFF';x.beginPath();x.arc(px,py,4,0,7);x.fill();
+      if(Math.random()<.6)parts.push({x:px,y:py+20,px,py:py+20,vx:R(-20,20),vy:R(20,60),life:.5,age:0,c:'#FFE9A8',s:2,spark:1});
+      if(r.t>=1){boom(r);rockets.splice(i,1)}}
+    x.lineCap='round';x.globalCompositeOperation='lighter';
+    for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.age+=dt;if(f.age>.35){flashes.splice(i,1);continue}const k=1-f.age/.35,g=x.createRadialGradient(f.x,f.y,0,f.x,f.y,220);g.addColorStop(0,'rgba(255,255,255,'+(.55*k)+')');g.addColorStop(1,'rgba(255,255,255,0)');x.globalAlpha=1;x.fillStyle=g;x.beginPath();x.arc(f.x,f.y,220,0,7);x.fill()}
+    for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.age+=dt;if(p.age>=p.life){parts.splice(i,1);continue}
+      p.px=p.x;p.py=p.y;p.vx*=Math.pow(.25,dt);p.vy=p.vy*Math.pow(.25,dt)+160*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+      const k=1-p.age/p.life;x.globalAlpha=Math.max(0,k)*(p.spark&&Math.random()<.3?.3:1);x.strokeStyle=p.c;x.lineWidth=p.s;
+      x.beginPath();x.moveTo(p.px-(p.x-p.px)*2,p.py-(p.y-p.py)*2);x.lineTo(p.x,p.y);x.stroke()}
+    x.globalCompositeOperation='source-over';
+    for(const s of stars){s.y+=s.vy*dt;s.ph+=dt*4;if(s.y>H+20){s.y=-20;s.x=R(0,W)}x.globalAlpha=.55+.45*Math.sin(s.ph);x.fillStyle=s.c;star5(s.x,s.y,s.r)}
+    for(const c of conf){c.y+=c.vy*dt;c.ph+=dt*c.sw;c.rot+=c.vr*dt;if(c.y>H+30){c.y=-30;c.x=R(0,W)}
+      x.save();x.globalAlpha=.95;x.translate(c.x+Math.sin(c.ph)*30,c.y);x.rotate(c.rot);x.scale(1,Math.abs(Math.cos(c.ph*1.7))+.15);x.fillStyle=c.c;x.fillRect(-c.w/2,-c.h/2,c.w,c.h);x.restore()}
+    x.globalAlpha=1;fwRaf=requestAnimationFrame(frame)}
+  fwRaf=requestAnimationFrame(frame);
+};
 /* ---------- gezinme ---------- */
 function steps(){return (slides[cur].dataset.steps||'').split(' ').filter(Boolean)}
 function go(i,done){
