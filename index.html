@@ -156,7 +156,7 @@ svg .rv{transform:none}
 
 <!-- B NEDEN İHTİYAÇ VAR -->
 <style>
-#sB .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+#sB .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding-right:70px}
 #sB .tools{display:flex;gap:14px;flex:none}
 #sB .tools .btn{font-size:24px;padding:12px 22px;white-space:nowrap}
 #areaB{position:relative;margin-top:18px;height:580px;background:#fff;border-radius:28px;box-shadow:0 8px 0 #1E244014;overflow:hidden}
@@ -164,7 +164,7 @@ svg .rv{transform:none}
 .on #areaB .chip{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--k)*30ms + .3s)}
 #areaB .gl2{position:absolute;bottom:14px;width:150px;text-align:center;font-weight:800;font-size:26px}
 #areaB .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-#cdB{position:absolute;right:24px;top:18px;width:120px;height:120px;border-radius:50%;background:var(--org);color:#fff;font:700 64px "Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;display:none;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.15);z-index:5}
+#cdB{position:absolute;right:22px;top:22px;width:110px;height:110px;border-radius:50%;background:var(--org);color:#fff;font:700 64px "Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;display:none;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.15);z-index:5}
 #cdB.go{display:grid}
 #sB .say{margin-top:14px;font-size:28px;font-weight:800}
 </style>
@@ -180,7 +180,8 @@ svg .rv{transform:none}
       <button class="btn g" data-run="bar">Grafiğe çevir</button>
     </div>
   </div>
-  <div id="areaB"><div id="cdB">10</div></div>
+  <div id="cdB">10</div>
+  <div id="areaB"></div>
   <div class="say" id="sayB">Karışık veriden cevabı bulmak zor, değil mi?</div>
   <div class="nt">30 renk karışık duruyor. “10 saniyede bul!”a basın, çocuklar en çok seçilen rengi bulmaya çalışsın. Süre bitince sorun: “Emin misiniz? Neden zordu?” → “Düzenle”: renkler gruplanır ve sütunlar gibi dizilir. → “Grafiğe çevir”: sütun grafiği. Mesaj: Veriyi düzenleyip görselleştirince cevap tek bakışta görünür. Günlük hayattan örnek isteyin: hava durumu, maç istatistikleri, telefonun şarj çubuğu…</div>
 </section>
@@ -858,7 +859,7 @@ function chipsB(){
    +COL.map(([n],g)=>`<div class="gl2 rv" data-s="grp" style="left:${137+g*260}px">${n}</div>`).join('');
 }
 enter.sA=()=>{pa=[0,0];$('#pa0').textContent=0;$('#pa1').textContent=0};
-enter.sB=()=>{clearInterval(tmB);$('#areaB').innerHTML='<div id="cdB">10</div>'+chipsB();$('#sayB').textContent='Karışık veriden cevabı bulmak zor, değil mi?'};
+enter.sB=()=>{clearInterval(tmB);$('#cdB').classList.remove('go');$('#cdB').textContent='10';$('#areaB').innerHTML=chipsB();$('#sayB').textContent='Karışık veriden cevabı bulmak zor, değil mi?'};
 enter.sC=()=>{$('#dispC').innerHTML='<div class="hint">Soldan bir araç seç.</div>';$('#xC').innerHTML='<b>Aynı veri, farklı araçlar</b>16 öğrenciye evcil hayvan sorduk. Bir araca tıkla!';$$('#sC .tabs .btn').forEach(b=>b.classList.remove('sel'))};
 acts.cd=()=>{clearInterval(tmB);let t=10;const e=$('#cdB');e.classList.add('go');e.textContent=t;tmB=setInterval(()=>{t--;if(t<=0){clearInterval(tmB);e.textContent='0';$('#sayB').textContent='Süre bitti! Bulabildiniz mi? Emin misiniz?'}else e.textContent=t},1000)};
 acts.grp=()=>{clearInterval(tmB);$('#cdB')?.classList.remove('go');$$('#areaB .chip').forEach(c=>{c.style.left=(137+(+c.dataset.g)*260)+'px';c.style.top=(470-(+c.dataset.j)*50)+'px'});$('#sayB').textContent='Düzenleyince renkler gruplandı. Hangi sıra daha uzun?'};
