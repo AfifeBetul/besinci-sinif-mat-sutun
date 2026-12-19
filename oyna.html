@@ -6,35 +6,35 @@
 <title>Kim Milyoner Olmak İster?</title>
 <meta name="claude:search" content="Sınıf içi Kim Milyoner Olmak İster yarışmasının telefon ekranı: öğrenci ismini girer, sütun grafiği sorularını 30 saniye içinde cevaplar, sonunda milyoner sertifikasını indirir. Lacivert ve altın renkli bilgi yarışması arayüzü.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@600;700;800&display=swap">
 <style>
 :root{--gold:#F5C518;--ink:#0A0E33;--line:#7D8CF0;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
 body{font:17px/1.45 Nunito,Segoe UI,system-ui,-apple-system,Helvetica Neue,Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 20%,#24307F 0%,#0B0F3A 60%,#060824 100%) fixed;min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-h1,h2,h3{font-family:Fredoka,Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;margin:0;line-height:1.1;font-weight:600}
+h1,h2,h3{font-family:"Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;margin:0;line-height:1.1;font-weight:600}
 main{max-width:520px;margin:0 auto;padding:22px 18px 40px;min-height:100dvh;display:flex;flex-direction:column}
-.logo{font-family:Fredoka,Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;font-weight:700;font-size:26px;text-align:center;color:var(--gold);text-shadow:0 2px 0 #00000055;margin:8px 0 18px}
+.logo{font-family:"Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;font-weight:700;font-size:26px;text-align:center;color:var(--gold);text-shadow:0 2px 0 #00000055;margin:8px 0 18px}
 .scr{display:none;flex:1;flex-direction:column;gap:16px}
 .scr.on{display:flex}
 .card{background:#0E1450cc;border:2px solid #3A47A8;border-radius:22px;padding:22px}
-.big{font-family:Fredoka,Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;font-size:30px;font-weight:600;text-align:center}
+.big{font-family:"Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;font-size:30px;font-weight:600;text-align:center}
 .mid{font-size:19px;text-align:center;color:#C9D0FF}
 input[type=text]{width:100%;font:700 22px Nunito,Segoe UI,system-ui,-apple-system,Helvetica Neue,Arial,sans-serif;padding:14px 16px;border-radius:16px;border:3px solid var(--line);background:#fff;color:var(--ink)}
 input[type=text]:focus-visible{outline:4px solid var(--gold)}
-.btn{display:block;width:100%;border:0;border-radius:999px;padding:16px 20px;font:700 22px Fredoka,Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;background:var(--gold);color:var(--ink);box-shadow:0 6px 0 #A7820A;cursor:pointer}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:16px 20px;font:700 22px "Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;background:var(--gold);color:var(--ink);box-shadow:0 6px 0 #A7820A;cursor:pointer}
 .btn:active{transform:translateY(3px);box-shadow:0 3px 0 #A7820A}
 .btn:disabled{opacity:.5}
 .btn.alt{background:#2A3590;color:#fff;box-shadow:0 6px 0 #161D5E}
 .btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
 .qn{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#C9D0FF}
-.timer{font-family:Fredoka,Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;font-size:30px;color:var(--gold);min-width:56px;text-align:right}
+.timer{font-family:"Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;font-size:30px;color:var(--gold);min-width:56px;text-align:right}
 .tbar{height:10px;border-radius:5px;background:#1B2368;overflow:hidden}
 .tbar i{display:block;height:100%;background:var(--gold);width:100%}
-.qbox{background:linear-gradient(#141C66,#0B1048);border:3px solid var(--line);border-radius:20px;padding:20px;font-family:Fredoka,Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;font-weight:600;font-size:23px;text-align:center}
+.qbox{background:linear-gradient(#141C66,#0B1048);border:3px solid var(--line);border-radius:20px;padding:20px;font-family:"Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;font-weight:600;font-size:23px;text-align:center}
 .opts{display:grid;gap:12px}
 .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:3px solid var(--line);border-radius:999px;padding:14px 20px;background:#0E1450;color:#fff;font:700 21px Nunito,Segoe UI,system-ui,-apple-system,Helvetica Neue,Arial,sans-serif;cursor:pointer}
-.opt b{color:var(--gold);font-family:Fredoka,Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;font-size:23px}
+.opt b{color:var(--gold);font-family:"Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;font-size:23px}
 .opt.sel{background:#F59E0B;border-color:#FFD27A;color:var(--ink)}.opt.sel b{color:var(--ink)}
 .opt:focus-visible{outline:4px solid #fff}
 .modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
@@ -44,11 +44,11 @@ input[type=text]:focus-visible{outline:4px solid var(--gold)}
 .mbox p{margin:0 0 18px;font-size:19px}
 .mrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
-.res{font-size:64px;text-align:center;font-family:Fredoka,Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;font-weight:700}
+.res{font-size:64px;text-align:center;font-family:"Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;font-weight:700}
 .ok{color:#5BE3A0}.no{color:#FF7A7F}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
 .stats div{background:#0E1450;border:2px solid #3A47A8;border-radius:16px;padding:12px 6px}
-.stats b{display:block;font-family:Fredoka,Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;font-size:28px;color:var(--gold)}
+.stats b{display:block;font-family:"Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;font-size:28px;color:var(--gold)}
 .stats span{font-size:14px;color:#C9D0FF}
 canvas,#certImg{width:100%;height:auto;border-radius:14px;display:block}
 .hide{display:none!important}
@@ -213,16 +213,16 @@ async function makeCert(img){
   x.globalAlpha=.25;x.strokeStyle='#F7E39A';for(let k=0;k<72;k++){x.beginPath();x.ellipse(cx,cy+20,R+58,R+22,k*Math.PI/72,0,Math.PI*2);x.stroke()}
   x.restore();
   x.strokeStyle='#E9C34A';x.lineWidth=10;x.strokeRect(26,26,W-52,H-52);x.lineWidth=2;x.strokeRect(50,50,W-100,H-100);x.setLineDash([2,8]);x.strokeRect(62,62,W-124,H-124);x.setLineDash([]);
-  x.fillStyle='#F5D35A';x.textAlign='left';x.font='700 70px Fredoka,Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif';x.fillText('1.000.000',96,150);x.textAlign='right';x.fillText('1.000.000',W-96,H-96);
-  x.textAlign='center';x.font='700 54px Fredoka,Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif';x.fillStyle='#F5D35A';x.fillText('KİM MİLYONER OLMAK İSTER?',cx,128);
+  x.fillStyle='#F5D35A';x.textAlign='left';x.font='700 70px "Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif';x.fillText('1.000.000',96,150);x.textAlign='right';x.fillText('1.000.000',W-96,H-96);
+  x.textAlign='center';x.font='700 54px "Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif';x.fillStyle='#F5D35A';x.fillText('KİM MİLYONER OLMAK İSTER?',cx,128);
   x.font='700 30px Nunito,Segoe UI,system-ui,-apple-system,Helvetica Neue,Arial,sans-serif';x.fillStyle='#FFFFFF';x.fillText('M İ L Y O N E R   S E R T İ F İ K A S I',cx,176);
   x.save();x.beginPath();x.arc(cx,cy+20,R,0,Math.PI*2);x.closePath();x.clip();const s=Math.max(2*R/img.width,2*R/img.height);x.drawImage(img,cx-img.width*s/2,cy+20-img.height*s/2,img.width*s,img.height*s);x.restore();
   x.beginPath();x.arc(cx,cy+20,R+8,0,Math.PI*2);x.lineWidth=16;x.strokeStyle='#E9C34A';x.stroke();x.beginPath();x.arc(cx,cy+20,R+22,0,Math.PI*2);x.lineWidth=3;x.stroke();
   const lab=(t,X,Y)=>{x.font='800 30px Nunito,Segoe UI,system-ui,-apple-system,Helvetica Neue,Arial,sans-serif';x.fillStyle='#D8F2DF';x.fillText(t,X,Y)};
-  lab('DERECE',360,330);x.font='700 170px Fredoka,Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif';x.fillStyle='#F5D35A';x.fillText(result.rank+'.',360,500);
-  lab('DOĞRU',1440,300);x.font='700 92px Fredoka,Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif';x.fillStyle='#F5D35A';x.fillText(result.c+' / 5',1440,395);
-  lab('TOPLAM SÜRE',1440,490);x.font='700 76px Fredoka,Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif';x.fillText(fmt(result.t),1440,575);
-  let fs=74;x.font=`700 ${fs}px Fredoka,Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif`;while(x.measureText(name).width>1100&&fs>36){fs-=4;x.font=`700 ${fs}px Fredoka,Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif`}
+  lab('DERECE',360,330);x.font='700 170px "Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif';x.fillStyle='#F5D35A';x.fillText(result.rank+'.',360,500);
+  lab('DOĞRU',1440,300);x.font='700 92px "Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif';x.fillStyle='#F5D35A';x.fillText(result.c+' / 5',1440,395);
+  lab('TOPLAM SÜRE',1440,490);x.font='700 76px "Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif';x.fillText(fmt(result.t),1440,575);
+  let fs=74;x.font=`700 ${fs}px "Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif`;while(x.measureText(name).width>1100&&fs>36){fs-=4;x.font=`700 ${fs}px "Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif`}
   x.fillStyle='#FFFFFF';x.fillText(name,cx,cy+R+150);
   x.font='700 26px Nunito,Segoe UI,system-ui,-apple-system,Helvetica Neue,Arial,sans-serif';x.fillStyle='#D8F2DF';const d=new Date();x.fillText(`5. Sınıf Matematik · Sütun Grafiği · ${d.toLocaleDateString('tr-TR')}`,cx,H-74);
   x.textAlign='left';x.font='700 22px Nunito,Segoe UI,system-ui,-apple-system,Helvetica Neue,Arial,sans-serif';x.fillText('No: '+room+'-'+id.slice(0,5).toUpperCase(),96,H-90);
