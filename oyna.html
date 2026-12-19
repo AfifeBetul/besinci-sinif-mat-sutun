@@ -115,6 +115,7 @@ canvas,#certImg{width:100%;height:auto;border-radius:14px;display:block}
     </div>
   </section>
 
+  <section class="scr" id="sKick"><div class="card"><p class="big">Listeden çıkarıldın</p><p class="mid">Öğretmenin ismini listeden sildi. Tekrar katılmak için QR kodu yeniden okut ya da aşağıdaki butona bas.</p><button class="btn" id="rejoin" style="margin-top:16px">Tekrar katıl</button></div></section>
   <section class="scr" id="sOver"><div class="card"><p class="big">Yarışma bitti</p><p class="mid">Bu yarışmaya katılmadın ya da ismin listede yok.</p></div></section>
   <section class="scr" id="sErr"><div class="card"><p class="big">Bir sorun var</p><p class="mid" id="errMsg"></p></div></section>
 </main>
@@ -151,9 +152,14 @@ else{
   ping=setInterval(()=>{if(!ready)send({t:'hello'})},5000);
 }
 
-$('#nameF').addEventListener('submit',e=>{e.preventDefault();const n=$('#nm').value.trim().slice(0,20);if(!n)return;name=n;ready=true;ls.set('sgm-name-'+room,n);send({t:'ready',name});route()});
+$('#nameF').addEventListener('submit',e=>{e.preventDefault();if(isKicked)return;const n=$('#nm').value.trim().slice(0,20);if(!n)return;name=n;ready=true;ls.set('sgm-name-'+room,n);send({t:'ready',name});route()});
 
-function onState(s){S=s;route()}
+function onState(s){if((s.k||[]).includes(id)){kicked();return}S=s;route()}
+let isKicked=false;
+function kicked(){if(isKicked)return;isKicked=true;clearInterval(timer);clearInterval(ping);closeModal();
+  try{localStorage.removeItem('sgm-id');localStorage.removeItem('sgm-name-'+room);localStorage.removeItem('sgm-ans-'+room)}catch(e){}
+  try{cli.end(true)}catch(e){}show('sKick')}
+$('#rejoin').onclick=()=>location.reload();
 function route(){
   if(!S){show('sConn');return}
   if(!ready&&S.phase!=='end'){show('sName');setTimeout(()=>$('#nm').focus(),50);return}

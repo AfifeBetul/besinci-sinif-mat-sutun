@@ -61,7 +61,7 @@ window.MIL = (() => {
     cli.subscribe(`${T()}/p/+`, { qos: 1 }); subbed = G.room;
   }
   function stateMsg() {
-    const s = { phase: G.phase, qi: G.qi, n: QS.length, seq: G.seq, dur: DUR };
+    const s = { phase: G.phase, qi: G.qi, n: QS.length, seq: G.seq, dur: DUR, k: G.kicked.slice(-200) };
     if (['question', 'timeup', 'reveal'].includes(G.phase)) {
       const q = QS[G.qi]; s.q = { t: q.t, o: q.o };
       s.left = G.phase === 'question' ? Math.max(0, DUR - (Date.now() - G.qStart) / 1000) : 0;
@@ -276,7 +276,7 @@ window.MIL = (() => {
   }
   function onClick(e) {
     const k = e.target.closest('[data-kick]');
-    if (k) { const id = k.dataset.kick; delete G.players[id]; G.kicked.push(id); save(); updLobby(true); return; }
+    if (k) { const id = k.dataset.kick; delete G.players[id]; if (!G.kicked.includes(id)) G.kicked.push(id); save(); pub(); updLobby(true); return; }
     const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
     const a = b.dataset.a;
     if (a === 'start' && G.phase === 'lobby') { G.qi = 0; startQ(); }
