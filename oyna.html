@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Kim Milyoner Olmak İster?</title>
+<meta name="claude:search" content="Sınıf içi Kim Milyoner Olmak İster yarışmasının telefon ekranı: öğrenci ismini girer, sütun grafiği sorularını 20 saniye içinde cevaplar, sonunda milyoner sertifikasını indirir. Lacivert ve altın renkli bilgi yarışması arayüzü.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--gold:#F5C518;--ink:#0A0E33;--line:#7D8CF0;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{font:17px/1.45 Nunito,system-ui,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 20%,#24307F 0%,#0B0F3A 60%,#060824 100%) fixed;min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.1;font-weight:600}
+main{max-width:520px;margin:0 auto;padding:22px 18px 40px;min-height:100dvh;display:flex;flex-direction:column}
+.logo{font-family:Fredoka;font-weight:700;font-size:26px;text-align:center;color:var(--gold);text-shadow:0 2px 0 #00000055;margin:8px 0 18px}
+.scr{display:none;flex:1;flex-direction:column;gap:16px}
+.scr.on{display:flex}
+.card{background:#0E1450cc;border:2px solid #3A47A8;border-radius:22px;padding:22px}
+.big{font-family:Fredoka;font-size:30px;font-weight:600;text-align:center}
+.mid{font-size:19px;text-align:center;color:#C9D0FF}
+input[type=text]{width:100%;font:700 22px Nunito,sans-serif;padding:14px 16px;border-radius:16px;border:3px solid var(--line);background:#fff;color:var(--ink)}
+input[type=text]:focus-visible{outline:4px solid var(--gold)}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:16px 20px;font:700 22px Fredoka,sans-serif;background:var(--gold);color:var(--ink);box-shadow:0 6px 0 #A7820A;cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #A7820A}
+.btn:disabled{opacity:.5}
+.btn.alt{background:#2A3590;color:#fff;box-shadow:0 6px 0 #161D5E}
+.btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.qn{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#C9D0FF}
+.timer{font-family:Fredoka;font-size:30px;color:var(--gold);min-width:56px;text-align:right}
+.tbar{height:10px;border-radius:5px;background:#1B2368;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--gold);width:100%}
+.qbox{background:linear-gradient(#141C66,#0B1048);border:3px solid var(--line);border-radius:20px;padding:20px;font-family:Fredoka;font-weight:600;font-size:23px;text-align:center}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:3px solid var(--line);border-radius:999px;padding:14px 20px;background:#0E1450;color:#fff;font:700 21px Nunito,sans-serif;cursor:pointer}
+.opt b{color:var(--gold);font-family:Fredoka;font-size:23px}
+.opt.sel{background:#F59E0B;border-color:#FFD27A;color:var(--ink)}.opt.sel b{color:var(--ink)}
+.opt:focus-visible{outline:4px solid #fff}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.modal.on{display:flex}
+.mbox{background:#141C66;border:3px solid var(--gold);border-radius:24px;padding:26px 22px;width:100%;max-width:420px;text-align:center;animation:pop .3s cubic-bezier(.3,1.5,.5,1)}
+.mbox h2{font-size:30px;color:var(--gold);margin-bottom:6px}
+.mbox p{margin:0 0 18px;font-size:19px}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.res{font-size:64px;text-align:center;font-family:Fredoka;font-weight:700}
+.ok{color:#5BE3A0}.no{color:#FF7A7F}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stats div{background:#0E1450;border:2px solid #3A47A8;border-radius:16px;padding:12px 6px}
+.stats b{display:block;font-family:Fredoka;font-size:28px;color:var(--gold)}
+.stats span{font-size:14px;color:#C9D0FF}
+canvas,#certImg{width:100%;height:auto;border-radius:14px;display:block}
+.hide{display:none!important}
+.spin{width:46px;height:46px;border-radius:50%;border:5px solid #3A47A8;border-top-color:var(--gold);margin:20px auto;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall 3.2s linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.small{font-size:14px;color:#AEB6EE;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">Kim Milyoner Olmak İster?</div>
+
+  <section class="scr on" id="sConn"><div class="spin"></div><p class="mid" id="connMsg">Yarışmaya bağlanılıyor…</p></section>
+
+  <section class="scr" id="sName">
+    <div class="card">
+      <h2 style="font-size:26px;margin-bottom:12px">Adın ne?</h2>
+      <form id="nameF"><input type="text" id="nm" maxlength="20" autocomplete="off" placeholder="İsmini yaz" aria-label="İsmin" required>
+      <button class="btn" style="margin-top:16px">Hazırım!</button></form>
+    </div>
+    <p class="small">İsmin öğretmeninin ekranında görünecek.</p>
+  </section>
+
+  <section class="scr" id="sWait">
+    <div class="card"><p class="big">Hazırsın, <span id="wName"></span>!</p><p class="mid">Öğretmen başlatınca ilk soru telefonunda belirecek.</p><div class="spin"></div></div>
+  </section>
+
+  <section class="scr" id="sQ">
+    <div class="qn"><span id="qNum">Soru 1 / 5</span><span class="timer" id="qT">20</span></div>
+    <div class="tbar"><i id="qBar"></i></div>
+    <div class="qbox" id="qText"></div>
+    <div class="opts" id="qOpts"></div>
+  </section>
+
+  <section class="scr" id="sSent">
+    <div class="card"><p class="big" id="sentT">Cevabın gönderildi!</p><p class="mid" id="sentS">Süre bitince sonuçlar öğretmeninin ekranında görünecek.</p></div>
+  </section>
+
+  <section class="scr" id="sRev">
+    <div class="card"><div class="res" id="rRes"></div><p class="mid" id="rTxt"></p></div>
+    <p class="small">Sonraki soruyu bekle…</p>
+  </section>
+
+  <section class="scr" id="sEnd">
+    <div class="conf" id="conf" aria-hidden="true"></div>
+    <div class="card"><p class="big" style="color:var(--gold);font-size:34px">Tebrikler, milyoner oldunuz!</p></div>
+    <div class="stats"><div><b id="eRank">-</b><span>Derecen</span></div><div><b id="eC">-</b><span>Doğru</span></div><div><b id="eT">-</b><span>Toplam süre</span></div></div>
+    <div class="card" id="certChoose">
+      <h3 style="font-size:22px;margin-bottom:12px;text-align:center">Sertifikanı indir</h3>
+      <p class="mid" style="margin:0 0 14px">Sertifikanın ortasına bir fotoğraf koyalım:</p>
+      <label class="btn" for="selfie" style="text-align:center">Selfie çek</label>
+      <input type="file" id="selfie" accept="image/*" capture="user" class="hide">
+      <button class="btn alt" id="useDef" style="margin-top:12px">Hazır resmi kullan</button>
+    </div>
+    <div id="certBox" class="hide">
+      <img id="certImg" alt="Milyoner sertifikan">
+      <button class="btn" id="dl" style="margin-top:14px">Sertifikayı indir (PNG)</button>
+      <p class="small">İndirme açılmazsa resme basılı tutup kaydedebilirsin.</p>
+      <button class="btn alt" id="again" style="margin-top:6px">Fotoğrafı değiştir</button>
+    </div>
+  </section>
+
+  <section class="scr" id="sOver"><div class="card"><p class="big">Yarışma bitti</p><p class="mid">Bu yarışmaya katılmadın ya da ismin listede yok.</p></div></section>
+  <section class="scr" id="sErr"><div class="card"><p class="big">Bir sorun var</p><p class="mid" id="errMsg"></p></div></section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="mbox"><h2 id="mT"></h2><p id="mP"></p><div class="mrow"><button class="btn alt" id="mNo"></button><button class="btn" id="mYes"></button></div></div></div>
+<canvas id="cv" width="1800" height="900" class="hide"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const P=new URLSearchParams(location.search);
+const room=(P.get('r')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);
+const BROKERS=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];
+const bu=P.get('bu'), url=bu||BROKERS[Math.min(+P.get('b')||0,BROKERS.length-1)];
+const L='ABCD';
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let id=ls.get('sgm-id'); if(!id||!/^[a-z0-9]{6,24}$/.test(id)){id=Array.from({length:12},()=>'abcdefghijkmnpqrstuvwxyz23456789'[Math.random()*32|0]).join('');ls.set('sgm-id',id)}
+let name=ls.get('sgm-name-'+room)||'', ready=!!name;
+let cli=null, S=null, curSeq=-1, qInfo=null, timer=null, ping=null, answered=JSON.parse(ls.get('sgm-ans-'+room)||'{}'), choice=null, result=null;
+
+function show(k){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===k))}
+function err(m){$('#errMsg').textContent=m;show('sErr')}
+function send(o){if(cli&&cli.connected)cli.publish(`sgm/${room}/p/${id}`,JSON.stringify(o),{qos:1})}
+
+if(!room)err('Oda kodu bulunamadı. Öğretmenin ekranındaki QR kodu tekrar okut.');
+else if(!window.mqtt)err('İnternet bağlantını kontrol et ve sayfayı yenile.');
+else{
+  cli=mqtt.connect(url,{clientId:'sgc_'+id+'_'+Math.random().toString(36).slice(2,6),reconnectPeriod:2000,connectTimeout:8000,clean:true});
+  cli.on('connect',()=>{cli.subscribe(`sgm/${room}/s`,{qos:1});send(ready?{t:'ready',name}:{t:'hello'});if(!S)$('#connMsg').textContent='Öğretmenin ekranı bekleniyor…'});
+  cli.on('offline',()=>{if(!S)$('#connMsg').textContent='Bağlantı kurulamadı, tekrar deneniyor…'});
+  cli.on('error',()=>{});
+  cli.on('message',(t,b)=>{const s=b.toString();if(!s){S=null;err('Bu yarışma kapandı. Öğretmenin ekranındaki yeni QR kodu okut.');return}try{onState(JSON.parse(s))}catch(e){}});
+  ping=setInterval(()=>{if(!ready)send({t:'hello'})},5000);
+}
+
+$('#nameF').addEventListener('submit',e=>{e.preventDefault();const n=$('#nm').value.trim().slice(0,20);if(!n)return;name=n;ready=true;ls.set('sgm-name-'+room,n);send({t:'ready',name});route()});
+
+function onState(s){S=s;route()}
+function route(){
+  if(!S){show('sConn');return}
+  if(!ready&&S.phase!=='end'){show('sName');setTimeout(()=>$('#nm').focus(),50);return}
+  const p=S.phase;
+  if(p==='lobby'){$('#wName').textContent=name;show('sWait');closeModal();return}
+  if(p==='question'){
+    if(S.seq!==curSeq){curSeq=S.seq;qInfo={qi:S.qi,t0:performance.now(),left:S.left,dur:S.dur};choice=null;closeModal();
+      $('#qNum').textContent=`Soru ${S.qi+1} / ${S.n}`;$('#qText').textContent=S.q.t;
+      $('#qOpts').innerHTML=S.q.o.map((o,i)=>`<button class="opt" data-c="${i}"><b>${L[i]}:</b><span></span></button>`).join('');
+      $('#qOpts').querySelectorAll('.opt span').forEach((sp,i)=>sp.textContent=S.q.o[i]);
+      runTimer()}
+    if(answered[S.qi]!==undefined){sent('Cevabın gönderildi!','Süre bitince sonuçlar öğretmeninin ekranında görünecek.');return}
+    show('sQ');return}
+  if(p==='timeup'){clearInterval(timer);closeModal();if(answered[S.qi]===undefined)sent('Süre doldu!','Bu soruyu cevaplayamadın. Sonuçları bekle.');else sent('Süre doldu!','Sonuçlar öğretmeninin ekranında birazdan görünecek.');return}
+  if(p==='reveal'){clearInterval(timer);closeModal();const a=answered[S.qi],ok=a===S.correct;
+    $('#rRes').textContent=a===undefined?'—':ok?'Doğru!':'Yanlış';$('#rRes').className='res '+(a===undefined?'':ok?'ok':'no');
+    $('#rTxt').textContent='Doğru cevap: '+L[S.correct]+') '+S.q.o[S.correct];show('sRev');return}
+  if(p==='end'){clearInterval(timer);closeModal();const me=(S.rank||[]).find(r=>r.id===id);
+    if(!me){show('sOver');return}
+    result=me;$('#eRank').textContent=me.rank+'.';$('#eC').textContent=me.c+' / 5';$('#eT').textContent=fmt(me.t);
+    $('#conf').innerHTML=Array.from({length:30},(_,i)=>`<i style="left:${(i*41)%100}%;animation-delay:${(i%10)*.3}s;background:${['#F5C518','#fff','#7FE0B8','#FF9AD5'][i%4]}"></i>`).join('');
+    show('sEnd')}
+}
+function sent(a,b){$('#sentT').textContent=a;$('#sentS').textContent=b;show('sSent')}
+const fmt=ms=>(ms/1000).toFixed(1).replace('.',',')+' sn';
+function remaining(){return qInfo.left-(performance.now()-qInfo.t0)/1000}
+function runTimer(){clearInterval(timer);const f=()=>{const l=remaining();$('#qT').textContent=Math.max(0,Math.ceil(l));$('#qBar').style.width=Math.max(0,l/qInfo.dur*100)+'%';$('#qBar').style.background=l<=5?'#FF5A5F':'';
+  if(l<=0){clearInterval(timer);closeModal();if(answered[qInfo.qi]===undefined)sent('Süre doldu!','Bu soruyu cevaplayamadın. Sonuçları bekle.')}};f();timer=setInterval(f,100)}
+
+/* cevap ve onay pencereleri */
+$('#qOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||remaining()<=0)return;choice=+b.dataset.c;
+  document.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o===b));
+  ask('Emin misin?',`${L[choice]}) ${S.q.o[choice]}`,'Vazgeç','Eminim',()=>ask('Son kararın mı?',`${L[choice]}) ${S.q.o[choice]}`,'Hayır','Evet',submit,unsel),unsel)});
+function unsel(){choice=null;document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'))}
+let yesF=null,noF=null;
+function ask(t,p,no,yes,fy,fn){$('#mT').textContent=t;$('#mP').textContent=p;$('#mNo').textContent=no;$('#mYes').textContent=yes;yesF=fy;noF=fn;$('#modal').classList.add('on');$('#mYes').focus()}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#mYes').onclick=()=>{closeModal();const f=yesF;yesF=null;f&&f()};
+$('#mNo').onclick=()=>{closeModal();const f=noF;noF=null;f&&f()};
+function submit(){if(choice===null||!qInfo||remaining()<=0)return;
+  const ms=Math.round((qInfo.dur-qInfo.left)*1000+(performance.now()-qInfo.t0));
+  answered[qInfo.qi]=choice;ls.set('sgm-ans-'+room,JSON.stringify(answered));
+  send({t:'ans',q:qInfo.qi,c:choice,ms});sent('Cevabın gönderildi!','Süre bitince sonuçlar öğretmeninin ekranında görünecek.')}
+
+/* sertifika */
+function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+$('#selfie').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);try{makeCert(await loadImg(u))}catch(x){}});
+$('#useDef').onclick=async()=>{try{makeCert(await loadImg('img/milyoner.webp'))}catch(x){}};
+$('#again').onclick=()=>{$('#certBox').classList.add('hide');$('#certChoose').classList.remove('hide');$('#selfie').value=''};
+let certUrl=null;
+async function makeCert(img){
+  try{await document.fonts.ready}catch(e){}
+  const c=$('#cv'),x=c.getContext('2d'),W=1800,H=900,cx=900,cy=410,R=195;
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0B4F33');g.addColorStop(.5,'#178A57');g.addColorStop(1,'#0B4F33');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.save();x.globalAlpha=.16;x.strokeStyle='#E8F7C8';x.lineWidth=1.4;
+  for(let k=0;k<46;k++){x.beginPath();for(let X=0;X<=W;X+=8){const Y=20*k+Math.sin(X/60+k*.6)*14+Math.sin(X/23)*4;X?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke()}
+  x.globalAlpha=.25;x.strokeStyle='#F7E39A';for(let k=0;k<72;k++){x.beginPath();x.ellipse(cx,cy+20,R+58,R+22,k*Math.PI/72,0,Math.PI*2);x.stroke()}
+  x.restore();
+  x.strokeStyle='#E9C34A';x.lineWidth=10;x.strokeRect(26,26,W-52,H-52);x.lineWidth=2;x.strokeRect(50,50,W-100,H-100);x.setLineDash([2,8]);x.strokeRect(62,62,W-124,H-124);x.setLineDash([]);
+  x.fillStyle='#F5D35A';x.textAlign='left';x.font='700 70px Fredoka, sans-serif';x.fillText('1.000.000',96,150);x.textAlign='right';x.fillText('1.000.000',W-96,H-96);
+  x.textAlign='center';x.font='700 54px Fredoka, sans-serif';x.fillStyle='#F5D35A';x.fillText('KİM MİLYONER OLMAK İSTER?',cx,128);
+  x.font='700 30px Nunito, sans-serif';x.fillStyle='#FFFFFF';x.fillText('M İ L Y O N E R   S E R T İ F İ K A S I',cx,176);
+  x.save();x.beginPath();x.arc(cx,cy+20,R,0,Math.PI*2);x.closePath();x.clip();const s=Math.max(2*R/img.width,2*R/img.height);x.drawImage(img,cx-img.width*s/2,cy+20-img.height*s/2,img.width*s,img.height*s);x.restore();
+  x.beginPath();x.arc(cx,cy+20,R+8,0,Math.PI*2);x.lineWidth=16;x.strokeStyle='#E9C34A';x.stroke();x.beginPath();x.arc(cx,cy+20,R+22,0,Math.PI*2);x.lineWidth=3;x.stroke();
+  const lab=(t,X,Y)=>{x.font='800 30px Nunito, sans-serif';x.fillStyle='#D8F2DF';x.fillText(t,X,Y)};
+  lab('DERECE',360,330);x.font='700 170px Fredoka, sans-serif';x.fillStyle='#F5D35A';x.fillText(result.rank+'.',360,500);
+  lab('DOĞRU',1440,300);x.font='700 92px Fredoka, sans-serif';x.fillStyle='#F5D35A';x.fillText(result.c+' / 5',1440,395);
+  lab('TOPLAM SÜRE',1440,490);x.font='700 76px Fredoka, sans-serif';x.fillText(fmt(result.t),1440,575);
+  let fs=74;x.font=`700 ${fs}px Fredoka, sans-serif`;while(x.measureText(name).width>1100&&fs>36){fs-=4;x.font=`700 ${fs}px Fredoka, sans-serif`}
+  x.fillStyle='#FFFFFF';x.fillText(name,cx,cy+R+150);
+  x.font='700 26px Nunito, sans-serif';x.fillStyle='#D8F2DF';const d=new Date();x.fillText(`5. Sınıf Matematik · Sütun Grafiği · ${d.toLocaleDateString('tr-TR')}`,cx,H-74);
+  x.textAlign='left';x.font='700 22px Nunito, sans-serif';x.fillText('No: '+room+'-'+id.slice(0,5).toUpperCase(),96,H-90);
+  c.toBlob(b=>{if(certUrl)URL.revokeObjectURL(certUrl);certUrl=URL.createObjectURL(b);$('#certImg').src=certUrl;$('#certChoose').classList.add('hide');$('#certBox').classList.remove('hide')},'image/png');
+}
+$('#dl').onclick=()=>{if(!certUrl)return;const a=document.createElement('a');a.href=certUrl;a.download='milyoner-sertifikasi-'+name.replace(/[^\p{L}\p{N}]+/gu,'-')+'.png';document.body.appendChild(a);a.click();a.remove()};
+}
+</script>
+</body>
+</html>

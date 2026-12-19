@@ -549,6 +549,79 @@ svg .rv{transform:none}
   <div class="nt">Üç şeyi hatırlatın: Yatay eksen NE, dikey eksen KAÇ, sütunun boyu sayıyı söyler. Başlık ve eksen adları unutulmasın.</div>
 </section>
 
+<!-- Q MİLYONER -->
+<style>
+#sQ{background:radial-gradient(ellipse at 50% 35%,#24307F 0%,#0B0F3A 62%,#060824 100%);color:#fff;padding:48px 72px}
+#mq{position:absolute;inset:48px 72px}
+.mq-logo{font-family:Fredoka;font-weight:700;font-size:58px;line-height:1.05;color:#F5C518;text-shadow:0 4px 0 #0006}
+.mq-logo.sm{font-size:34px;text-align:center}
+.mq-btn{border:0;border-radius:999px;padding:16px 40px;font:700 32px Fredoka,sans-serif;background:#F5C518;color:#0A0E33;box-shadow:0 7px 0 #A7820A;cursor:pointer}
+.mq-btn:hover{transform:translateY(-2px)}
+.mq-btn:active{transform:translateY(4px);box-shadow:0 3px 0 #A7820A}
+.mq-btn:disabled{background:#4A5290;color:#A9B0E0;box-shadow:0 7px 0 #2C3266;cursor:not-allowed;transform:none}
+.mq-btn.big{font-size:44px;padding:20px 70px}
+.mq-btn:focus-visible{outline:5px solid #fff;outline-offset:4px}
+.mq-reset{position:absolute;left:0;bottom:-22px;border:0;background:#ffffff18;color:#C9D0FF;border-radius:999px;padding:10px 20px;font:700 20px Nunito,sans-serif;cursor:pointer}
+.mq-lobby{display:grid;grid-template-columns:560px 1fr;gap:56px;height:100%}
+.mq-l{display:flex;flex-direction:column;gap:22px}
+.mq-qr{width:420px;height:420px;background:#fff;border-radius:22px;padding:14px;display:grid;place-items:center;color:#0A0E33;font-size:24px}
+.mq-qr svg{width:100%;height:100%}
+.mq-code{font-size:24px;color:#C9D0FF}.mq-code b{color:#F5C518;font-size:30px;letter-spacing:2px}
+.mq-r{display:flex;flex-direction:column;gap:20px;padding-top:6px}
+.mq-r h3{font-size:44px;color:#fff;display:flex;align-items:center;gap:16px}
+.mq-n{background:#F5C518;color:#0A0E33;border-radius:999px;padding:2px 22px;font-size:38px}
+.mq-names{display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start;height:470px;overflow:hidden;background:#0E145099;border:2px solid #3A47A8;border-radius:22px;padding:20px}
+.mq-chip{display:inline-flex;align-items:center;gap:6px;background:#1E2A8A;border:2px solid #7D8CF0;border-radius:999px;padding:8px 10px 8px 20px;font:700 28px Nunito,sans-serif;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+.mq-chip button{border:0;background:none;color:#9AA4E8;font-size:26px;width:36px;height:36px;border-radius:50%;cursor:pointer}
+.mq-chip button:hover{background:#ffffff22;color:#fff}
+.mq-empty{font-size:28px;color:#AEB6EE}
+.mq-wait{margin:0;font-size:28px;font-weight:800;color:#FFD27A;min-height:40px}
+.mq-q{display:flex;flex-direction:column;height:100%;gap:28px}
+.mq-bar{display:flex;align-items:center;gap:30px;font-size:30px;font-weight:800;color:#C9D0FF}
+.mq-qn{font-family:Fredoka;font-weight:600;font-size:40px;color:#F5C518;margin-right:auto}
+.mq-timer{position:relative;width:130px;height:130px}
+.mq-timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mq-timer circle{fill:none;stroke-width:12}
+.mq-timer .bg{stroke:#1B2368}.mq-timer .fg{stroke:#F5C518;stroke-dasharray:339.3;stroke-linecap:round;transition:stroke-dashoffset .15s linear}
+.mq-timer span{position:absolute;inset:0;display:grid;place-items:center;font:700 52px Fredoka,sans-serif}
+.mq-qbox{background:linear-gradient(#141C66,#0B1048);border:4px solid #7D8CF0;border-radius:30px;padding:36px 44px;font-family:Fredoka;font-weight:600;font-size:54px;line-height:1.2;text-align:center;box-shadow:0 0 40px #3B4CCB55}
+.mq-opts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.mq-opt{border:4px solid #7D8CF0;border-radius:999px;padding:22px 36px;background:linear-gradient(#141C66,#0B1048);font:700 40px Nunito,sans-serif;animation:rise .5s both}
+.mq-opt:nth-child(2){animation-delay:.1s}.mq-opt:nth-child(3){animation-delay:.2s}.mq-opt:nth-child(4){animation-delay:.3s}
+.mq-opt b{color:#F5C518;font-family:Fredoka;margin-right:8px}
+.mq-act{display:flex;justify-content:center;align-items:center;gap:30px;min-height:90px}
+.mq-up{font:700 40px Fredoka,sans-serif;color:#FF8A8E}
+.mq-rev{display:grid;grid-template-columns:930px 1fr;gap:36px;height:100%}
+.mq-chart{background:#F7F8FF;border-radius:26px;padding:18px 14px 10px;color:#1E2440;display:flex;flex-direction:column;align-items:center}
+.mq-ct{font-size:34px;text-align:center;color:#1E2440;margin:4px 20px 22px}
+.mq-ok{margin:0;text-align:center;font-size:26px;color:#1E2440}.mq-ok b{color:#178A57}
+.mq-side{display:flex;flex-direction:column;gap:16px}
+.mq-side h3{font-size:44px;color:#F5C518}
+.mq-top{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.mq-top li{display:grid;grid-template-columns:52px 1fr auto auto;gap:14px;align-items:center;background:#0E1450;border:2px solid #3A47A8;border-radius:16px;padding:10px 16px;font-size:26px;font-weight:800;animation:rise .45s both}
+.mq-top .rk{width:46px;height:46px;border-radius:50%;background:#2A3590;display:grid;place-items:center;font-family:Fredoka}
+.mq-top .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mq-top .sc{color:#7FE0B8}.mq-top .tm{color:#C9D0FF;font-size:22px}
+.mq-top .g1 .rk{background:#F5C518;color:#0A0E33}.mq-top .g2 .rk{background:#D9DEE8;color:#0A0E33}.mq-top .g3 .rk{background:#D9904A;color:#0A0E33}
+.mq-side .mq-btn{margin-top:auto;align-self:flex-end}
+.mq-end{display:flex;flex-direction:column;align-items:center;gap:18px;height:100%;position:relative}
+.mq-end h2{font-size:84px;color:#fff;text-shadow:0 5px 0 #0006}
+.mq-end .mq-top{width:900px}
+.mq-end .mq-top li{font-size:34px;padding:14px 22px;grid-template-columns:64px 1fr auto auto}
+.mq-end .mq-top .rk{width:56px;height:56px}
+.mq-end .mq-top li:nth-child(1){animation-delay:.9s}.mq-end .mq-top li:nth-child(2){animation-delay:.7s}.mq-end .mq-top li:nth-child(3){animation-delay:.5s}.mq-end .mq-top li:nth-child(4){animation-delay:.3s}.mq-end .mq-top li:nth-child(5){animation-delay:.1s}
+.mq-cert{font-size:30px;font-weight:800;color:#FFD27A;margin:0}
+.mq-conf{position:absolute;inset:-48px -72px;pointer-events:none;overflow:hidden}
+.mq-conf i{position:absolute;top:-30px;width:16px;height:26px;border-radius:3px;animation:mqfall 4s linear infinite}
+@keyframes mqfall{to{transform:translateY(1000px) rotate(600deg)}}
+.mq-fail{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;height:100%;text-align:center;font-size:32px}
+.mq-fail p{margin:0;max-width:1000px}.mq-fail .u{color:#F5C518;font-weight:800}
+</style>
+<section class="slide" id="sQ" data-p="5">
+  <div id="mq"></div>
+  <div class="nt">Öğrenciler telefonlarıyla QR kodu okutup ismini yazsın ve “Hazırım”a bassın; isimler ekrana gelir (yanlış/şakalı isimleri × ile kaldırabilirsiniz). QR’ı okutup ismini yazmayan biri varken “Başla” çalışmaz. Herkes hazır olunca “Başla”. Her soruda 20 saniye var; herkes cevaplarsa süre erken biter. “Sonuçları göster” ile sütun grafiğini ve sıralamayı tartışın, sonra “Sonraki soru”. Sonunda ilk 5 görünür, telefonlarda sertifika çıkar. Bu bölüm internet ister ve sunumun GitHub sitesinde çalışır.</div>
+</section>
+
 <!-- 13 SON -->
 <style>
 #s13{background:var(--org);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -600,13 +673,14 @@ svg .rv{transform:none}
 </nav>
 <div id="notes"><b id="nh"></b><span id="nt"></span></div>
 
+<script src="milyoner.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stage=$('#stage'), slides=$$('.slide');
 const PC=['','#3D7BF0','#FF8A3D','#16A074','#8A5CF6','#EE4F86'];
-const PT=['','~4 dk','~3 dk','~4 dk','~6 dk','~3 dk'];
+const PT=['','~4 dk','~3 dk','~4 dk','~6 dk','~8 dk'];
 const SH=[{n:'Çok Küçük',v:37},{n:'Küçük',v:51},{n:'Orta',v:83},{n:'Büyük',v:55},{n:'Çok Büyük',v:41}];
 const BK=[{n:'Masal',v:70},{n:'Roman',v:50},{n:'Yemek',v:25},{n:'Çizgi Roman',v:35}];
 const EMO={elma:'🍎',muz:'🍌','çilek':'🍓',karpuz:'🍉',portakal:'🍊','üzüm':'🍇',kiraz:'🍒','şeftali':'🍑',armut:'🍐',ananas:'🍍',kivi:'🥝',mandalina:'🍊',kavun:'🍈',limon:'🍋',mango:'🥭','yaban mersini':'🫐','hindistan cevizi':'🥥',avokado:'🥑','yeşil elma':'🍏',erik:'🫐'};
@@ -617,10 +691,11 @@ const ini=n=>{const w=n.trim().split(/\s+/);return (w.length>1?w[0][0]+(/^\d+$/.
 let cur=0, ptr=0, fruits=DEF(), flip8=false, flip10=false;
 
 /* ---------- grafik çizici ---------- */
+function wrapL(t,n){const w=String(t).split(' '),r=[];let c='';for(const x of w){if(c&&(c+' '+x).length>n){r.push(c);c=x}else c=c?c+' '+x:x}if(c)r.push(c);return r.slice(0,3)}
 function dbl(x1,x2,y,cls){return `<g class="${cls}"><line x1="${x1+8}" x2="${x2-8}" y1="${y}" y2="${y}"/><path d="M${x1} ${y}l12 -8v16zM${x2} ${y}l-12 -8v16z"/></g>`}
 function chart(o){
   const w=o.w,h=o.h,H=!!o.hz,n=o.data.length,max=o.max,st=o.step;
-  const T=o.title?142:74, L=H?(o.emoji?230:200):100, R=H?150:(o.xl?170:40), B=H?90:(o.emoji?130:80);
+  const T=o.title?142:74, L=H?(o.emoji?230:200):100, R=H?150:(o.xl?170:40), B=H?90:(o.emoji?130:o.wrap?118:80);
   const pw=w-L-R, ph=h-T-B, col=i=>o.data[i].c||o.color||'#3D7BF0';
   let g='',bars='',xs='',ys='',mk='';
   if(!H){
@@ -628,7 +703,7 @@ function chart(o){
     const slot=pw/n, bw=Math.min(slot*.55,120); let prev=null;
     o.data.forEach((d,i)=>{const bh=d.v/max*ph,bx=L+slot*i+(slot-bw)/2,by=T+ph-bh,cx=bx+bw/2;
       bars+=`<g class="bar" data-i="${i}" data-x="${cx}" data-y="${by}" data-v="${d.v}" style="--i:${i}"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="8" fill="${col(i)}"/><text class="val" x="${cx}" y="${by-14}" text-anchor="middle">${d.v}</text></g>`;
-      xs+=d.img?`<image href="${d.img}" x="${cx-36}" y="${T+ph+10}" width="72" height="72" preserveAspectRatio="xMidYMid meet"/><text class="cat" x="${cx}" y="${T+ph+112}" text-anchor="middle">${esc(d.n)}</text>`:o.emoji?`<text class="emo" x="${cx}" y="${T+ph+58}" text-anchor="middle">${d.e||esc(ini(d.n))}</text><text class="cat" x="${cx}" y="${T+ph+100}" text-anchor="middle">${esc(d.n)}</text>`:`<text class="cat" x="${cx}" y="${T+ph+42}" text-anchor="middle">${esc(d.n)}</text>`;
+      xs+=d.img?`<image href="${d.img}" x="${cx-36}" y="${T+ph+10}" width="72" height="72" preserveAspectRatio="xMidYMid meet"/><text class="cat" x="${cx}" y="${T+ph+112}" text-anchor="middle">${esc(d.n)}</text>`:o.emoji?`<text class="emo" x="${cx}" y="${T+ph+58}" text-anchor="middle">${d.e||esc(ini(d.n))}</text><text class="cat" x="${cx}" y="${T+ph+100}" text-anchor="middle">${esc(d.n)}</text>`:`<text class="cat" x="${cx}" y="${T+ph+42}" text-anchor="middle">${o.wrap?wrapL(d.n,13).map((t,k)=>`<tspan x="${cx}" dy="${k?30:0}">${esc(t)}</tspan>`).join(''):esc(d.n)}</text>`;
       if(o.marks){mk+=dbl(bx+6,bx+bw-6,T+ph-26,'wm'); if(prev!==null)mk+=dbl(prev,bx,T+ph-26,'gm')}
       prev=bx+bw;
     });
@@ -828,6 +903,7 @@ const f2=k=>{const sv=svgOf('#cS2');if(sv)sv.dataset.f=k};
 acts.k1=()=>f2('title');acts.k2=()=>f2('y');acts.k3=()=>f2('x');
 acts.k4=()=>{f2('bars');const sv=svgOf('#cS2');sv&&sv.classList.add('sw','sg')};
 acts.k5=()=>f2('all');
+enter.sQ=()=>{window.MIL&&MIL.enter({chart,esc})};
 /* ---------- gezinme ---------- */
 function steps(){return (slides[cur].dataset.steps||'').split(' ').filter(Boolean)}
 function go(i,done){
