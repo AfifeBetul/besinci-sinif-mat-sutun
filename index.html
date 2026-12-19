@@ -129,6 +129,7 @@ svg .rv{transform:none}
 #sA .opt .c.bump{animation:pop .35s}
 #sA .opt .pm{width:60px;height:60px;border-radius:50%;border:0;color:#fff;font-size:36px;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.18)}
 #sA .opt .pm.m{width:44px;height:44px;font-size:28px;background:#C9CEDF}
+#sA .rs{align-self:flex-end;font-size:22px;padding:10px 22px;background:#ffffff26;color:#fff;box-shadow:none}
 #sA .got{background:var(--yel);color:var(--ink);border-radius:20px;padding:16px 20px;font-weight:800;font-size:28px}
 </style>
 <section class="slide" id="sA" data-p="1" data-steps="vk vs vw">
@@ -146,6 +147,7 @@ svg .rv{transform:none}
     <div class="opt"><span class="nm">Evet</span><button class="pm m" data-pa="0" data-d="-1" aria-label="Evet bir azalt">−</button><span class="c" id="pa0">0</span><button class="pm" style="background:var(--grn)" data-pa="0" data-d="1" aria-label="Evet bir artır">+</button></div>
     <div class="opt"><span class="nm">Hayır</span><button class="pm m" data-pa="1" data-d="-1" aria-label="Hayır bir azalt">−</button><span class="c" id="pa1">0</span><button class="pm" style="background:var(--pink)" data-pa="1" data-d="1" aria-label="Hayır bir artır">+</button></div>
     <div class="got rv" data-s="vk">Az önce topladığımız bu cevaplar birer <u>veri</u>!</div>
+    <button class="btn rs" id="resetA">Verileri sıfırla</button>
   </div>
   <div class="nt">Önce soruyu sorun: “Bugün kahvaltı yapan parmak kaldırsın!” Sayıp + ile girin, sonra “yapmayanlar”. → “Az önce topladığımız bu cevaplar birer veri!” → Sayı ile söylenen veri örnekleri. → Kelime ile söylenen veri örnekleri. Çocuklardan birer örnek daha isteyin.</div>
 </section>
@@ -378,7 +380,7 @@ svg .rv{transform:none}
   <div class="ctl a-rise" style="--d:.2s">
     <button class="btn" id="castB">Büyü yap! ✦</button>
     <div id="cntW">Yaratılan hayvan: 0</div>
-    <div class="row"><button class="btn sm" id="sndB">Ses: Açık</button><button class="btn sm" id="clrB">Temizle</button></div>
+    <div class="row"><button class="btn sm" id="sndB">Ses: Açık</button><button class="btn sm" id="clrB">Verileri sıfırla</button></div>
   </div>
   <div id="zooW"></div>
   <div class="nt">Büyücüyü tanıtın: “Bu büyücü hayvan yaratıyor ama hangisini yaratacağını kendisi de bilmiyor!” Öğrencilerden birkaçını sırayla çağırın, “Büyü yap!” butonuna bastırsınlar (10–15 hayvan yeterli). Bitince sorun: “Sizce hangi hayvandan en çok var? Saymadan söyleyebilir misiniz?” Sonra → ile grafiğe geçin.</div>
@@ -441,7 +443,7 @@ svg .rv{transform:none}
   <div id="grid9" class="a-rise" style="--d:.25s"></div>
   <div class="foot a-rise" style="--d:.35s">
     <span class="msg" id="msg9">Veri toplama: Sınıftan cevapları topluyoruz.</span>
-    <button class="btn ghost" id="reset9">Sıfırla</button>
+    <button class="btn ghost" id="reset9">Verileri sıfırla</button>
     <button class="btn g" id="show9">Sütun grafiğini göster →</button>
   </div>
   <div class="nt">Sınıfa sorun: “En sevdiğiniz meyve hangisi?” Her meyveyi tek tek okuyun, parmak kaldıranları sayın ve + ile girin (sayıya tıklayıp yazmak da olur). Herkes bir kez oy versin. Bitince “Sütun grafiğini göster”e basın.</div>
@@ -845,6 +847,7 @@ function toolC(k){
 ['t1','t2','t4'].forEach(k=>acts[k]=()=>toolC(k));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b)return;const i=+b.dataset.pa;pa[i]=Math.max(0,Math.min(99,pa[i]+(+b.dataset.d)));const c=$('#pa'+i);c.textContent=pa[i];c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')});
 
+function armReset(sel,fn){const b=$(sel);if(!b)return;const lab=b.textContent;let t=null;b.addEventListener('click',()=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Emin misin? Tekrar bas';t=setTimeout(()=>{delete b.dataset.arm;b.textContent=lab},3000)}else{clearTimeout(t);delete b.dataset.arm;b.textContent=lab;fn()}})}
 /* ---------- büyücü ---------- */
 const AN=[{k:'ejderha',n:'Ejderha',c:'#E8590C',w:150},{k:'kedi',n:'Kedi',c:'#F5B041',w:128},{k:'kopek',n:'Köpek',c:'#3D7BF0',w:128},{k:'kapibara',n:'Kapibara',c:'#8A5A35',w:148}];
 let zoo=[], muted=false, AC=null, MG=null;
@@ -886,7 +889,7 @@ function cast(){
 enter.sW=()=>{$('#zooW').innerHTML='';zoo.forEach(z=>animalEl(z,false));cntW()};
 $('#castB').onclick=cast;
 $('#sndB').onclick=()=>{muted=!muted;$('#sndB').textContent='Ses: '+(muted?'Kapalı':'Açık')};
-$('#clrB').onclick=()=>{$$('#zooW .an').forEach(e=>{const x=parseFloat(e.style.left),y=parseFloat(e.style.top);if(!RM.matches)burst(x,y,6,70);e.remove()});zoo=[];saveZoo();cntW()};
+armReset('#clrB',()=>{$$('#zooW .an').forEach(e=>{const x=parseFloat(e.style.left),y=parseFloat(e.style.top);if(!RM.matches)burst(x,y,6,70);e.remove()});zoo=[];saveZoo();cntW()});
 /* hayvan grafiği */
 let QZA=[];
 enter.sZ=()=>{
@@ -963,7 +966,8 @@ document.addEventListener('submit',e=>{
   fruits.push({n:nm,e:EMO[n.toLocaleLowerCase('tr')]||'',c:FC[fruits.length%FC.length],v:0}); save(); renderVotes(); $('#msg9').textContent=nm+' eklendi.';
 });
 $('#show9').onclick=()=>go(idx('#s10'));
-$('#reset9').onclick=()=>{fruits=DEF();save();renderVotes();$('#msg9').textContent='Oylar sıfırlandı.'};
+armReset('#reset9',()=>{fruits=DEF();save();renderVotes();$('#msg9').textContent='Oylar sıfırlandı.'});
+armReset('#resetA',()=>{enter.sA()});
 $('#back10').onclick=()=>go(idx('#s9'));
 
 /* ---------- başlat ---------- */

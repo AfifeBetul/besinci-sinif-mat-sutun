@@ -168,7 +168,7 @@ window.MIL = (() => {
           <p class="mq-wait">${w ? `${w} kişi QR kodu okuttu ama henüz ismini girmedi…` : rd.length ? 'Herkes hazır!' : ''}</p>
           <button class="mq-btn big" data-a="start" ${dis ? 'disabled' : ''}>Başla</button>
         </div></div>
-        <button class="mq-reset" data-a="reset">Yeni yarışma</button>`;
+        <button class="mq-reset" data-a="reset">Verileri sıfırla</button>`;
       lobbyTick = setInterval(() => { if (G.phase === 'lobby' && document.getElementById('sQ')?.classList.contains('on')) render(); }, 3000);
       return;
     }
@@ -197,7 +197,7 @@ window.MIL = (() => {
     if (G.phase === 'end') {
       r.innerHTML = `<div class="mq-end"><div class="mq-logo sm">Kim Milyoner Olmak İster?</div><h2>Milyonerlerimiz!</h2>${topList(QS.length - 1, 5)}<p class="mq-cert">Telefonundan milyoner sertifikanı indirebilirsin!</p>
         <div class="mq-conf" aria-hidden="true">${Array.from({ length: 40 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:${(i % 10) * .35}s;background:${['#F5C518', '#fff', '#7FE0B8', '#FF9AD5'][i % 4]}"></i>`).join('')}</div></div>
-        <button class="mq-reset" data-a="reset">Yeni yarışma</button>`;
+        <button class="mq-reset" data-a="reset">Verileri sıfırla</button>`;
     }
   }
 
@@ -211,7 +211,7 @@ window.MIL = (() => {
     else if (a === 'next' && G.phase === 'reveal') next();
     else if (a === 'retry') { failed = false; connect(); }
     else if (a === 'reset') {
-      if (!resetArm) { resetArm = true; b.textContent = 'Emin misin? Tekrar bas'; setTimeout(() => { resetArm = false; if (b.isConnected) b.textContent = 'Yeni yarışma'; }, 3000); }
+      if (!resetArm) { resetArm = true; b.textContent = 'Emin misin? Tekrar bas'; setTimeout(() => { resetArm = false; if (b.isConnected) b.textContent = 'Verileri sıfırla'; }, 3000); }
       else { resetArm = false; reset(); }
     }
   }
