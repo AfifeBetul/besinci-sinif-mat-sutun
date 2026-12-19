@@ -223,6 +223,7 @@ window.MIL = (() => {
   function burst(layer, x, y, n, pow) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, d = pow * (.4 + Math.random() * .8); star(layer, x, y, Math.cos(a) * d, Math.sin(a) * d, 12 + Math.random() * 20, 650 + Math.random() * 450, Math.random() * 100); } }
   function rel(el) { const R = root().getBoundingClientRect(), b = el.getBoundingClientRect(), sc = R.width / root().offsetWidth || 1; return { x: (b.left - R.left + b.width / 2) / sc, y: (b.top - R.top + b.height / 2) / sc }; }
   function placeChip(el, id, box) {
+    if (!box.clientWidth) { requestAnimationFrame(() => placeChip(el, id, box)); return; }
     const p = G.players[id], W = box.clientWidth, Hh = box.clientHeight, w = el.offsetWidth, h = el.offsetHeight, pad = 16, gap = 12;
     const others = [...box.querySelectorAll('.mq-chip')].filter(c => c !== el && c.dataset.x).map(c => ({ x: +c.dataset.x, y: +c.dataset.y, w: c.offsetWidth, h: c.offsetHeight }));
     const ov = (x, y) => others.reduce((s, o) => s + Math.max(0, Math.min(x + w + gap, o.x + o.w) - Math.max(x - gap, o.x)) * Math.max(0, Math.min(y + h + gap, o.y + o.h) - Math.max(y - gap, o.y)), 0);
