@@ -625,7 +625,7 @@ svg .rv{transform:none}
 </style>
 <section class="slide" id="sQ" data-p="5">
   <div id="mq"></div>
-  <div class="nt">Öğrenciler telefonlarıyla QR kodu okutup ismini yazsın ve “Hazırım”a bassın; isimler ekrana gelir (yanlış/şakalı isimleri × ile kaldırabilirsiniz). QR’ı okutup ismini yazmayan biri varken “Başla” çalışmaz. Herkes hazır olunca “Başla”. Her soruda 20 saniye var; herkes cevaplarsa süre erken biter. “Sonuçları göster” ile sütun grafiğini ve sıralamayı tartışın, sonra “Sonraki soru”. Sonunda ilk 5 görünür, telefonlarda sertifika çıkar. Bu bölüm internet ister ve sunumun GitHub sitesinde çalışır.</div>
+  <div class="nt">Öğrenciler telefonlarıyla QR kodu okutup ismini yazsın ve “Hazırım”a bassın; isimler ekrana gelir (yanlış/şakalı isimleri × ile kaldırabilirsiniz). QR’ı okutup ismini yazmayan biri varken “Başla” çalışmaz. Herkes hazır olunca “Başla”. Her soruda 30 saniye var; herkes cevaplarsa süre erken biter. “Sonuçları göster” ile sütun grafiğini ve sıralamayı tartışın, sonra “Sonraki soru”. Sonunda ilk 5 görünür, telefonlarda sertifika çıkar. Bu bölüm internet ister ve sunumun GitHub sitesinde çalışır.</div>
 </section>
 
 <!-- 13 SON -->
@@ -651,7 +651,7 @@ svg .rv{transform:none}
 <style>
 #bar{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:14px;padding:0 14px;font:600 16px Nunito,sans-serif;color:#C9CEDF}
 #bar .chip{border-radius:999px;padding:6px 14px;color:#fff;font-weight:800}
-#chip{flex:none;width:170px;text-align:center;white-space:nowrap}
+#chip{flex:none;width:190px;text-align:center;white-space:nowrap}
 #num{flex:none;width:64px;text-align:center}
 #nx{flex:none;width:130px}
 #nb,#fs,#pv{flex:none}
@@ -679,7 +679,7 @@ svg .rv{transform:none}
 </nav>
 <div id="notes"><b id="nh"></b><span id="nt"></span></div>
 
-<script src="milyoner.js?v=6dff701a"></script>
+<script src="milyoner.js?v=8d3318f2"></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -930,9 +930,10 @@ function next(){const st=steps(); if(ptr<st.length)run(st[ptr]); else go(cur+1)}
 function prev(){if(cur>0)go(cur-1,true)}
 function ui(){
   const s=slides[cur],p=+s.dataset.p;
-  $('#chip').textContent='Sunucu '+p+' · '+PT[p]; $('#chip').style.background=PC[p];
+  const PN=[[4,'Aybüke Hoca'],[8,'Rahime Hoca'],[10,'Orhun Hoca'],[12,'Neslihan Hoca'],[999,'Afife Betül Hoca']], k=PN.findIndex(([e])=>cur+1<=e), who=PN[k][1];
+  $('#chip').textContent=who; $('#chip').style.background=PC[k+1];
   $('#num').textContent=(cur+1)+' / '+slides.length; const sl=$('#sl');sl.max=slides.length;sl.value=cur+1;sl.style.setProperty('--p',(slides.length>1?cur/(slides.length-1)*100:100)+'%');
-  $('#nh').textContent='Sunucu '+p+' · Slayt '+(cur+1); $('#nt').textContent=s.querySelector('.nt')?.textContent||'';
+  $('#nh').textContent=who+' · Slayt '+(cur+1); $('#nt').textContent=s.querySelector('.nt')?.textContent||'';
   const left=steps().length-ptr; $('#nx').textContent=left>0?'▶ ('+left+' adım)':'▶';
 }
 function fit(){const s=Math.min(innerWidth/1600,(innerHeight-56)/900);stage.style.setProperty('--s',s)}

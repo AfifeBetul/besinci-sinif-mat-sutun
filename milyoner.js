@@ -8,7 +8,7 @@ window.MIL = (() => {
     { t: 'Dikey eksendeki sayılar hangisi gibi olmalı?', o: ['0, 10, 20, 30', '0, 5, 20, 25', '0, 10, 15, 40', '10, 20, 50, 60'], a: 0 },
     { t: 'Elmayı 8, muzu 5 kişi seçti. Elma sütunu muz sütunundan kaç birim uzun?', o: ['2', '3', '5', '8'], a: 1 },
   ];
-  const DUR = 20, L = 'ABCD';
+  const DUR = 30, L = 'ABCD';
   const BROKERS = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
   const MQTT_URL = 'https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';
   const QR_URL = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
