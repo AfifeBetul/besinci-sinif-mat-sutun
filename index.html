@@ -572,11 +572,15 @@ svg .rv{transform:none}
 .mq-r{display:flex;flex-direction:column;gap:20px;padding-top:6px}
 .mq-r h3{font-size:44px;color:#fff;display:flex;align-items:center;gap:16px}
 .mq-n{background:#F5C518;color:#0A0E33;border-radius:999px;padding:2px 22px;font-size:38px}
-.mq-names{display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start;height:470px;overflow:hidden;background:#0E145099;border:2px solid #3A47A8;border-radius:22px;padding:20px}
-.mq-chip{display:inline-flex;align-items:center;gap:6px;background:#1E2A8A;border:2px solid #7D8CF0;border-radius:999px;padding:8px 10px 8px 20px;font:700 28px Nunito,sans-serif;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+.mq-names{position:relative;height:470px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#1A2380 0%,#0E1450 75%);border:2px solid #3A47A8;border-radius:22px}
+.mq-chip{position:absolute;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:linear-gradient(#2A39A8,#1E2A8A);border:2px solid #F5C518;border-radius:999px;padding:8px 10px 8px 20px;font:700 30px Nunito,sans-serif;box-shadow:0 0 18px #F5C51855}
+#mqEmpty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px}
+.mq-fx{position:absolute;inset:0;pointer-events:none;z-index:5}
+.mq-tools{position:absolute;left:0;bottom:-22px;display:flex;gap:12px}
+.mq-tools .mq-reset{position:static}
 .mq-chip button{border:0;background:none;color:#9AA4E8;font-size:26px;width:36px;height:36px;border-radius:50%;cursor:pointer}
 .mq-chip button:hover{background:#ffffff22;color:#fff}
-.mq-empty{font-size:28px;color:#AEB6EE}
+.mq-empty{font-size:28px;color:#AEB6EE;margin:0}
 .mq-wait{margin:0;font-size:28px;font-weight:800;color:#FFD27A;min-height:40px}
 .mq-q{display:flex;flex-direction:column;height:100%;gap:28px}
 .mq-bar{display:flex;align-items:center;gap:30px;font-size:30px;font-weight:800;color:#C9D0FF}

@@ -14,6 +14,7 @@ window.MIL = (() => {
   const QR_URL = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
   const override = new URLSearchParams(location.search).get('broker');
 
+  let muted = false, AC = null, MG = null, fxQ = Promise.resolve();
   let H = null, cli = null, G = null, bIdx = 0, tick = null, lobbyTick = null, status = '', qrSvg = '', qrFor = '', failed = false, connecting = false, resetArm = false;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const root = () => document.getElementById('mq');
@@ -90,7 +91,7 @@ window.MIL = (() => {
       }
     }
     save();
-    if (G.phase === 'lobby') render();
+    if (G.phase === 'lobby') updLobby(true);
   }
 
   /* ---------- oyun akışı ---------- */
@@ -155,21 +156,22 @@ window.MIL = (() => {
     }
     const q = QS[G.qi];
     if (G.phase === 'lobby') {
-      const rd = readyIds(), w = waitingCount(), dis = !cli || !rd.length || w > 0;
       r.innerHTML = `<div class="mq-lobby">
         <div class="mq-l">
           <div class="mq-logo">Kim Milyoner<br>Olmak İster?</div>
-          <div class="mq-qr">${qr() || '<span>QR hazırlanıyor…</span>'}</div>
+          <div class="mq-qr" id="mqQr">${qr() || '<span>QR hazırlanıyor…</span>'}</div>
           <div class="mq-code">Oda kodu: <b>${G.room}</b> · <span id="mqSt">${esc(status)}</span></div>
         </div>
         <div class="mq-r">
-          <h3>Hazır olanlar <span class="mq-n">${rd.length}</span></h3>
-          <div class="mq-names">${rd.map(id => `<span class="mq-chip">${esc(G.players[id].name)}<button data-kick="${id}" aria-label="${esc(G.players[id].name)} adını kaldır">×</button></span>`).join('') || '<span class="mq-empty">Telefonunla QR kodu okut, ismini yaz ve “Hazırım”a bas.</span>'}</div>
-          <p class="mq-wait">${w ? `${w} kişi QR kodu okuttu ama henüz ismini girmedi…` : rd.length ? 'Herkes hazır!' : ''}</p>
-          <button class="mq-btn big" data-a="start" ${dis ? 'disabled' : ''}>Başla</button>
+          <h3>Hazır olanlar <span class="mq-n" id="mqN">0</span></h3>
+          <div class="mq-names" id="mqNames"><span class="mq-empty" id="mqEmpty">Telefonunla QR kodu okut, ismini yaz ve “Hazırım”a bas.</span></div>
+          <p class="mq-wait" id="mqWait"></p>
+          <button class="mq-btn big" data-a="start" id="mqStart" disabled>Başla</button>
         </div></div>
-        <button class="mq-reset" data-a="reset">Verileri sıfırla</button>`;
-      lobbyTick = setInterval(() => { if (G.phase === 'lobby' && document.getElementById('sQ')?.classList.contains('on')) render(); }, 3000);
+        <div class="mq-fx" id="mqFx"></div>
+        <div class="mq-tools"><button class="mq-reset" data-a="reset">Verileri sıfırla</button><button class="mq-reset" data-a="snd">${muted ? 'Ses: Kapalı' : 'Ses: Açık'}</button></div>`;
+      updLobby(false);
+      lobbyTick = setInterval(() => { if (G.phase === 'lobby') updLobby(true); }, 3000);
       return;
     }
     if (G.phase === 'question' || G.phase === 'timeup') {
@@ -201,15 +203,86 @@ window.MIL = (() => {
     }
   }
 
+
+  /* ---------- isimlerin sihirli gelişi ---------- */
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  function ac() { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); MG = AC.createGain(); MG.gain.value = .5; MG.connect(AC.destination); } if (AC.state === 'suspended') AC.resume(); return AC; }
+  function tone(f, t0, dur, type, vol) { const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.setValueAtTime(f, t0); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .012); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur); o.connect(g); g.connect(MG); o.start(t0); o.stop(t0 + dur + .05); }
+  function sndMagic() {
+    if (muted) return; try { const a = ac(); if (!a) return; const t = a.currentTime, N = [1319, 1568, 1760, 2093, 2349, 2637, 3136, 3520];
+      N.forEach((f, i) => tone(f * (1 + (Math.random() - .5) * .01), t + i * .05, .45, i % 2 ? 'sine' : 'triangle', .08));
+      [2093, 2637, 3136].forEach((f, i) => { tone(f, t + .45 + i * .025, 1, 'triangle', .06); tone(f * 1.006, t + .45 + i * .025, 1, 'sine', .04); });
+    } catch (e) {}
+  }
+  const SC = ['#FFE27A', '#FFFFFF', '#FF9AD5', '#8FE3FF', '#F5C518'];
+  function star(layer, x, y, dx, dy, sz, dur, delay) {
+    const e = document.createElement('div'); e.className = 'st'; e.style.setProperty('--sz', sz + 'px'); e.style.setProperty('--c', SC[Math.random() * SC.length | 0]); layer.appendChild(e);
+    const r = Math.random() * 360;
+    e.animate([{ transform: `translate(${x - sz / 2}px,${y - sz / 2}px) scale(0) rotate(${r}deg)`, opacity: 1 }, { transform: `translate(${x + dx - sz / 2}px,${y + dy - sz / 2}px) scale(1) rotate(${r + 160}deg)`, opacity: 1, offset: .55 }, { transform: `translate(${x + dx * 1.25 - sz / 2}px,${y + dy * 1.25 + 30 - sz / 2}px) scale(.2) rotate(${r + 300}deg)`, opacity: 0 }], { duration: dur, delay, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both' }).onfinish = () => e.remove();
+  }
+  function burst(layer, x, y, n, pow) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, d = pow * (.4 + Math.random() * .8); star(layer, x, y, Math.cos(a) * d, Math.sin(a) * d, 12 + Math.random() * 20, 650 + Math.random() * 450, Math.random() * 100); } }
+  function rel(el) { const R = root().getBoundingClientRect(), b = el.getBoundingClientRect(), sc = R.width / root().offsetWidth || 1; return { x: (b.left - R.left + b.width / 2) / sc, y: (b.top - R.top + b.height / 2) / sc }; }
+  function placeChip(el, id, box) {
+    const p = G.players[id], W = box.clientWidth, Hh = box.clientHeight, w = el.offsetWidth, h = el.offsetHeight, pad = 16, gap = 12;
+    const others = [...box.querySelectorAll('.mq-chip')].filter(c => c !== el && c.dataset.x).map(c => ({ x: +c.dataset.x, y: +c.dataset.y, w: c.offsetWidth, h: c.offsetHeight }));
+    const ov = (x, y) => others.reduce((s, o) => s + Math.max(0, Math.min(x + w + gap, o.x + o.w) - Math.max(x - gap, o.x)) * Math.max(0, Math.min(y + h + gap, o.y + o.h) - Math.max(y - gap, o.y)), 0);
+    let best = null, bs = 1e12;
+    if (p.pos && p.pos.x + w <= W - pad + 1 && p.pos.y + h <= Hh - pad + 1 && ov(p.pos.x, p.pos.y) === 0) best = p.pos;
+    else for (let k = 0; k < 500; k++) { const x = pad + Math.random() * Math.max(1, W - w - 2 * pad), y = pad + Math.random() * Math.max(1, Hh - h - 2 * pad), v = ov(x, y); if (v < bs) { bs = v; best = { x: Math.round(x), y: Math.round(y) }; } if (v === 0) break; }
+    p.pos = best; el.style.left = best.x + 'px'; el.style.top = best.y + 'px'; el.dataset.x = best.x; el.dataset.y = best.y;
+  }
+  function arrive(el) {
+    if (!el.isConnected) return;
+    const fx = document.getElementById('mqFx'), qrEl = document.getElementById('mqQr');
+    if (!fx || RM.matches) { el.style.visibility = ''; sndMagic(); return; }
+    const P0 = qrEl ? rel(qrEl) : { x: 300, y: 300 }, P2 = rel(el), P1 = { x: (P0.x + P2.x) / 2, y: Math.min(P0.y, P2.y) - 200 }, D = 700, t0 = performance.now();
+    const at = u => ({ x: (1 - u) * (1 - u) * P0.x + 2 * (1 - u) * u * P1.x + u * u * P2.x, y: (1 - u) * (1 - u) * P0.y + 2 * (1 - u) * u * P1.y + u * u * P2.y });
+    sndMagic(); burst(fx, P0.x, P0.y, 10, 90);
+    const orb = document.createElement('div'); orb.className = 'orb'; fx.appendChild(orb);
+    const kf = []; for (let i = 0; i <= 20; i++) { const q = at(i / 20); kf.push({ transform: `translate(${q.x - 27}px,${q.y - 27}px) scale(${1 + .4 * Math.sin(i / 20 * Math.PI)})` }); }
+    const tr = setInterval(() => { const e = (performance.now() - t0) / D; if (e >= 1) { clearInterval(tr); return; } const q = at(e < .5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2); star(fx, q.x, q.y, (Math.random() - .5) * 50, (Math.random() - .2) * 50, 9 + Math.random() * 14, 550, 0); }, 34);
+    orb.animate(kf, { duration: D, easing: 'ease-in-out', fill: 'both' }).onfinish = () => {
+      orb.remove(); if (!el.isConnected) return;
+      burst(fx, P2.x, P2.y, 22, 130);
+      const ring = document.createElement('div'); ring.className = 'ring'; fx.appendChild(ring);
+      ring.animate([{ transform: `translate(${P2.x - 20}px,${P2.y - 20}px) scale(.3)`, opacity: 1 }, { transform: `translate(${P2.x - 20}px,${P2.y - 20}px) scale(5)`, opacity: 0 }], { duration: 600, easing: 'ease-out' }).onfinish = () => ring.remove();
+      el.style.visibility = '';
+      el.animate([{ transform: 'scale(0) rotate(-12deg)', opacity: 0 }, { transform: 'scale(1.25) rotate(5deg)', opacity: 1, offset: .6 }, { transform: 'scale(1) rotate(0)', opacity: 1 }], { duration: 600, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+    };
+  }
+  function updLobby(anim) {
+    const box = document.getElementById('mqNames'); if (!box || G.phase !== 'lobby') return;
+    const rd = readyIds(), w = waitingCount();
+    document.getElementById('mqN').textContent = rd.length;
+    document.getElementById('mqWait').textContent = w ? `${w} kişi QR kodu okuttu ama henüz ismini girmedi…` : rd.length ? 'Herkes hazır!' : '';
+    document.getElementById('mqStart').disabled = !cli || !rd.length || w > 0;
+    document.getElementById('mqEmpty').style.display = rd.length ? 'none' : '';
+    const q = document.getElementById('mqQr'); if (q && !q.querySelector('svg') && qr()) q.innerHTML = qr();
+    box.querySelectorAll('.mq-chip').forEach(c => {
+      if (rd.includes(c.dataset.id)) return;
+      const fx = document.getElementById('mqFx'); if (fx && anim && !RM.matches) { const p = rel(c); burst(fx, p.x, p.y, 12, 80); }
+      c.remove();
+    });
+    let changed = false;
+    rd.forEach(id => {
+      if (box.querySelector(`.mq-chip[data-id="${id}"]`)) return;
+      const el = document.createElement('span'); el.className = 'mq-chip'; el.dataset.id = id;
+      el.innerHTML = `${esc(G.players[id].name)}<button data-kick="${id}" aria-label="${esc(G.players[id].name)} adını kaldır">×</button>`;
+      box.appendChild(el); placeChip(el, id, box); changed = true;
+      if (anim) { el.style.visibility = 'hidden'; fxQ = fxQ.then(() => new Promise(res => { arrive(el); setTimeout(res, 420); })); }
+    });
+    if (changed) save();
+  }
   function onClick(e) {
     const k = e.target.closest('[data-kick]');
-    if (k) { const id = k.dataset.kick; delete G.players[id]; G.kicked.push(id); save(); render(); return; }
+    if (k) { const id = k.dataset.kick; delete G.players[id]; G.kicked.push(id); save(); updLobby(true); return; }
     const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
     const a = b.dataset.a;
     if (a === 'start' && G.phase === 'lobby') { G.qi = 0; startQ(); }
     else if (a === 'reveal' && G.phase === 'timeup') reveal();
     else if (a === 'next' && G.phase === 'reveal') next();
     else if (a === 'retry') { failed = false; connect(); }
+    else if (a === 'snd') { muted = !muted; b.textContent = muted ? 'Ses: Kapalı' : 'Ses: Açık'; }
     else if (a === 'reset') {
       if (!resetArm) { resetArm = true; b.textContent = 'Emin misin? Tekrar bas'; setTimeout(() => { resetArm = false; if (b.isConnected) b.textContent = 'Verileri sıfırla'; }, 3000); }
       else { resetArm = false; reset(); }
