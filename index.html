@@ -270,11 +270,12 @@ svg .rv{transform:none}
 #s5 .card b{color:var(--pink)}
 #s5 .cmp{display:flex;gap:30px;margin-top:26px}
 #s5 .box{flex:1;background:#fff;border-radius:22px;padding:16px 22px;box-shadow:0 8px 0 #1E244014;display:flex;gap:18px;align-items:center}
-#s5 .box h3{font-size:34px}
+#s5 .box h3{font-size:36px;color:var(--pink)}
+#s5 .box .inc{margin:8px 0 0;font-size:28px}
 #s5 .box svg{flex:none}
 #s5 .ok{background:#D5F5E8;color:#0B6B4C}.bad{background:#FFE0E1;color:#A3161B}
 </style>
-<section class="slide" id="s5" data-p="3" data-steps="hangi cevap">
+<section class="slide" id="s5" data-p="3" data-steps="hangi">
   <svg class="ax" width="360" height="772" viewBox="0 0 360 772" aria-label="Aşağıdan yukarı çizilen dikey eksen, 0'dan 90'a onar onar artan sayılar">
     <line class="vline" x1="250" y1="752" x2="250" y2="40"/>
     <path class="head" d="M250 18 l-18 28 h36z" fill="#1E2440"/>
@@ -286,22 +287,22 @@ svg .rv{transform:none}
     <div class="card a-rise" style="--d:.2s">Dikey eksen <b>“KAÇ TANE?”</b> sorusunu cevaplar. Sayılar <b>0’dan başlar</b> ve <b>eşit aralıklarla</b> artar: 10, 20, 30… Tıpkı bir merdivenin basamakları gibi!</div>
     <div class="cmp">
       <div class="box rv" data-s="hangi">
-        <svg width="150" height="300" viewBox="0 0 150 300" aria-label="Eşit aralıklı eksen: 0, 10, 20, 30, 40, 50">
+        <svg width="150" height="300" viewBox="0 0 150 300" aria-label="Birer birer artan eksen: 0, 1, 2, 3, 4, 5">
           <line x1="100" y1="280" x2="100" y2="14" stroke="#1E2440" stroke-width="5"/>
           <g font-size="26" font-weight="800" fill="#1E2440" text-anchor="end" id="okAx"></g>
         </svg>
-        <div><h3>A ekseni</h3><span class="pill ok rv" data-s="cevap">Doğru: hep 10 artıyor</span></div>
+        <div><h3>Birer birer</h3><p class="inc">Her basamakta 1 artıyor.</p></div>
       </div>
       <div class="box rv" data-s="hangi">
-        <svg width="150" height="300" viewBox="0 0 150 300" aria-label="Düzensiz eksen: 0, 5, 20, 25, 50, 60">
+        <svg width="150" height="300" viewBox="0 0 150 300" aria-label="Beşer beşer artan eksen: 0, 5, 10, 15, 20, 25">
           <line x1="100" y1="280" x2="100" y2="14" stroke="#1E2440" stroke-width="5"/>
           <g font-size="26" font-weight="800" fill="#1E2440" text-anchor="end" id="badAx"></g>
         </svg>
-        <div><h3>B ekseni</h3><span class="pill bad rv" data-s="cevap">Yanlış: sayılar düzensiz atlıyor</span></div>
+        <div><h3>Beşer beşer</h3><p class="inc">Her basamakta 5 artıyor.</p></div>
       </div>
     </div>
   </div>
-  <div class="nt">Dikey eksen aşağıdan yukarı çıkar. Sayılar belirirken sınıfla birlikte “0, 10, 20…” diye sayın. → “Hangisi doğru? A mı B mi?” diye sorun, parmak kaldırtın. → Cevabı gösterin: Basamakları eşit olmayan merdivenden düşeriz, aralıkları eşit olmayan grafik de bizi yanıltır.</div>
+  <div class="nt">Dikey eksen aşağıdan yukarı çıkar. Sayılar belirirken sınıfla birlikte “0, 10, 20…” diye sayın. → İki örnek eksen gelir: biri birer birer, biri beşer beşer artıyor. Sorun: “Bu eksenlerde sayılar kaçar kaçar artıyor?” Önemli olan, her basamakta hep aynı miktarda artması; tıpkı bir merdivenin basamakları gibi.</div>
 </section>
 
 <!-- 6 SÜTUN -->
@@ -779,7 +780,7 @@ const enter={
   s5(){
     $('#ticks5').innerHTML=[0,10,20,30,40,50,60,70,80,90].map((v,k)=>{const y=732-k*74;return `<g style="--k:${k}"><line class="tm" style="--k:${k}" x1="238" x2="262" y1="${y}" y2="${y}"/><text class="t" style="--k:${k}" x="216" y="${y+11}" text-anchor="end">${v}</text></g>`}).join('');
     const ax=(a)=>a.map((v,k)=>{const y=270-k*48;return `<line x1="90" x2="110" y1="${y}" y2="${y}" stroke="#1E2440" stroke-width="4"/><text x="78" y="${y+9}">${v}</text>`}).join('');
-    $('#okAx').innerHTML=ax([0,10,20,30,40,50]); $('#badAx').innerHTML=ax([0,5,20,25,50,60]);
+    $('#okAx').innerHTML=ax([0,1,2,3,4,5]); $('#badAx').innerHTML=ax([0,5,10,15,20,25]);
   },
   s6(){ $('#c6').innerHTML=chart({data:SH,w:960,h:720,max:90,step:10,yl:'Öğrenci Sayısı',xl:'Şube',marks:true}) },
   s7(){ $('#c7').innerHTML=chart({data:BK,w:900,h:700,max:75,step:5,color:'#F5C518',title:'Kitapçıda Satılan Kitap Türleri ve Sayıları',yl:'Satılan Kitap Sayısı',xl:'Kitap\nTürleri'}) },
