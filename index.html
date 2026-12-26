@@ -317,13 +317,13 @@ svg .rv{transform:none}
   <div>
     <h2 class="a-rise">Sütun</h2>
     <div class="pts">
-      <div class="pt rv" data-s="boy"><b>Boyu, sayıyı söyler.</b> Tepesinden dikey eksene bak: Orta beden 83 öğrenci.</div>
+      <div class="pt rv" data-s="boy"><b>Boyu, sayıyı söyler.</b> Tepesinden dikey eksene bak: 5/C’de 83 öğrenci.</div>
       <div class="pt rv" data-s="gen" style="border-color:#9BB9F5"><b>Bütün sütunlar eşit genişlikte.</b> Kalın-ince sütun olmaz.</div>
       <div class="pt rv" data-s="ara" style="border-color:var(--org)"><b>Aralar eşit.</b> Sütunlar arasındaki boşluklar aynı.</div>
     </div>
     <div class="tip a-fade" style="--d:1.4s">İpucu: Bir sütuna tıkla, sayısını gör.</div>
   </div>
-  <div class="nt">Sütunun boyu o gruptaki sayıyı gösterir. → Orta bedenin tepesinden eksene kesikli çizgi iner: 83. → Eşit genişlik. → Eşit aralık. Bir öğrenciyi tahtaya çağırın, başka bir sütuna tıklatıp sayısını okutun.</div>
+  <div class="nt">Sütunun boyu o gruptaki sayıyı gösterir. → 5/C sütununun tepesinden eksene kesikli çizgi iner: 83. → Eşit genişlik. → Eşit aralık. Bir öğrenciyi tahtaya çağırın, başka bir sütuna tıklatıp sayısını okutun.</div>
 </section>
 
 <!-- 7 KİTAPÇI -->
@@ -712,7 +712,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const stage=$('#stage'), slides=$$('.slide');
 const PC=['','#3D7BF0','#FF8A3D','#16A074','#8A5CF6','#EE4F86'];
 const PT=['','~4 dk','~3 dk','~4 dk','~6 dk','~8 dk'];
-const SH=[{n:'Çok Küçük',v:37},{n:'Küçük',v:51},{n:'Orta',v:83},{n:'Büyük',v:55},{n:'Çok Büyük',v:41}];
+const SH=[{n:'5/A',v:37},{n:'5/B',v:51},{n:'5/C',v:83},{n:'5/D',v:55},{n:'5/E',v:41}];
 const BK=[{n:'Masal',v:70},{n:'Roman',v:50},{n:'Yemek',v:25},{n:'Çizgi Roman',v:35}];
 const EMO={elma:'🍎',muz:'🍌','çilek':'🍓',karpuz:'🍉',portakal:'🍊','üzüm':'🍇',kiraz:'🍒','şeftali':'🍑',armut:'🍐',ananas:'🍍',kivi:'🥝',mandalina:'🍊',kavun:'🍈',limon:'🍋',mango:'🥭','yaban mersini':'🫐','hindistan cevizi':'🥥',avokado:'🥑','yeşil elma':'🍏',erik:'🫐'};
 const FC=['#E5484D','#E8B400','#EE4F86','#16A074','#FF8A3D','#8A5CF6','#3D7BF0','#0FA3B1'];
@@ -781,7 +781,7 @@ const enter={
     const ax=(a)=>a.map((v,k)=>{const y=270-k*48;return `<line x1="90" x2="110" y1="${y}" y2="${y}" stroke="#1E2440" stroke-width="4"/><text x="78" y="${y+9}">${v}</text>`}).join('');
     $('#okAx').innerHTML=ax([0,10,20,30,40,50]); $('#badAx').innerHTML=ax([0,5,20,25,50,60]);
   },
-  s6(){ $('#c6').innerHTML=chart({data:SH,w:960,h:720,max:90,step:10,yl:'Öğrenci Sayısı',xl:'Tişört\nBedeni',marks:true}) },
+  s6(){ $('#c6').innerHTML=chart({data:SH,w:960,h:720,max:90,step:10,yl:'Öğrenci Sayısı',xl:'Şube',marks:true}) },
   s7(){ $('#c7').innerHTML=chart({data:BK,w:900,h:700,max:75,step:5,color:'#F5C518',title:'Kitapçıda Satılan Kitap Türleri ve Sayıları',yl:'Satılan Kitap Sayısı',xl:'Kitap\nTürleri'}) },
   s9(){ renderVotes() },
   s10(){ flip10=false; draw10() },
