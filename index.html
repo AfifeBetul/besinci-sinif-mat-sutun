@@ -367,6 +367,8 @@ svg .rv{transform:none}
 #sW .ctl .row{display:flex;gap:12px}
 #castB{font-size:40px;padding:20px 44px;background:var(--yel);color:var(--ink);box-shadow:0 8px 0 #B8860B}
 #sW .ctl .btn.sm{font-size:22px;padding:10px 20px;background:#ffffff22;color:#fff;box-shadow:none}
+#sW .kbd{font-size:20px;color:#D9CCFF;margin-top:-4px}
+#sW .kbd b{display:inline-block;min-width:30px;text-align:center;border:2px solid #D9CCFF;border-radius:6px;padding:0 6px;margin:0 2px}
 #cntW{font-family:"Baloo 2",Nunito,Arial Rounded MT Bold,Trebuchet MS,system-ui,sans-serif;font-weight:600;font-size:32px;color:#FFE7A6}
 #sW .an{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 10px rgba(0,0,0,.35));pointer-events:none}
 #sW .an.idle{animation:float 3s ease-in-out infinite alternate;animation-delay:var(--fd)}
@@ -382,12 +384,13 @@ svg .rv{transform:none}
   <p class="lead a-rise" style="--d:.1s;max-width:640px">Büyücümüz her büyüde rastgele bir hayvan yaratıyor. Bakalım hangisinden kaç tane olacak?</p>
   <img id="wiz" src="img/buyucu.webp" alt="Elinde yıldızlı asa tutan, mavi şapkalı ve uzun beyaz sakallı büyücü">
   <div class="ctl a-rise" style="--d:.2s">
-    <button class="btn" id="castB">Büyü yap! ✦</button>
+    <button class="btn" id="castB" title="Kısayol: W">Büyü yap! ✦</button>
+    <div class="kbd">Klavyede <b>W</b> tuşu da büyü yapar</div>
     <div id="cntW">Yaratılan hayvan: 0</div>
     <div class="row"><button class="btn sm" id="sndB">Ses: Açık</button><button class="btn sm" id="clrB">Verileri sıfırla</button></div>
   </div>
   <div id="zooW"></div>
-  <div class="nt">Büyücüyü tanıtın: “Bu büyücü hayvan yaratıyor ama hangisini yaratacağını kendisi de bilmiyor!” Öğrencilerden birkaçını sırayla çağırın, “Büyü yap!” butonuna bastırsınlar (10–15 hayvan yeterli). Bitince sorun: “Sizce hangi hayvandan en çok var? Saymadan söyleyebilir misiniz?” Sonra → ile grafiğe geçin.</div>
+  <div class="nt">Büyücüyü tanıtın: “Bu büyücü hayvan yaratıyor ama hangisini yaratacağını kendisi de bilmiyor!” Öğrencilerden birkaçını sırayla çağırın, “Büyü yap!” butonuna (ya da klavyede W tuşuna) bastırsınlar (10–15 hayvan yeterli). Bitince sorun: “Sizce hangi hayvandan en çok var? Saymadan söyleyebilir misiniz?” Sonra → ile grafiğe geçin.</div>
 </section>
 
 <!-- Z HAYVAN GRAFİĞİ -->
@@ -884,7 +887,7 @@ function armReset(sel,fn){const b=$(sel);if(!b)return;const lab=b.textContent;le
 const AN=[{k:'ejderha',n:'Ejderha',c:'#E8590C',w:150},{k:'kedi',n:'Kedi',c:'#F5B041',w:128},{k:'kopek',n:'Köpek',c:'#3D7BF0',w:128},{k:'kapibara',n:'Kapibara',c:'#8A5A35',w:148}];
 let zoo=[], muted=false, AC=null, MG=null;
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-const TIP={x:466,y:470}, AREA={x0:640,x1:1470,y0:350,y1:800}, MIND=158;
+const TIP={x:466,y:470}, AREA={x0:640,x1:1470,y0:395,y1:805}, MIND=158;
 (()=>{let h='',seed=3;const r=()=>(seed=(seed*9301+49297)%233280)/233280;for(let i=0;i<70;i++)h+=`<i style="left:${r()*1600}px;top:${r()*900}px;animation-delay:${-r()*3}s;transform:scale(${.5+r()})"></i>`;$('#skyW').innerHTML=h})();
 function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();MG=AC.createGain();MG.gain.value=.55;MG.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
 function tone(f,t0,dur,type,vol){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(MG);o.start(t0);o.stop(t0+dur+.05)}
@@ -1013,6 +1016,7 @@ addEventListener('keydown',e=>{
   if(typing&&e.key!=='Escape')return;
   if(e.key==='ArrowRight'||e.key==='PageDown'||(e.key===' '&&!t.matches('button'))){e.preventDefault();next()}
   else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}
+  else if((e.key==='w'||e.key==='W')&&slides[cur].id==='sW'){e.preventDefault();if(!e.repeat)cast()}
   else if(e.key==='n'||e.key==='N')$('#notes').classList.toggle('show');
   else if(e.key==='f'||e.key==='F')fsToggle();
   else if(e.key==='Home')go(0); else if(e.key==='End')go(slides.length-1);
