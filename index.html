@@ -245,7 +245,7 @@ svg .rv{transform:none}
     </div>
     <div class="card a-rise" style="--d:.2s">Yatay eksen <b>“NE?”</b> sorusunu cevaplar. Üzerine karşılaştırdığımız <b>grupları</b> yazarız: bedenler, meyveler, kitap türleri…</div>
   </div>
-  <svg width="1424" height="520" viewBox="0 0 1424 520" aria-label="Yatay eksen üzerinde büyüklükleri artan beş tişört ve altlarında beden adları">
+  <svg width="1424" height="520" viewBox="0 0 1424 520" aria-label="Yatay eksen üzerinde büyüklükleri artan üç tişört: küçük, orta ve büyük beden">
     <line class="line" x1="10" y1="380" x2="1390" y2="380"/>
     <path class="head" d="M1410 380 l-28 -18 v36z" fill="#1E2440"/>
     <g id="shirts"></g>
@@ -774,7 +774,7 @@ const enter={
   s2(){ $('#v2').innerHTML='<span class="q">?</span>' },
   s3(){ $('#c3').innerHTML=chart({data:SH,w:1000,h:740,max:90,step:10,title:'Tişört Bedenlerine Göre Öğrenci Sayıları',yl:'Öğrenci Sayısı',xl:'Tişört\nBedeni'}); $('#x3').innerHTML='<b>Bir grafik dört parçadan oluşur.</b>Bir parçaya tıkla ya da → tuşuna bas.'; $$('#s3 .btn').forEach(b=>b.classList.remove('sel')) },
   s4(){
-    const xs=[160,420,690,960,1240], sc=[.62,.78,.94,1.1,1.26], nm=['Çok Küçük','Küçük','Orta','Büyük','Çok Büyük'], cl=['#FFC531','#FF8A3D','#3D7BF0','#EE4F86','#16A074'];
+    const xs=[260,700,1140], sc=[.8,1,1.2], nm=['Küçük Beden','Orta Beden','Büyük Beden'], cl=['#FF8A3D','#3D7BF0','#EE4F86'];
     const sp='M30 10 L42 6 Q50 15 58 6 L70 10 L92 27 L81 43 L72 37 L72 94 L28 94 L28 37 L19 43 L8 27 Z';
     $('#shirts').innerHTML=xs.map((x,k)=>`<g style="--k:${k}"><g class="shirt" style="--k:${k}"><path d="${sp}" fill="${cl[k]}" stroke="#1E2440" stroke-width="3" stroke-linejoin="round" transform="translate(${x-50*sc[k]*1.6} ${370-94*sc[k]*1.6}) scale(${sc[k]*1.6})"/></g><text class="lb" x="${x}" y="430" style="--k:${k}">${nm[k]}</text></g>`).join('');
     $('#gaps4').innerHTML=xs.slice(1).map((x,k)=>dbl(xs[k]+24,x-24,476,'gm')+`<text class="gt" x="${(xs[k]+x)/2}" y="512">eşit</text>`).join('');
